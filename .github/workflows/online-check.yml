@@ -1,0 +1,23 @@
+name: Online integration checks
+on:
+  push:
+    branches: [online-integration]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate online module and HTML wiring
+        run: |
+          cd ro-survivors-frontend-2026-12-02
+          node --input-type=module --check < online-lobby.js
+          grep -F 'src="./online-lobby.js"' index.html
+          grep -F 'ro-online-backup-owner' online-lobby.js
+          grep -F 'ro_messages' online-lobby.js
