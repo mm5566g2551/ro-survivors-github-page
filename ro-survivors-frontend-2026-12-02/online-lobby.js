@@ -4,7 +4,7 @@ const keys=['ro-survivors.characters.v1','ro-survivors.account.v1','ro-survivors
 const snapshot=()=>Object.fromEntries(keys.filter(k=>localStorage.getItem(k)!==null).map(k=>[k,localStorage.getItem(k)]));
 const root=document.createElement('div');root.style.cssText='position:fixed;right:12px;bottom:12px;z-index:2147483000;color:#fff;font:14px sans-serif;max-width:90vw';
 root.innerHTML='<button id="ro-toggle">帳號註冊／登入</button><section hidden style="background:#172238;padding:12px;width:320px;max-width:85vw;max-height:75vh;overflow:auto"><p id="ro-status" role="status">尚未登入</p><form id="ro-login"><input name="email" type="email" autocomplete="email" placeholder="電子郵件" required><input name="password" type="password" autocomplete="current-password" minlength="8" placeholder="密碼" required><button>登入</button><button type="button" id="ro-register">註冊</button><button type="button" id="ro-resend">重寄驗證信</button></form><div id="ro-member" hidden><input id="ro-name" maxlength="24" placeholder="玩家暱稱"><button id="ro-profile">設定暱稱</button><p id="ro-presence"></p><button id="ro-save">啟用本機進度自動備份</button><button id="ro-load">讀取雲端備份</button><button id="ro-out">登出</button><div id="ro-log" style="height:120px;overflow:auto;overflow-wrap:anywhere"></div><form id="ro-chat"><input name="body" maxlength="500" required placeholder="世界聊天"><button>送出</button></form></div></section>';
-document.body.append(root);const el=id=>root.querySelector('#ro-'+id), status=s=>el('status').textContent=s;let user=null,channel=null,auto=false,last='',busy=false;
+document.body.append(root);root.style.pointerEvents='auto';root.style.touchAction='auto';root.querySelectorAll('input').forEach(i=>{i.style.userSelect='text';i.style.webkitUserSelect='text';i.style.pointerEvents='auto';i.style.touchAction='auto';for(const type of ['keydown','keyup','keypress','pointerdown','touchstart'])i.addEventListener(type,e=>e.stopPropagation())});const el=id=>root.querySelector('#ro-'+id), status=s=>el('status').textContent=s;let user=null,channel=null,auto=false,last='',busy=false;
 el('toggle').onclick=()=>{root.querySelector('section').hidden=!root.querySelector('section').hidden};
 const run=fn=>async e=>{e?.preventDefault();try{await fn()}catch(err){status(err.message||String(err))}};
 const check=r=>{if(r.error)throw r.error;return r.data};
@@ -23,3 +23,6 @@ el('load').onclick=run(async()=>{const row=check(await db.from('ro_saves').selec
 el('out').onclick=run(async()=>{auto=false;localStorage.removeItem('ro-online-backup-owner');check(await db.auth.signOut());await refresh()});
 setInterval(()=>save().catch(e=>status('備份失敗：'+e.message)),30000);
 refresh().catch(e=>status(e.message));
+
+// Route original splash account tabs to this fork's account service, not upstream.
+document.addEventListener('click',e=>{const tab=e.target.closest?.('[data-sp-tab="register"],[data-sp-tab="login"]');if(!tab)return;e.preventDefault();e.stopImmediatePropagation();root.querySelector('section').hidden=false;status(tab.dataset.spTab==='register'?'請輸入電子郵件及密碼，再按註冊':'請輸入電子郵件及密碼，再按登入');el('login').elements.email.focus();},true);
