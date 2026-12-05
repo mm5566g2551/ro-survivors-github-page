@@ -46,3 +46,5 @@ forgot.onclick=async()=>{const address=login.elements.username.value.trim();if(!
 if(callbackParams.get('type')==='recovery'){dbPromise.then(async db=>{const {session}=check(await db.auth.getSession());if(!session)return;document.querySelector('[data-sp-tab="login"]').click();const reset=document.createElement('form');const p=document.createElement('input');p.type='password';p.minLength=8;p.required=true;p.autocomplete='new-password';p.placeholder='新密碼（至少8字元）';const b=document.createElement('button');b.type='submit';b.textContent='重設密碼';reset.append(p,b);login.after(reset);reset.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{check(await db.auth.updateUser({password:p.value}));reset.remove();msg(login,'密碼已重設，請登入。');await db.auth.signOut()}catch(e){msg(login,e.message)}finally{b.disabled=false}}}).catch(e=>msg(login,e.message))}
 
 dbPromise.then(db=>db.auth.onAuthStateChange((event,session)=>{if(!session||event==='SIGNED_OUT')document.documentElement.classList.remove('ro-authenticated')})).catch(()=>{});
+
+window.roPlazaClient=async()=>{const db=await dbPromise;const {user}=check(await db.auth.getUser());return {db,user}};
