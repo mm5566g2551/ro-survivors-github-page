@@ -12,5 +12,23 @@ const enable=()=>{for(const form of [reg,login]){const fs=form.querySelector('fi
 new MutationObserver(enable).observe(document.querySelector('#splash'),{subtree:true,attributes:true,attributeFilter:['disabled']});enable();
 let busy=false;
 for(const form of [reg,login])for(const i of form.querySelectorAll('input'))for(const event of ['keydown','keyup','keypress'])i.addEventListener(event,e=>e.stopPropagation());
-async function enter(session){if(!session)return;document.querySelector('[data-sp-tab="guest"]').click();const play=document.querySelector('#sp-play');if(!play.disabled)play.click();else msg(login,'已登入，請等待遊戲載入後按開始遊戲。')}
+async function enter(session){if(!session)return;try{await connectOnline(session)}catch(e){msg(login,'已登入，但大廳連線失敗：'+e.message);return}document.querySelector('[data-sp-tab="guest"]').click();const play=document.querySelector('#sp-play');online.textContent='已登入，正在連接線上大廳；請按開始遊戲。'}
 document.addEventListener('submit',async e=>{const form=e.target;if(form!==reg&&form!==login)return;e.preventDefault();e.stopImmediatePropagation();if(busy)return;busy=true;const button=form.querySelector('button[type=submit]');button.disabled=true;try{const db=await dbPromise;const p=form.elements.password.value;let data;if(form===reg){const name=form.elements.username.value.trim();if(!/^\w{3,16}$/.test(name))throw Error('帳號名稱須為3至16個英數字或底線');if(p.length<8||p!==form.elements.password2.value)throw Error('密碼至少8字元，兩次輸入須一致');data=check(await db.auth.signUp({email:input.value.trim(),password:p,options:{emailRedirectTo:redirect,data:{nickname:name}}}));if(!data.session){msg(form,'請到電子郵件信箱完成驗證，再使用電子郵件登入。');return}}else{data=check(await db.auth.signInWithPassword({email:form.elements.username.value.trim(),password:p}))}msg(form,'登入成功');await enter(data.session)}catch(err){msg(form,err.message||'帳號服務連線失敗')}finally{busy=false;button.disabled=false}},true);
+
+let channel=null;
+const panel=document.createElement('div');panel.className='sp-note';panel.hidden=true;
+const online=document.createElement('p');online.setAttribute('role','status');panel.append(online);
+const log=document.createElement('div');log.style.cssText='max-height:100px;overflow:auto;overflow-wrap:anywhere';panel.append(log);
+const chat=document.createElement('form');const body=document.createElement('input');body.placeholder='世界聊天';body.maxLength=500;body.required=true;const send=document.createElement('button');send.type='submit';send.className='ro-btn';send.textContent='送出';chat.append(body,send);panel.append(chat);
+document.querySelector('[data-sp-pane="guest"]').append(panel);
+async function connectOnline(session){
+ const db=await dbPromise;const user=session.user;
+ if(channel)await db.removeChannel(channel);
+ panel.hidden=false;online.textContent='連線中…';
+ const name=String(user.user_metadata?.nickname||'玩家').slice(0,24);
+ check(await db.from('ro_profiles').upsert({user_id:user.id,nickname:name,last_seen:new Date().toISOString()}));
+ async function messages(){const rows=check(await db.from('ro_messages').select('body,sender,created_at').is('recipient',null).order('created_at',{ascending:false}).limit(30));const ids=[...new Set(rows.map(r=>r.sender))];const profiles=ids.length?check(await db.from('ro_profiles').select('user_id,nickname').in('user_id',ids)):[];const names=new Map(profiles.map(p=>[p.user_id,p.nickname]));log.replaceChildren(...rows.reverse().map(r=>{const p=document.createElement('div');p.textContent=(names.get(r.sender)||'玩家')+'：'+r.body;return p}));log.scrollTop=log.scrollHeight}
+ channel=db.channel('ro-lobby',{config:{presence:{key:user.id}}}).on('presence',{event:'sync'},()=>{online.textContent='線上玩家：'+Object.keys(channel.presenceState()).length}).on('postgres_changes',{event:'INSERT',schema:'public',table:'ro_messages'},()=>messages().catch(e=>online.textContent=e.message)).subscribe(async state=>{if(state==='SUBSCRIBED')await channel.track({online:true});else if(state==='CHANNEL_ERROR'||state==='TIMED_OUT')online.textContent='多人連線失敗，請重新登入'});
+ chat.onsubmit=async e=>{e.preventDefault();send.disabled=true;try{check(await db.from('ro_messages').insert({sender:user.id,body:body.value.trim()}));body.value='';await messages()}catch(e){online.textContent=e.message}finally{send.disabled=false}};
+ await messages();
+}
