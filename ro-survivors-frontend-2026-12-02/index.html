@@ -39,7 +39,7 @@
     <link rel="modulepreload" crossorigin href="./build/TextStyle-CK9MK7vO.js">
     <link rel="modulepreload" crossorigin href="./build/getPo2TextureFromSource-BiHw05bk.js">
     <link rel="stylesheet" crossorigin href="./build/main-hOcO6pzu.css">
-  </head>
+  <style>#sp-register input:not([type=checkbox]),#sp-login input{pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important;touch-action:auto!important}#sp-register fieldset,#sp-login fieldset{pointer-events:auto!important}</style></head>
   <body>
     <!-- Cloudflare no cifra los correos de la página (su script no corre en la ventana del aviso legal del juego) -->
     <!--email_off-->
@@ -762,7 +762,7 @@
             <button class="ro-btn small sp-leave hidden" id="sp-leave" type="button">Salir</button>
           </div>
           <!-- cuentas (usuario + contraseña, sin email): account.ts -->
-          <form class="sp-pane hidden" data-sp-pane="login" id="sp-login" autocomplete="on">
+          <form class="sp-pane hidden" data-sp-pane="login" id="sp-login" autocomplete="on"><p class="sp-note">使用已驗證的電子郵件登入</p>
             <fieldset class="sp-form">
               <label class="sp-field">Usuario <input name="username" autocomplete="username" maxlength="16" spellcheck="false" /></label>
               <label class="sp-field">Contraseña <input name="password" type="password" autocomplete="current-password" /></label>
@@ -796,7 +796,7 @@
             </form>
             <button class="sp-link" type="button" id="sp-recover-back">Volver</button>
           </div>
-          <form class="sp-pane hidden" data-sp-pane="register" id="sp-register" autocomplete="on">
+          <form class="sp-pane hidden" data-sp-pane="register" id="sp-register" autocomplete="on"><p class="sp-note">建立你的線上遊戲帳號（新版註冊）</p>
             <fieldset class="sp-form">
               <!-- desde el 12/11 no se juega de invitado (splash.ts needAccount): con uno de antes en este navegador, este aviso -->
               <div class="sp-ok hidden" id="sp-guest-note">Ya no se puede jugar como invitado. Crea tu cuenta y conservarás todo tu progreso.</div>
@@ -844,6 +844,6 @@
     <div id="loading" class="overlay hidden"><div class="loading-ring"></div><div class="loading-text">Cargando assets de Ragnarok…</div></div>
 
     <!--/email_off-->
-  <script type="module" src="./online-lobby.js"></script>
+  <script type="module" src="./online-lobby.js?v=20261206-2"></script>
 </body>
 </html>
