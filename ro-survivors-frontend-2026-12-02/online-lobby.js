@@ -1,3 +1,5 @@
+const callbackParams=new URLSearchParams(location.hash.slice(1));
+const callbackError=callbackParams.get('error_description')||new URLSearchParams(location.search).get('error_description');
 const dbPromise=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm').then(({createClient})=>createClient('https://loppsqagbgtclziidpnw.supabase.co','sb_publishable_7WDQ1q0u53a3yMnF0wcxNw_gDmdr2_i',{auth:{storageKey:'ro-online-auth-v1'}}));
 const redirect='https://mm5566g2551.github.io/ro-survivors-github-page/';
 const reg=document.querySelector('#sp-register'),login=document.querySelector('#sp-login');
@@ -12,7 +14,7 @@ const enable=()=>{for(const form of [reg,login]){const fs=form.querySelector('fi
 new MutationObserver(enable).observe(document.querySelector('#splash'),{subtree:true,attributes:true,attributeFilter:['disabled']});enable();
 let busy=false;
 for(const form of [reg,login])for(const i of form.querySelectorAll('input'))for(const event of ['keydown','keyup','keypress'])i.addEventListener(event,e=>e.stopPropagation());
-async function enter(session){if(!session)return;try{await connectOnline(session)}catch(e){msg(login,'已登入，但大廳連線失敗：'+e.message);return}document.querySelector('[data-sp-tab="guest"]').click();const play=document.querySelector('#sp-play');online.textContent='已登入，正在連接線上大廳；請按開始遊戲。'}
+async function enter(session){if(!session)return;document.querySelector('[data-sp-tab="guest"]').click();try{await connectOnline(session)}catch(e){panel.hidden=false;online.textContent='已登入，但大廳連線失敗：'+e.message}}
 document.addEventListener('submit',async e=>{const form=e.target;if(form!==reg&&form!==login)return;e.preventDefault();e.stopImmediatePropagation();if(busy)return;busy=true;const button=form.querySelector('button[type=submit]');button.disabled=true;try{const db=await dbPromise;const p=form.elements.password.value;let data;if(form===reg){const name=form.elements.username.value.trim();if(!/^\w{3,16}$/.test(name))throw Error('帳號名稱須為3至16個英數字或底線');if(p.length<8||p!==form.elements.password2.value)throw Error('密碼至少8字元，兩次輸入須一致');data=check(await db.auth.signUp({email:input.value.trim(),password:p,options:{emailRedirectTo:redirect,data:{nickname:name}}}));if(!data.session){msg(form,'請到電子郵件信箱完成驗證，再使用電子郵件登入。');return}}else{data=check(await db.auth.signInWithPassword({email:form.elements.username.value.trim(),password:p}))}msg(form,'登入成功');await enter(data.session)}catch(err){msg(form,err.message||'帳號服務連線失敗')}finally{busy=false;button.disabled=false}},true);
 
 let channel=null;
@@ -32,3 +34,9 @@ async function connectOnline(session){
  chat.onsubmit=async e=>{e.preventDefault();send.disabled=true;try{check(await db.from('ro_messages').insert({sender:user.id,body:body.value.trim()}));body.value='';await messages()}catch(e){online.textContent=e.message}finally{send.disabled=false}};
  await messages();
 }
+
+const notice=document.createElement('p');notice.setAttribute('role','status');notice.style.cssText='padding:8px;color:#234c85;overflow-wrap:anywhere';document.querySelector('#splash .sp-logo').after(notice);
+const resend=document.createElement('button');resend.type='button';resend.className='ro-btn';resend.textContent='重寄驗證信';reg.append(resend);
+resend.onclick=async()=>{if(!input.reportValidity())return;resend.disabled=true;try{const db=await dbPromise;check(await db.auth.resend({type:'signup',email:input.value.trim(),options:{emailRedirectTo:redirect}}));msg(reg,'驗證信已寄出，請查看信箱。')}catch(e){msg(reg,e.message)}finally{resend.disabled=false}};
+async function restoreAccount(){try{const db=await dbPromise;if(callbackError){notice.textContent='驗證連結無效或已過期，請登入或重寄驗證信。';return}const {session}=check(await db.auth.getSession());if(session){const {user}=check(await db.auth.getUser());if(user.email_confirmed_at){notice.textContent='電子郵件已驗證，帳號已登入。';await enter(session)}}}catch(e){notice.textContent='帳號狀態確認失敗：'+e.message}}
+restoreAccount();
