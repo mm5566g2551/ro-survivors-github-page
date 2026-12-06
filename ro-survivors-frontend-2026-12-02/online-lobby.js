@@ -1,3 +1,10 @@
+// One-time player reset after server account wipe; preserve unrelated origin storage.
+const resetEpoch='ro-player-reset-20261206-v1';
+if(localStorage.getItem(resetEpoch)!=='done'){
+ for(const k of Object.keys(localStorage))if(k.startsWith('ro-survivors.')||k.startsWith('ro-local-recovery-')||['ro-online-auth-v1','ro-cloud-save-owner-v1','ro-auto-save-baseline-v1'].includes(k))localStorage.removeItem(k);
+ localStorage.setItem(resetEpoch,'done');
+ location.reload();
+}
 const callbackParams=new URLSearchParams(location.hash.slice(1));
 const callbackError=callbackParams.get('error_description')||new URLSearchParams(location.search).get('error_description');
 const dbPromise=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm').then(({createClient})=>createClient('https://loppsqagbgtclziidpnw.supabase.co','sb_publishable_7WDQ1q0u53a3yMnF0wcxNw_gDmdr2_i',{auth:{storageKey:'ro-online-auth-v1'}}));
@@ -39,7 +46,7 @@ const notice=document.createElement('p');notice.setAttribute('role','status');no
 const resend=document.createElement('button');resend.type='button';resend.className='ro-btn';resend.textContent='重寄驗證信（舊帳號）';reg.append(resend);
 resend.onclick=async()=>{if(!input.reportValidity())return;resend.disabled=true;try{const db=await dbPromise;check(await db.auth.resend({type:'signup',email:input.value.trim(),options:{emailRedirectTo:redirect}}));msg(reg,'驗證信已寄出，請查看信箱。')}catch(e){msg(reg,e.message)}finally{resend.disabled=false}};
 async function restoreAccount(){if(callbackParams.get('type')==='recovery')return;try{const db=await dbPromise;if(callbackError){notice.textContent='驗證連結無效或已過期，請登入或重寄驗證信。';return}const {session}=check(await db.auth.getSession());if(session){const {user}=check(await db.auth.getUser());if(user.email_confirmed_at){notice.textContent='電子郵件已驗證，帳號已登入。';await enter(session)}}}catch(e){notice.textContent='帳號狀態確認失敗：'+e.message}}
-restoreAccount();
+queueMicrotask(restoreAccount);
 
 const forgot=document.createElement('button');forgot.type='button';forgot.className='ro-btn';forgot.textContent='忘記密碼';login.append(forgot);
 forgot.onclick=async()=>{const address=login.elements.username.value.trim();if(!address){msg(login,'請先輸入電子郵件');return}forgot.disabled=true;try{const db=await dbPromise;check(await db.auth.resetPasswordForEmail(address,{redirectTo:redirect}));msg(login,'若帳號存在，將寄出密碼重設信。')}catch(e){msg(login,e.message)}finally{forgot.disabled=false}};
