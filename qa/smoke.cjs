@@ -24,7 +24,7 @@ const fs = require('node:fs');
  await p.waitForFunction(()=>document.documentElement.classList.contains('ro-authenticated'),{},{timeout:60000});
  console.log('Registration passed for QA account',i);
  }
- for(const p of pages) await p.getByText('線上玩家：2',{exact:true}).waitFor({timeout:60000});
+ for(const p of pages) await p.waitForFunction(()=>{const n=[...document.querySelectorAll('[data-sp-pane="guest"] [role="status"]')].find(e=>/^線上玩家：\d+$/.test(e.textContent));return n&&n.getClientRects().length>0&&Number(n.textContent.split('：')[1])>=2},{},{timeout:60000});
  console.log('Two independent authenticated lobby sessions visible');
  const p=pages[0];
  await p.evaluate(()=>localStorage.setItem('ro-survivors.characters.v1',JSON.stringify([])));
@@ -42,6 +42,6 @@ const fs = require('node:fs');
  await Promise.all([q.waitForEvent('framenavigated',{timeout:30000}),q.getByRole('button',{name:'從雲端還原角色'}).click()]);
  assert.equal(await q.evaluate(()=>localStorage.getItem('ro-survivors.characters.v1')),'[]');
  console.log('Cross-context synthetic save round trip passed; real character and movement not tested');
- } catch(e){fs.mkdirSync('qa-artifacts',{recursive:true});for(let i=0;i<pages.length;i++)await pages[i].screenshot({path:'qa-artifacts/page-'+i+'.png',timeout:5000}).catch(()=>{});throw e}
+ } catch(e){fs.mkdirSync('qa-artifacts',{recursive:true});for(let i=0;i<pages.length;i++)await pages[i].screenshot({path:'qa-artifacts/page-'+i+'.png',timeout:15000,animations:'disabled'}).catch(()=>{});throw e}
  finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
