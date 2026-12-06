@@ -1,0 +1,30 @@
+name: Browser QA
+on:
+  push:
+    branches: [main]
+    paths: ['qa/**', '.github/workflows/browser-qa.yml', 'ro-survivors-frontend-2026-12-02/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Start local candidate site
+        run: |
+          python3 -m http.server 8080 --directory ro-survivors-frontend-2026-12-02 > /tmp/ro-http.log 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/ >/dev/null
+      - run: node qa/smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-qa-failure
+          path: qa-artifacts/
+          if-no-files-found: ignore
