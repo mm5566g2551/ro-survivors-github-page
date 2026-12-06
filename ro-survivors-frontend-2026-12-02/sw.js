@@ -1,5 +1,5 @@
 // generado por game/pwa-plugin.ts: no editar a mano
-const SHELL = 'ro-shell-20261206-login64';
+const SHELL = 'ro-shell-20261206-pc-recovery65';
 const ASSETS = 'ro-assets-0fc5a76e4765';
 const FONTS = 'ro-fonts';
 const PRECACHE = JSON.parse(atob('W1siaW5kZXguaHRtbCIsNDg4NzVdLFsiYXBwLW1hbmlmZXN0Lmpzb24iLDY2NV0sWyJidWlsZC9CaXRtYXBGb250LUIyTUlxNTZOLmpzIiwxMzM2NF0sWyJidWlsZC9DYW52YXNQb29sLWJMcURXYlVxLmpzIiw3ODYyXSxbImJ1aWxkL0NhbnZhc1JlbmRlcmVyLUNWdEhtaTZZLmpzIiwxODgyN10sWyJidWlsZC9GaWx0ZXItQ2RnSFlVMHouanMiLDExMzFdLFsiYnVpbGQvUmVuZGVyVGFyZ2V0U3lzdGVtLURGdmhwNWR0LmpzIiw1NDIyNF0sWyJidWlsZC9UZXh0U3R5bGUtQ0s5TUs3dk8uanMiLDIyMTUyXSxbImJ1aWxkL1dlYkdMUmVuZGVyZXItRGphWlZQak0uanMiLDc0MTg5XSxbImJ1aWxkL1dlYkdQVVJlbmRlcmVyLURrd3drVl9TLmpzIiw1Njc3Nl0sWyJidWlsZC9icm93c2VyQWxsLTFRUXNpQXpHLmpzIiw0NDQ1NV0sWyJidWlsZC9nZXRQbzJUZXh0dXJlRnJvbVNvdXJjZS1CaUh3MDViay5qcyIsNzAwXSxbImJ1aWxkL2dldFRleGVsUmFuZ2VSZWN0cy1ENjRGZlRlVC5qcyIsMTA1NjJdLFsiYnVpbGQvbWFpbi1CNWZQWkgxTS5qcyIsMTgwNzIwNF0sWyJidWlsZC9tYWluLWhPY082cHp1LmNzcyIsMjUzMTQ1XSxbImJ1aWxkL3NvdWxfbGlua2VyLUpJN19aekZ3LmpzIiwzMjcyMzE2XSxbImJ1aWxkL3RhbGVudHMtQzNxZ2VhMDMuanMiLDk0NzZdLFsiYnVpbGQvd2Vid29ya2VyQWxsLUNLT1BOTm5WLmpzIiwxNTUwMl0sWyJhcHAtaWNvbnMvYXBwLXJvLTE5Mi5wbmciLDMwOTk0XSxbImFwcC1pY29ucy9hcHAtcm8tNTEyLnBuZyIsMTM3NjU0XSxbImFwcC1pY29ucy9hcHAtcm8tYXBwbGUtMTgwLnBuZyIsMjQ1OTFdLFsiYXBwLWljb25zL2FwcC1yby1tYXNrYWJsZS01MTIucG5nIiwxMDgwNzddLFsiYXBwLWljb25zL2Zhdmljb24tcm8tNjQucG5nIiw1MDA5XV0='));
@@ -139,7 +139,8 @@ async function staleWhileRevalidate(req, cacheName) {
     if (res.ok || res.type === 'opaque') store(cache, req, res.clone());
     return res;
   });
-  return hit || net;
+  if (hit) { void net.catch(() => {}); return hit; }
+  return net;
 }
 
 self.addEventListener('fetch', (e) => {
@@ -156,7 +157,19 @@ self.addEventListener('fetch', (e) => {
 
   // solo la portada es el juego; otras páginas (legal.html) van a la red como cualquier web
   if (req.mode === 'navigate' && (url.pathname === SCOPE.pathname || url.pathname === SCOPE.pathname + 'index.html')) {
-    e.respondWith(networkFirst(req, SHELL));
+    // Normalize tracking parameters and allow native navigation if the network fails.
+    e.respondWith((async () => {
+      const cache = await openCache(SHELL);
+      try {
+        const res = await fetch(req, { cache: 'no-store' });
+        if (res.ok) store(cache, INDEX, res.clone());
+        return res;
+      } catch (err) {
+        const hit = await cached(cache, INDEX, { ignoreVary: true });
+        if (hit) return hit;
+        return new Response('Game connection unavailable. Please reload when online.', {status: 503, headers: {'Content-Type': 'text/plain; charset=utf-8'}});
+      }
+    })());
     return;
   }
   if (url.pathname === SCOPE.pathname + 'assets/manifest.json') {
@@ -172,5 +185,6 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (url.pathname === SCOPE.pathname + 'online-lobby.js') { e.respondWith(networkFirst(req, SHELL)); return; }
-  e.respondWith(fetch(req));
+  // Unmanaged requests use the browser network directly.
+  return;
 });
