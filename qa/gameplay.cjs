@@ -29,7 +29,7 @@ const fs = require('node:fs');
  const names=['QA'+tag+'A','QA'+tag+'B'];
  const failures=[];
  async function stage(label,fn){try{await fn();console.log('PASS',label)}catch(e){failures.push(label);console.error('FAIL',label,e.message);}}
- for(let i=0;i<2;i++){const p=pages[i];await p.locator('#sp-play').click({timeout:120000});await p.locator('#btn-create').click({timeout:60000});await p.locator('#cc-name').fill(names[i]);await p.locator('#cc-ok').click({timeout:60000});await p.locator('#slots .slot-name').filter({hasText:names[i]}).waitFor({timeout:60000});}
+ for(let i=0;i<2;i++){const p=pages[i];const start=Date.now();await p.locator('#sp-play.ready').waitFor({state:'visible',timeout:120000});console.log('Startup ready ms',Date.now()-start);await p.locator('#sp-play.ready').click({timeout:120000});await p.locator('#charselect').waitFor({state:'visible',timeout:60000});const create=p.locator('#charselect #btn-create');if(await create.isVisible()){await create.click({timeout:15000});}else{const empty=p.locator('#slots .slot').filter({hasNot:p.locator('.slot-name')}).first();await empty.dblclick({timeout:15000});}await p.locator('#cc-name').waitFor({state:'visible',timeout:30000});await p.locator('#cc-name').fill(names[i]);await p.locator('#cc-ok').click({timeout:60000});await p.locator('#slots .slot-name').filter({hasText:names[i]}).waitFor({timeout:60000});}
  const p=pages[0];
  const snapshot=await p.evaluate(()=>Object.fromEntries(['ro-survivors.characters.v1','ro-survivors.account.v1','ro-survivors.achievements.v1','ro-survivors.pets.v1'].map(k=>[k,localStorage.getItem(k)])));
  assert.ok(snapshot['ro-survivors.characters.v1']?.includes(names[0]),'Actual character must be persisted');
@@ -50,6 +50,6 @@ const fs = require('node:fs');
  await Promise.all([q.waitForEvent('framenavigated',{timeout:30000}),q.getByRole('button',{name:'從雲端還原角色'}).click()]);
  assert.deepEqual(await q.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(snapshot)),snapshot);
  console.log('PASS cross-context actual character snapshot equality'); if(failures.length)throw Error('Failed stages: '+failures.join(', '));
- } catch(e){fs.mkdirSync('qa-artifacts',{recursive:true});for(let i=0;i<pages.length;i++)await pages[i].screenshot({path:'qa-artifacts/page-'+i+'.png',timeout:15000,animations:'disabled'}).catch(()=>{});throw e}
+ } catch(e){fs.mkdirSync('qa-artifacts',{recursive:true});fs.writeFileSync('qa-artifacts/error.txt',String(e.stack||e));for(let i=0;i<pages.length;i++){try{fs.writeFileSync('qa-artifacts/state-'+i+'.json',JSON.stringify(await pages[i].evaluate(()=>({url:location.pathname,overlays:['splash','charselect','btn-create','cc-name','lobby-ui'].map(id=>{const e=document.getElementById(id);return {id,visible:!!e?.getClientRects().length,classes:e?.className}})})),null,2))}catch{}}for(let i=0;i<pages.length;i++)await pages[i].screenshot({path:'qa-artifacts/page-'+i+'.png',timeout:15000,animations:'disabled'}).catch(()=>{});throw e}
  finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
