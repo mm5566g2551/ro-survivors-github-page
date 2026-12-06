@@ -24,25 +24,23 @@ const fs = require('node:fs');
  await p.waitForFunction(()=>document.documentElement.classList.contains('ro-authenticated'),{},{timeout:60000});
  console.log('Registration passed for QA account',i); console.log('Resource timing',JSON.stringify(await p.evaluate(()=>performance.getEntriesByType('resource').sort((a,b)=>b.duration-a.duration).slice(0,15).map(r=>({path:new URL(r.name).pathname,ms:Math.round(r.duration),bytes:r.transferSize})))));
  }
- for(const p of pages) await p.waitForFunction(()=>{const n=[...document.querySelectorAll('[data-sp-pane="guest"] [role="status"]')].find(e=>/^線上玩家：\d+$/.test(e.textContent));return n&&n.getClientRects().length>0&&Number(n.textContent.split('：')[1])>=2},{},{timeout:60000});
- console.log('Two independent authenticated lobby sessions visible');
+ for(const p of pages) await p.locator('#charselect').waitFor({state:'visible',timeout:90000});
+ console.log('PASS registration directly enters character selection');
  const p=pages[0];
- await p.evaluate(()=>localStorage.setItem('ro-survivors.characters.v1',JSON.stringify([])));
- p.on('dialog',d=>d.accept());
- await p.getByRole('button',{name:'備份角色至雲端'}).click();
- await p.getByText(/雲端備份成功/).waitFor({timeout:30000});
+ await p.waitForFunction(async()=>{const {db,user}=await window.roPlazaClient();const {data,error}=await db.from('ro_saves').select('payload').eq('user_id',user.id).maybeSingle();return !error&&!!data},{},{timeout:30000});
+ console.log('PASS account cloud save initialized');
  await Promise.all(contexts.map(c=>c.close()));
  const c=await browser.newContext();contexts.push(c);const q=await c.newPage();pages.push(q);
- await q.goto(url,{waitUntil:'domcontentloaded',timeout:120000});
+ q.on('dialog',async d=>{console.error('UNEXPECTED DIALOG',d.message());await d.dismiss();process.exitCode=1});
+ await q.goto('https://mm5566g2551.github.io/ro-survivors-github-page/?qa='+tag,{waitUntil:'domcontentloaded',timeout:120000});
  await q.locator('[data-sp-tab="login"]').click({timeout:90000});
- await q.locator('#sp-login [name=username]').fill('qa'+tag+'0@example.com');
+ await q.locator('#sp-login [name=username]').fill('qa'+tag+'0');
  await q.locator('#sp-login [name=password]').fill(password);
  await q.locator('#sp-login button[type=submit]').click();
  await q.waitForFunction(()=>document.documentElement.classList.contains('ro-authenticated'),{},{timeout:60000});
- q.on('dialog',d=>d.accept());
- await Promise.all([q.waitForEvent('framenavigated',{timeout:30000}),q.getByRole('button',{name:'從雲端還原角色'}).click()]);
- assert.equal(await q.evaluate(()=>localStorage.getItem('ro-survivors.characters.v1')),'[]');
- console.log('Cross-context synthetic save round trip passed; real character and movement not tested');
+ await q.locator('#charselect').waitFor({state:'visible',timeout:90000});
+ assert.equal(await q.evaluate(async()=>{const {user}=await window.roPlazaClient();return user.user_metadata.nickname}),'qa'+tag+'0');
+ console.log('PASS production username login and direct character selection');
  } catch(e){fs.mkdirSync('qa-artifacts',{recursive:true});for(let i=0;i<pages.length;i++)await pages[i].screenshot({path:'qa-artifacts/page-'+i+'.png',timeout:15000,animations:'disabled'}).catch(()=>{});throw e}
  finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
