@@ -9,7 +9,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v4
@@ -22,6 +22,8 @@ jobs:
           python3 -m http.server 8080 --directory ro-survivors-frontend-2026-12-02 > /tmp/ro-http.log 2>&1 &
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/ >/dev/null
       - run: node qa/smoke.cjs
+      - name: Real gameplay acceptance
+        run: node qa/gameplay.cjs
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
