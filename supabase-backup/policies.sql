@@ -23,3 +23,7 @@ create policy party_member_leave on public.ro_party_invites for update to authen
 create policy room_read on public.ro_party_rooms for select to authenticated using ((select auth.uid())=leader or (select auth.uid())=member);
 create policy room_create on public.ro_party_rooms for insert to authenticated with check ((select auth.uid())=leader and state='waiting' and exists(select 1 from public.ro_party_invites i where i.id=ro_party_rooms.invite_id and i.sender=ro_party_rooms.leader and i.recipient=ro_party_rooms.member and i.status='accepted'));
 create policy room_reply on public.ro_party_rooms for update to authenticated using (((select auth.uid())=leader or (select auth.uid())=member) and state='waiting' and created_at>now()-interval '2 minutes') with check (((select auth.uid())=member and state='ready') or (((select auth.uid())=leader or (select auth.uid())=member) and state='cancelled'));
+
+create policy inspect_read on public.ro_inspect for select to authenticated using (true);
+create policy inspect_insert on public.ro_inspect for insert to authenticated with check (user_id=(select auth.uid()));
+create policy inspect_update on public.ro_inspect for update to authenticated using (user_id=(select auth.uid())) with check (user_id=(select auth.uid()));

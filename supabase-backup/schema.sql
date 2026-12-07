@@ -68,3 +68,10 @@ alter table public.ro_party_rooms enable row level security;
 
 alter publication supabase_realtime add table public.ro_friend_requests, public.ro_messages;
 -- Note: private_ro.saves_before_job2_20261203 / saves_before_multiplayer_20261203 are one-off snapshot tables (not recreated).
+
+-- Added 2026-12-07: public character summary for the "inspect" menu (equipment/stats only, written by the owner).
+create table public.ro_inspect(
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  summary jsonb not null check (jsonb_typeof(summary)='object' and octet_length(summary::text) <= 30000),
+  updated_at timestamptz not null default now());
+alter table public.ro_inspect enable row level security;
