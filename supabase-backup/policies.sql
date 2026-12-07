@@ -27,3 +27,7 @@ create policy room_reply on public.ro_party_rooms for update to authenticated us
 create policy inspect_read on public.ro_inspect for select to authenticated using (true);
 create policy inspect_insert on public.ro_inspect for insert to authenticated with check (user_id=(select auth.uid()));
 create policy inspect_update on public.ro_inspect for update to authenticated using (user_id=(select auth.uid())) with check (user_id=(select auth.uid()));
+
+-- Grants (tables created via SQL get none by default here):
+revoke all on public.ro_inspect from anon, authenticated;
+grant select, insert, update on public.ro_inspect to authenticated;
