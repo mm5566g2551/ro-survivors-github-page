@@ -13,7 +13,7 @@ const reg=document.querySelector('#sp-register'),login=document.querySelector('#
 const msg=(form,s)=>form.querySelector('.sp-error').textContent=s;
 const check=r=>{if(r.error)throw r.error;return r.data};
 const email=document.createElement('label');email.className='sp-field';email.textContent='電子郵件（找回密碼）';const input=document.createElement('input');input.type='email';input.name='email';input.required=true;input.autocomplete='email';email.append(input);reg.elements.username.closest('label').after(email);
-login.elements.username.type='text';login.elements.username.removeAttribute('maxlength');login.elements.username.autocomplete='username';login.elements.username.placeholder='帳號名稱';const releaseLabel=document.createElement('small');releaseLabel.textContent='登入版本 2026.12.07-R80';login.append(releaseLabel);login.querySelectorAll('.sp-note').forEach(n=>n.textContent='使用帳號及密碼登入');
+login.elements.username.type='text';login.elements.username.removeAttribute('maxlength');login.elements.username.autocomplete='username';login.elements.username.placeholder='帳號名稱';const releaseLabel=document.createElement('small');releaseLabel.textContent='登入版本 2026.12.07-R81';login.append(releaseLabel);login.querySelectorAll('.sp-note').forEach(n=>n.textContent='使用帳號及密碼登入');
 for(const selector of ['.rq-head','.sp-check:has([name=questions])','#sp-rq-help','#sp-rq-declined','[data-questions]','#sp-upload','#sp-upload-note'])reg.querySelectorAll(selector).forEach(n=>{n.style.display='none'});
 reg.elements.questions.checked=false;
 document.querySelector('#sp-forgot').style.display='none';
@@ -28,7 +28,7 @@ let channel=null;
 const panel=document.createElement('div');panel.className='sp-note';panel.hidden=true;
 const online=document.createElement('p');online.setAttribute('role','status');panel.append(online);
 const log=document.createElement('div');log.style.cssText='max-height:100px;overflow:auto;overflow-wrap:anywhere';panel.append(log);
-const chat=document.createElement('form');const body=document.createElement('input');body.placeholder='世界聊天';body.maxLength=500;body.required=true;const send=document.createElement('button');send.type='submit';send.className='ro-btn';send.textContent='送出';chat.append(body,send);panel.append(chat);
+const chat=document.createElement('form');const body=document.createElement('input');body.placeholder='世界聊天';body.maxLength=500;body.required=true;const send=document.createElement('button');send.type='submit';send.className='ro-btn';send.textContent='送出';chat.append(body,send);chat.hidden=true;log.hidden=true;panel.append(chat);
 document.querySelector('[data-sp-pane="guest"]').append(panel);
 async function connectOnline(session){
  const db=await dbPromise;const user=session.user;
@@ -60,7 +60,7 @@ window.roPlazaClient=async()=>{const db=await dbPromise;const {user}=check(await
 const saveKeys=['ro-survivors.characters.v1','ro-survivors.account.v1','ro-survivors.achievements.v1','ro-survivors.pets.v1'];
 const saveOwnerKey='ro-cloud-save-owner-v1';
 const saveBox=document.createElement('div');saveBox.hidden=true;const saveStatus=document.createElement('p');saveBox.append(saveStatus);panel.append(saveBox);
-function saveButton(label,fn){const b=document.createElement('button');b.type='button';b.className='ro-btn';b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){saveStatus.textContent='雲端存檔：'+e.message}finally{b.disabled=false}};saveBox.append(b)}
+function saveButton(label,fn){const b=document.createElement('button');b.type='button';b.className='ro-btn';b.textContent=label;b.hidden=true;b.style.display='none';b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){saveStatus.textContent='雲端存檔：'+e.message}finally{b.disabled=false}};saveBox.append(b)}
 async function saveContext(){const {db,user}=await window.roPlazaClient();if(!user)throw Error('請先登入');return {db,user}}
 function localSnapshot(){return Object.fromEntries(saveKeys.map(k=>[k,localStorage.getItem(k)]))}
 function validSnapshot(p){return p&&saveKeys.every(k=>Object.hasOwn(p,k)&&(p[k]===null||typeof p[k]==='string'))}
