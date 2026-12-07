@@ -7,13 +7,13 @@ if(localStorage.getItem(resetEpoch)!=='done'){
 }
 const callbackParams=new URLSearchParams(location.hash.slice(1));
 const callbackError=callbackParams.get('error_description')||new URLSearchParams(location.search).get('error_description');
-const dbPromise=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm').then(({createClient})=>createClient('https://loppsqagbgtclziidpnw.supabase.co','sb_publishable_7WDQ1q0u53a3yMnF0wcxNw_gDmdr2_i',{auth:{storageKey:'ro-online-auth-v1'}}));
+const dbPromise=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm').then(({createClient})=>createClient('https://loppsqagbgtclziidpnw.supabase.co','sb_publishable_7WDQ1q0u53a3yMnF0wcxNw_gDmdr2_i',{auth:{storageKey:'ro-online-auth-v1'},realtime:{params:{eventsPerSecond:60}}}));
 const redirect='https://mm5566g2551.github.io/ro-survivors-github-page/';
 const reg=document.querySelector('#sp-register'),login=document.querySelector('#sp-login');
 const msg=(form,s)=>form.querySelector('.sp-error').textContent=s;
 const check=r=>{if(r.error)throw r.error;return r.data};
 const email=document.createElement('label');email.className='sp-field';email.textContent='電子郵件（找回密碼）';const input=document.createElement('input');input.type='email';input.name='email';input.required=true;input.autocomplete='email';email.append(input);reg.elements.username.closest('label').after(email);
-login.elements.username.type='text';login.elements.username.removeAttribute('maxlength');login.elements.username.autocomplete='username';login.elements.username.placeholder='帳號名稱';const releaseLabel=document.createElement('small');releaseLabel.textContent='登入版本 2026.12.07-R81';login.append(releaseLabel);login.querySelectorAll('.sp-note').forEach(n=>n.textContent='使用帳號及密碼登入');
+login.elements.username.type='text';login.elements.username.removeAttribute('maxlength');login.elements.username.autocomplete='username';login.elements.username.placeholder='帳號名稱';const releaseLabel=document.createElement('small');releaseLabel.textContent='登入版本 2026.12.07-R82';login.append(releaseLabel);login.querySelectorAll('.sp-note').forEach(n=>n.textContent='使用帳號及密碼登入');
 for(const selector of ['.rq-head','.sp-check:has([name=questions])','#sp-rq-help','#sp-rq-declined','[data-questions]','#sp-upload','#sp-upload-note'])reg.querySelectorAll(selector).forEach(n=>{n.style.display='none'});
 reg.elements.questions.checked=false;
 document.querySelector('#sp-forgot').style.display='none';
