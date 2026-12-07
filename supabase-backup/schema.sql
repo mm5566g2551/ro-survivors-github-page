@@ -80,3 +80,11 @@ alter table public.ro_inspect enable row level security;
 --   insert into public.ro_gm(user_id) select user_id from public.ro_profiles where nickname='<name>';
 create table public.ro_gm(user_id uuid primary key references auth.users(id) on delete cascade, created_at timestamptz not null default now());
 alter table public.ro_gm enable row level security;
+
+-- ===== AI bots (R98) =====
+-- tables: ro_bots (id,name,job,level,stage,runs,next_at), ro_bot_shop (bot_id,uid,kind,item,price)
+-- RLS: authenticated select only. Writes go through security definer functions:
+--   ro_bot_claim(p_bot text, p_every interval) -> due check + advance next_at
+--   ro_bot_report(p_bot text, p_level int, p_stage int, p_items jsonb) -> inserts stock (cap 8 per bot)
+--   ro_bot_buy(p_uid text) -> atomic delete returning item/price
+-- 15 seed bots b01..b15 (see Supabase ro_bots table).
