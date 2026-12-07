@@ -31,3 +31,7 @@ create policy inspect_update on public.ro_inspect for update to authenticated us
 -- Grants (tables created via SQL get none by default here):
 revoke all on public.ro_inspect from anon, authenticated;
 grant select, insert, update on public.ro_inspect to authenticated;
+
+create policy gm_read on public.ro_gm for select to authenticated using (true);
+revoke all on public.ro_gm from anon, authenticated;
+grant select on public.ro_gm to authenticated;

@@ -75,3 +75,8 @@ create table public.ro_inspect(
   summary jsonb not null check (jsonb_typeof(summary)='object' and octet_length(summary::text) <= 30000),
   updated_at timestamptz not null default now());
 alter table public.ro_inspect enable row level security;
+
+-- GM accounts (added 2026-12-07). Add a GM with:
+--   insert into public.ro_gm(user_id) select user_id from public.ro_profiles where nickname='<name>';
+create table public.ro_gm(user_id uuid primary key references auth.users(id) on delete cascade, created_at timestamptz not null default now());
+alter table public.ro_gm enable row level security;
