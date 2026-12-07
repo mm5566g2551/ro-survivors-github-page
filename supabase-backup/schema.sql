@@ -88,3 +88,7 @@ alter table public.ro_gm enable row level security;
 --   ro_bot_report(p_bot text, p_level int, p_stage int, p_items jsonb) -> inserts stock (cap 8 per bot)
 --   ro_bot_buy(p_uid text) -> atomic delete returning item/price
 -- 15 seed bots b01..b15 (see Supabase ro_bots table).
+
+-- ===== AI bot server-side simulation (R99) =====
+-- ro_bot_pool(kind,tier,item,uid,price): pre-generated loot, topped up by clients (cap 600) via ro_bot_pool_add(jsonb)
+-- ro_bot_cron(): pg_cron job 'ro-bot-cron' every 5 min; advances bots whose next_at<=now() and moves pool items into ro_bot_shop (cap 8/bot)
