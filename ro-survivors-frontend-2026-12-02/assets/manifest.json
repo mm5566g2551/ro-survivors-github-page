@@ -2565,27 +2565,27 @@
       },
       "genetic": {
         "m": {
-          "json": "parts/body_alchemist_m.json",
+          "json": "parts/body_genetic_m.json",
           "palettes": 4
         },
         "f": {
-          "json": "parts/body_alchemist_f.json",
+          "json": "parts/body_genetic_f.json",
           "palettes": 4
         }
       },
       "mechanic": {
         "m": {
-          "json": "parts/body_blacksmith_m.json",
+          "json": "parts/body_mechanic_m.json",
           "palettes": 4
         },
         "f": {
-          "json": "parts/body_blacksmith_f.json",
+          "json": "parts/body_mechanic_f.json",
           "palettes": 4
         }
       },
       "kagerou": {
         "m": {
-          "json": "parts/body_ninja_m.json",
+          "json": "parts/body_kagerou_m.json",
           "palettes": 4
         },
         "f": {
@@ -2595,12 +2595,12 @@
       },
       "rebellion": {
         "m": {
-          "json": "parts/body_gunslinger_m.json",
-          "palettes": 4
+          "json": "parts/body_rebellion_m.json",
+          "palettes": 1
         },
         "f": {
-          "json": "parts/body_gunslinger_f.json",
-          "palettes": 4
+          "json": "parts/body_rebellion_f.json",
+          "palettes": 1
         }
       },
       "star_emperor": {
