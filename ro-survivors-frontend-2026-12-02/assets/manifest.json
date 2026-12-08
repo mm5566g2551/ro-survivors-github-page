@@ -2472,6 +2472,16 @@
           "json": "parts/body_guillotine_cross_f.json",
           "palettes": 4
         }
+      },
+      "shadow_chaser": {
+        "m": {
+          "json": "parts/body_rogue_m.json",
+          "palettes": 4
+        },
+        "f": {
+          "json": "parts/body_rogue_f.json",
+          "palettes": 4
+        }
       }
     },
     "heads": {
@@ -16263,6 +16273,98 @@
           "13046": "parts/equip/wpn_assassin_f_dagger.json",
           "13420": "parts/equip/wpn_assassin_f_sword.json"
         }
+      },
+      "shadow_chaser": {
+        "m": {
+          "1104": "parts/equip/wpn_rogue_m_sword.json",
+          "1105": "parts/equip/wpn_rogue_m_sword.json",
+          "1108": "parts/equip/wpn_rogue_m_sword.json",
+          "1110": "parts/equip/wpn_rogue_m_sword.json",
+          "1125": "parts/equip/wpn_rogue_m_1125.json",
+          "1127": "parts/equip/wpn_rogue_m_1127.json",
+          "1128": "parts/equip/wpn_rogue_m_1128.json",
+          "1135": "parts/equip/wpn_rogue_m_sword.json",
+          "1201": "parts/equip/wpn_rogue_m_dagger.json",
+          "1202": "parts/equip/wpn_rogue_m_dagger.json",
+          "1207": "parts/equip/wpn_rogue_m_1207.json",
+          "1208": "parts/equip/wpn_rogue_m_1208.json",
+          "1209": "parts/equip/wpn_rogue_m_1207.json",
+          "1210": "parts/equip/wpn_rogue_m_dagger.json",
+          "1213": "parts/equip/wpn_rogue_m_dagger.json",
+          "1214": "parts/equip/wpn_rogue_m_dagger.json",
+          "1216": "parts/equip/wpn_rogue_m_1216.json",
+          "1217": "parts/equip/wpn_rogue_m_1217.json",
+          "1218": "parts/equip/wpn_rogue_m_1216.json",
+          "1219": "parts/equip/wpn_rogue_m_1219.json",
+          "1220": "parts/equip/wpn_rogue_m_1220.json",
+          "1221": "parts/equip/wpn_rogue_m_1219.json",
+          "1222": "parts/equip/wpn_rogue_m_dagger.json",
+          "1228": "parts/equip/wpn_rogue_m_dagger.json",
+          "1234": "parts/equip/wpn_rogue_m_dagger.json",
+          "1250": "parts/equip/wpn_rogue_m_dagger.json",
+          "1253": "parts/equip/wpn_rogue_m_dagger.json",
+          "1261": "parts/equip/wpn_rogue_m_dagger.json",
+          "1265": "parts/equip/wpn_rogue_m_dagger.json",
+          "1701": "parts/equip/wpn_rogue_m_bow.json",
+          "1702": "parts/equip/wpn_rogue_m_bow.json",
+          "1704": "parts/equip/wpn_rogue_m_bow.json",
+          "1707": "parts/equip/wpn_rogue_m_bow.json",
+          "1708": "parts/equip/wpn_rogue_m_bow.json",
+          "1710": "parts/equip/wpn_rogue_m_1711.json",
+          "1711": "parts/equip/wpn_rogue_m_1711.json",
+          "1718": "parts/equip/wpn_rogue_m_bow.json",
+          "1722": "parts/equip/wpn_rogue_m_bow.json",
+          "1724": "parts/equip/wpn_rogue_m_bow.json",
+          "1734": "parts/equip/wpn_rogue_m_bow.json",
+          "13030": "parts/equip/wpn_rogue_m_dagger.json",
+          "13046": "parts/equip/wpn_rogue_m_dagger.json",
+          "13420": "parts/equip/wpn_rogue_m_sword.json"
+        },
+        "f": {
+          "1104": "parts/equip/wpn_rogue_f_sword.json",
+          "1105": "parts/equip/wpn_rogue_f_sword.json",
+          "1108": "parts/equip/wpn_rogue_f_sword.json",
+          "1110": "parts/equip/wpn_rogue_f_sword.json",
+          "1125": "parts/equip/wpn_rogue_f_1125.json",
+          "1127": "parts/equip/wpn_rogue_f_1127.json",
+          "1128": "parts/equip/wpn_rogue_f_1128.json",
+          "1135": "parts/equip/wpn_rogue_f_sword.json",
+          "1201": "parts/equip/wpn_rogue_f_dagger.json",
+          "1202": "parts/equip/wpn_rogue_f_dagger.json",
+          "1207": "parts/equip/wpn_rogue_f_1207.json",
+          "1208": "parts/equip/wpn_rogue_f_1208.json",
+          "1209": "parts/equip/wpn_rogue_f_1207.json",
+          "1210": "parts/equip/wpn_rogue_f_dagger.json",
+          "1213": "parts/equip/wpn_rogue_f_dagger.json",
+          "1214": "parts/equip/wpn_rogue_f_dagger.json",
+          "1216": "parts/equip/wpn_rogue_f_1216.json",
+          "1217": "parts/equip/wpn_rogue_f_1217.json",
+          "1218": "parts/equip/wpn_rogue_f_1216.json",
+          "1219": "parts/equip/wpn_rogue_f_1219.json",
+          "1220": "parts/equip/wpn_rogue_f_1220.json",
+          "1221": "parts/equip/wpn_rogue_f_1219.json",
+          "1222": "parts/equip/wpn_rogue_f_dagger.json",
+          "1228": "parts/equip/wpn_rogue_f_dagger.json",
+          "1234": "parts/equip/wpn_rogue_f_dagger.json",
+          "1250": "parts/equip/wpn_rogue_f_dagger.json",
+          "1253": "parts/equip/wpn_rogue_f_dagger.json",
+          "1261": "parts/equip/wpn_rogue_f_dagger.json",
+          "1265": "parts/equip/wpn_rogue_f_dagger.json",
+          "1701": "parts/equip/wpn_rogue_f_bow.json",
+          "1702": "parts/equip/wpn_rogue_f_bow.json",
+          "1704": "parts/equip/wpn_rogue_f_bow.json",
+          "1707": "parts/equip/wpn_rogue_f_bow.json",
+          "1708": "parts/equip/wpn_rogue_f_bow.json",
+          "1710": "parts/equip/wpn_rogue_f_1711.json",
+          "1711": "parts/equip/wpn_rogue_f_1711.json",
+          "1718": "parts/equip/wpn_rogue_f_bow.json",
+          "1722": "parts/equip/wpn_rogue_f_bow.json",
+          "1724": "parts/equip/wpn_rogue_f_bow.json",
+          "1734": "parts/equip/wpn_rogue_f_bow.json",
+          "13030": "parts/equip/wpn_rogue_f_dagger.json",
+          "13046": "parts/equip/wpn_rogue_f_dagger.json",
+          "13420": "parts/equip/wpn_rogue_f_sword.json"
+        }
       }
     },
     "shields": {
@@ -17104,6 +17206,34 @@
           "2115": "parts/equip/sh_assassin_f_2101.json",
           "2116": "parts/equip/sh_assassin_f_2101.json",
           "2124": "parts/equip/sh_assassin_f_2101.json"
+        }
+      },
+      "shadow_chaser": {
+        "m": {
+          "2101": "parts/equip/sh_rogue_m_2101.json",
+          "2102": "parts/equip/sh_rogue_m_2101.json",
+          "2103": "parts/equip/sh_rogue_m_2103.json",
+          "2104": "parts/equip/sh_rogue_m_2103.json",
+          "2107": "parts/equip/sh_rogue_m_2101.json",
+          "2108": "parts/equip/sh_rogue_m_2101.json",
+          "2110": "parts/equip/sh_rogue_m_2101.json",
+          "2114": "parts/equip/sh_rogue_m_2101.json",
+          "2115": "parts/equip/sh_rogue_m_2101.json",
+          "2116": "parts/equip/sh_rogue_m_2101.json",
+          "2124": "parts/equip/sh_rogue_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_rogue_f_2101.json",
+          "2102": "parts/equip/sh_rogue_f_2101.json",
+          "2103": "parts/equip/sh_rogue_f_2103.json",
+          "2104": "parts/equip/sh_rogue_f_2103.json",
+          "2107": "parts/equip/sh_rogue_f_2101.json",
+          "2108": "parts/equip/sh_rogue_f_2101.json",
+          "2110": "parts/equip/sh_rogue_f_2101.json",
+          "2114": "parts/equip/sh_rogue_f_2101.json",
+          "2115": "parts/equip/sh_rogue_f_2101.json",
+          "2116": "parts/equip/sh_rogue_f_2101.json",
+          "2124": "parts/equip/sh_rogue_f_2101.json"
         }
       }
     },
