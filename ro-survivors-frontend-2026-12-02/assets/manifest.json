@@ -2562,6 +2562,66 @@
           "json": "parts/body_sura_f.json",
           "palettes": 4
         }
+      },
+      "genetic": {
+        "m": {
+          "json": "parts/body_alchemist_m.json",
+          "palettes": 4
+        },
+        "f": {
+          "json": "parts/body_alchemist_f.json",
+          "palettes": 4
+        }
+      },
+      "mechanic": {
+        "m": {
+          "json": "parts/body_blacksmith_m.json",
+          "palettes": 4
+        },
+        "f": {
+          "json": "parts/body_blacksmith_f.json",
+          "palettes": 4
+        }
+      },
+      "kagerou": {
+        "m": {
+          "json": "parts/body_ninja_m.json",
+          "palettes": 4
+        },
+        "f": {
+          "json": "parts/body_ninja_f.json",
+          "palettes": 4
+        }
+      },
+      "rebellion": {
+        "m": {
+          "json": "parts/body_gunslinger_m.json",
+          "palettes": 4
+        },
+        "f": {
+          "json": "parts/body_gunslinger_f.json",
+          "palettes": 4
+        }
+      },
+      "star_emperor": {
+        "m": {
+          "json": "parts/body_star_gladiator_m.json",
+          "palettes": 4
+        },
+        "f": {
+          "json": "parts/body_star_gladiator_f.json",
+          "palettes": 4
+        }
+      },
+      "soul_reaper": {
+        "m": {
+          "json": "parts/body_soul_linker_m.json",
+          "palettes": 4
+        },
+        "f": {
+          "json": "parts/body_soul_linker_f.json",
+          "palettes": 4
+        }
       }
     },
     "heads": {
@@ -16943,6 +17003,258 @@
           "1812": "parts/equip/wpn_monk_f_1812.json",
           "1813": "parts/equip/wpn_monk_f_1813.json"
         }
+      },
+      "genetic": {
+        "m": {
+          "1104": "parts/equip/wpn_alchemist_m_sword.json",
+          "1105": "parts/equip/wpn_alchemist_m_sword.json",
+          "1108": "parts/equip/wpn_alchemist_m_sword.json",
+          "1125": "parts/equip/wpn_alchemist_m_sword.json",
+          "1127": "parts/equip/wpn_alchemist_m_1127.json",
+          "1128": "parts/equip/wpn_alchemist_m_1128.json",
+          "1135": "parts/equip/wpn_alchemist_m_sword.json",
+          "1202": "parts/equip/wpn_alchemist_m_dagger.json",
+          "1208": "parts/equip/wpn_alchemist_m_1208.json",
+          "1213": "parts/equip/wpn_alchemist_m_dagger.json",
+          "1214": "parts/equip/wpn_alchemist_m_dagger.json",
+          "1217": "parts/equip/wpn_alchemist_m_1217.json",
+          "1220": "parts/equip/wpn_alchemist_m_1220.json",
+          "1301": "parts/equip/wpn_alchemist_m_axe.json",
+          "1302": "parts/equip/wpn_alchemist_m_axe.json",
+          "1304": "parts/equip/wpn_alchemist_m_axe.json",
+          "1309": "parts/equip/wpn_alchemist_m_axe.json",
+          "1351": "parts/equip/wpn_alchemist_m_2haxe.json",
+          "1352": "parts/equip/wpn_alchemist_m_2haxe.json",
+          "1355": "parts/equip/wpn_alchemist_m_1355.json",
+          "1370": "parts/equip/wpn_alchemist_m_2haxe.json",
+          "1377": "parts/equip/wpn_alchemist_m_2haxe.json",
+          "1501": "parts/equip/wpn_alchemist_m_mace.json",
+          "1502": "parts/equip/wpn_alchemist_m_mace.json",
+          "1504": "parts/equip/wpn_alchemist_m_1504.json",
+          "1505": "parts/equip/wpn_alchemist_m_1505.json",
+          "1506": "parts/equip/wpn_alchemist_m_1505.json",
+          "1508": "parts/equip/wpn_alchemist_m_mace.json",
+          "1511": "parts/equip/wpn_alchemist_m_mace.json",
+          "1513": "parts/equip/wpn_alchemist_m_mace.json",
+          "1517": "parts/equip/wpn_alchemist_m_1517.json",
+          "1518": "parts/equip/wpn_alchemist_m_1517.json",
+          "1519": "parts/equip/wpn_alchemist_m_1519.json",
+          "1528": "parts/equip/wpn_alchemist_m_mace.json",
+          "13030": "parts/equip/wpn_alchemist_m_dagger.json",
+          "13420": "parts/equip/wpn_alchemist_m_sword.json"
+        },
+        "f": {
+          "1104": "parts/equip/wpn_alchemist_f_sword.json",
+          "1105": "parts/equip/wpn_alchemist_f_sword.json",
+          "1108": "parts/equip/wpn_alchemist_f_sword.json",
+          "1125": "parts/equip/wpn_alchemist_f_1125.json",
+          "1127": "parts/equip/wpn_alchemist_f_1127.json",
+          "1128": "parts/equip/wpn_alchemist_f_1128.json",
+          "1135": "parts/equip/wpn_alchemist_f_sword.json",
+          "1202": "parts/equip/wpn_alchemist_f_dagger.json",
+          "1208": "parts/equip/wpn_alchemist_f_1208.json",
+          "1213": "parts/equip/wpn_alchemist_f_dagger.json",
+          "1214": "parts/equip/wpn_alchemist_f_dagger.json",
+          "1217": "parts/equip/wpn_alchemist_f_1217.json",
+          "1220": "parts/equip/wpn_alchemist_f_1220.json",
+          "1301": "parts/equip/wpn_alchemist_f_axe.json",
+          "1302": "parts/equip/wpn_alchemist_f_axe.json",
+          "1304": "parts/equip/wpn_alchemist_f_axe.json",
+          "1309": "parts/equip/wpn_alchemist_f_axe.json",
+          "1351": "parts/equip/wpn_alchemist_f_2haxe.json",
+          "1352": "parts/equip/wpn_alchemist_f_2haxe.json",
+          "1355": "parts/equip/wpn_alchemist_f_1355.json",
+          "1370": "parts/equip/wpn_alchemist_f_2haxe.json",
+          "1377": "parts/equip/wpn_alchemist_f_2haxe.json",
+          "1501": "parts/equip/wpn_alchemist_f_mace.json",
+          "1502": "parts/equip/wpn_alchemist_f_mace.json",
+          "1504": "parts/equip/wpn_alchemist_f_1504.json",
+          "1505": "parts/equip/wpn_alchemist_f_1505.json",
+          "1506": "parts/equip/wpn_alchemist_f_1505.json",
+          "1508": "parts/equip/wpn_alchemist_f_mace.json",
+          "1511": "parts/equip/wpn_alchemist_f_mace.json",
+          "1513": "parts/equip/wpn_alchemist_f_mace.json",
+          "1517": "parts/equip/wpn_alchemist_f_1517.json",
+          "1518": "parts/equip/wpn_alchemist_f_1517.json",
+          "1519": "parts/equip/wpn_alchemist_f_1519.json",
+          "1528": "parts/equip/wpn_alchemist_f_mace.json",
+          "13030": "parts/equip/wpn_alchemist_f_dagger.json",
+          "13420": "parts/equip/wpn_alchemist_f_sword.json"
+        }
+      },
+      "mechanic": {
+        "m": {
+          "1104": "parts/equip/wpn_blacksmith_m_sword.json",
+          "1105": "parts/equip/wpn_blacksmith_m_sword.json",
+          "1108": "parts/equip/wpn_blacksmith_m_sword.json",
+          "1125": "parts/equip/wpn_blacksmith_m_1125.json",
+          "1127": "parts/equip/wpn_blacksmith_m_1127.json",
+          "1128": "parts/equip/wpn_blacksmith_m_1128.json",
+          "1135": "parts/equip/wpn_blacksmith_m_sword.json",
+          "1202": "parts/equip/wpn_blacksmith_m_dagger.json",
+          "1208": "parts/equip/wpn_blacksmith_m_1208.json",
+          "1213": "parts/equip/wpn_blacksmith_m_dagger.json",
+          "1214": "parts/equip/wpn_blacksmith_m_dagger.json",
+          "1217": "parts/equip/wpn_blacksmith_m_1217.json",
+          "1220": "parts/equip/wpn_blacksmith_m_1220.json",
+          "1301": "parts/equip/wpn_blacksmith_m_axe.json",
+          "1302": "parts/equip/wpn_blacksmith_m_axe.json",
+          "1304": "parts/equip/wpn_blacksmith_m_axe.json",
+          "1309": "parts/equip/wpn_blacksmith_m_axe.json",
+          "1351": "parts/equip/wpn_blacksmith_m_2haxe.json",
+          "1352": "parts/equip/wpn_blacksmith_m_2haxe.json",
+          "1355": "parts/equip/wpn_blacksmith_m_1355.json",
+          "1370": "parts/equip/wpn_blacksmith_m_2haxe.json",
+          "1377": "parts/equip/wpn_blacksmith_m_2haxe.json",
+          "1501": "parts/equip/wpn_blacksmith_m_mace.json",
+          "1502": "parts/equip/wpn_blacksmith_m_mace.json",
+          "1504": "parts/equip/wpn_blacksmith_m_1504.json",
+          "1505": "parts/equip/wpn_blacksmith_m_1505.json",
+          "1506": "parts/equip/wpn_blacksmith_m_1505.json",
+          "1508": "parts/equip/wpn_blacksmith_m_mace.json",
+          "1511": "parts/equip/wpn_blacksmith_m_mace.json",
+          "1513": "parts/equip/wpn_blacksmith_m_mace.json",
+          "1517": "parts/equip/wpn_blacksmith_m_1517.json",
+          "1518": "parts/equip/wpn_blacksmith_m_1517.json",
+          "1519": "parts/equip/wpn_blacksmith_m_1519.json",
+          "1528": "parts/equip/wpn_blacksmith_m_mace.json",
+          "13030": "parts/equip/wpn_blacksmith_m_dagger.json",
+          "13420": "parts/equip/wpn_blacksmith_m_sword.json"
+        },
+        "f": {
+          "1104": "parts/equip/wpn_blacksmith_f_sword.json",
+          "1105": "parts/equip/wpn_blacksmith_f_sword.json",
+          "1108": "parts/equip/wpn_blacksmith_f_sword.json",
+          "1125": "parts/equip/wpn_blacksmith_f_1125.json",
+          "1127": "parts/equip/wpn_blacksmith_f_1127.json",
+          "1128": "parts/equip/wpn_blacksmith_f_1128.json",
+          "1135": "parts/equip/wpn_blacksmith_f_sword.json",
+          "1202": "parts/equip/wpn_blacksmith_f_dagger.json",
+          "1208": "parts/equip/wpn_blacksmith_f_1208.json",
+          "1213": "parts/equip/wpn_blacksmith_f_dagger.json",
+          "1214": "parts/equip/wpn_blacksmith_f_dagger.json",
+          "1217": "parts/equip/wpn_blacksmith_f_1217.json",
+          "1220": "parts/equip/wpn_blacksmith_f_1220.json",
+          "1301": "parts/equip/wpn_blacksmith_f_axe.json",
+          "1302": "parts/equip/wpn_blacksmith_f_axe.json",
+          "1304": "parts/equip/wpn_blacksmith_f_axe.json",
+          "1309": "parts/equip/wpn_blacksmith_f_axe.json",
+          "1351": "parts/equip/wpn_blacksmith_f_2haxe.json",
+          "1352": "parts/equip/wpn_blacksmith_f_2haxe.json",
+          "1355": "parts/equip/wpn_blacksmith_f_1355.json",
+          "1370": "parts/equip/wpn_blacksmith_f_2haxe.json",
+          "1377": "parts/equip/wpn_blacksmith_f_2haxe.json",
+          "1501": "parts/equip/wpn_blacksmith_f_mace.json",
+          "1502": "parts/equip/wpn_blacksmith_f_mace.json",
+          "1504": "parts/equip/wpn_blacksmith_f_1504.json",
+          "1505": "parts/equip/wpn_blacksmith_f_1505.json",
+          "1506": "parts/equip/wpn_blacksmith_f_1505.json",
+          "1508": "parts/equip/wpn_blacksmith_f_mace.json",
+          "1511": "parts/equip/wpn_blacksmith_f_mace.json",
+          "1513": "parts/equip/wpn_blacksmith_f_mace.json",
+          "1517": "parts/equip/wpn_blacksmith_f_1517.json",
+          "1518": "parts/equip/wpn_blacksmith_f_1517.json",
+          "1519": "parts/equip/wpn_blacksmith_f_1519.json",
+          "1528": "parts/equip/wpn_blacksmith_f_mace.json",
+          "13030": "parts/equip/wpn_blacksmith_f_dagger.json",
+          "13420": "parts/equip/wpn_blacksmith_f_sword.json"
+        }
+      },
+      "kagerou": {
+        "m": {
+          "1201": "parts/equip/wpn_ninja_m_dagger.json",
+          "1202": "parts/equip/wpn_ninja_m_dagger.json",
+          "1207": "parts/equip/wpn_ninja_m_dagger.json",
+          "1208": "parts/equip/wpn_ninja_m_dagger.json",
+          "1209": "parts/equip/wpn_ninja_m_dagger.json",
+          "1213": "parts/equip/wpn_ninja_m_dagger.json",
+          "1214": "parts/equip/wpn_ninja_m_dagger.json",
+          "1216": "parts/equip/wpn_ninja_m_dagger.json",
+          "1217": "parts/equip/wpn_ninja_m_dagger.json",
+          "1218": "parts/equip/wpn_ninja_m_dagger.json",
+          "1219": "parts/equip/wpn_ninja_m_dagger.json",
+          "1220": "parts/equip/wpn_ninja_m_dagger.json",
+          "1221": "parts/equip/wpn_ninja_m_dagger.json",
+          "1222": "parts/equip/wpn_ninja_m_dagger.json",
+          "1228": "parts/equip/wpn_ninja_m_dagger.json",
+          "1234": "parts/equip/wpn_ninja_m_dagger.json",
+          "13001": "parts/equip/wpn_ninja_m_dagger.json",
+          "13006": "parts/equip/wpn_ninja_m_dagger.json",
+          "13007": "parts/equip/wpn_ninja_m_dagger.json",
+          "13011": "parts/equip/wpn_ninja_m_dagger.json",
+          "13030": "parts/equip/wpn_ninja_m_dagger.json",
+          "13301": "parts/equip/wpn_ninja_m_huuma.json",
+          "13303": "parts/equip/wpn_ninja_m_huuma.json"
+        },
+        "f": {
+          "1201": "parts/equip/wpn_ninja_f_dagger.json",
+          "1202": "parts/equip/wpn_ninja_f_dagger.json",
+          "1207": "parts/equip/wpn_ninja_f_dagger.json",
+          "1208": "parts/equip/wpn_ninja_f_dagger.json",
+          "1209": "parts/equip/wpn_ninja_f_dagger.json",
+          "1213": "parts/equip/wpn_ninja_f_dagger.json",
+          "1214": "parts/equip/wpn_ninja_f_dagger.json",
+          "1216": "parts/equip/wpn_ninja_f_dagger.json",
+          "1217": "parts/equip/wpn_ninja_f_dagger.json",
+          "1218": "parts/equip/wpn_ninja_f_dagger.json",
+          "1219": "parts/equip/wpn_ninja_f_dagger.json",
+          "1220": "parts/equip/wpn_ninja_f_dagger.json",
+          "1221": "parts/equip/wpn_ninja_f_dagger.json",
+          "1222": "parts/equip/wpn_ninja_f_dagger.json",
+          "1228": "parts/equip/wpn_ninja_f_dagger.json",
+          "1234": "parts/equip/wpn_ninja_f_dagger.json",
+          "13001": "parts/equip/wpn_ninja_f_dagger.json",
+          "13006": "parts/equip/wpn_ninja_f_dagger.json",
+          "13007": "parts/equip/wpn_ninja_f_dagger.json",
+          "13011": "parts/equip/wpn_ninja_f_dagger.json",
+          "13030": "parts/equip/wpn_ninja_f_dagger.json",
+          "13301": "parts/equip/wpn_ninja_f_huuma.json",
+          "13303": "parts/equip/wpn_ninja_f_huuma.json"
+        }
+      },
+      "rebellion": {
+        "m": {
+          "13101": "parts/equip/wpn_gunslinger_m_pistol.json",
+          "13104": "parts/equip/wpn_gunslinger_m_pistol.json",
+          "13150": "parts/equip/wpn_gunslinger_m_13150.json",
+          "13151": "parts/equip/wpn_gunslinger_m_13151.json",
+          "13152": "parts/equip/wpn_gunslinger_m_13151.json",
+          "13156": "parts/equip/wpn_gunslinger_m_13156.json",
+          "13160": "parts/equip/wpn_gunslinger_m_13160.json"
+        },
+        "f": {
+          "13101": "parts/equip/wpn_gunslinger_f_pistol.json",
+          "13104": "parts/equip/wpn_gunslinger_f_pistol.json",
+          "13150": "parts/equip/wpn_gunslinger_f_13150.json",
+          "13151": "parts/equip/wpn_gunslinger_f_13151.json",
+          "13152": "parts/equip/wpn_gunslinger_f_13151.json",
+          "13156": "parts/equip/wpn_gunslinger_f_13156.json",
+          "13160": "parts/equip/wpn_gunslinger_f_13160.json"
+        }
+      },
+      "soul_reaper": {
+        "m": {
+          "1601": "parts/equip/wpn_soul_linker_m_rod.json",
+          "1602": "parts/equip/wpn_soul_linker_m_rod.json",
+          "1604": "parts/equip/wpn_soul_linker_m_rod.json",
+          "1607": "parts/equip/wpn_soul_linker_m_rod.json",
+          "1610": "parts/equip/wpn_soul_linker_m_1610.json",
+          "1612": "parts/equip/wpn_soul_linker_m_1610.json",
+          "1613": "parts/equip/wpn_soul_linker_m_1613.json",
+          "1648": "parts/equip/wpn_soul_linker_m_rod.json",
+          "1663": "parts/equip/wpn_soul_linker_m_rod.json"
+        },
+        "f": {
+          "1601": "parts/equip/wpn_soul_linker_f_rod.json",
+          "1602": "parts/equip/wpn_soul_linker_f_rod.json",
+          "1604": "parts/equip/wpn_soul_linker_f_rod.json",
+          "1607": "parts/equip/wpn_soul_linker_f_rod.json",
+          "1610": "parts/equip/wpn_soul_linker_f_1610.json",
+          "1612": "parts/equip/wpn_soul_linker_f_1610.json",
+          "1613": "parts/equip/wpn_soul_linker_f_1613.json",
+          "1648": "parts/equip/wpn_soul_linker_f_rod.json",
+          "1663": "parts/equip/wpn_soul_linker_f_rod.json"
+        }
       }
     },
     "shields": {
@@ -18036,6 +18348,174 @@
           "2115": "parts/equip/sh_monk_f_2101.json",
           "2116": "parts/equip/sh_monk_f_2101.json",
           "2124": "parts/equip/sh_monk_f_2101.json"
+        }
+      },
+      "genetic": {
+        "m": {
+          "2101": "parts/equip/sh_alchemist_m_2101.json",
+          "2102": "parts/equip/sh_alchemist_m_2101.json",
+          "2103": "parts/equip/sh_alchemist_m_2103.json",
+          "2104": "parts/equip/sh_alchemist_m_2103.json",
+          "2107": "parts/equip/sh_alchemist_m_2101.json",
+          "2108": "parts/equip/sh_alchemist_m_2101.json",
+          "2110": "parts/equip/sh_alchemist_m_2101.json",
+          "2114": "parts/equip/sh_alchemist_m_2101.json",
+          "2115": "parts/equip/sh_alchemist_m_2101.json",
+          "2116": "parts/equip/sh_alchemist_m_2101.json",
+          "2124": "parts/equip/sh_alchemist_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_alchemist_f_2101.json",
+          "2102": "parts/equip/sh_alchemist_f_2101.json",
+          "2103": "parts/equip/sh_alchemist_f_2103.json",
+          "2104": "parts/equip/sh_alchemist_f_2103.json",
+          "2107": "parts/equip/sh_alchemist_f_2101.json",
+          "2108": "parts/equip/sh_alchemist_f_2101.json",
+          "2110": "parts/equip/sh_alchemist_f_2101.json",
+          "2114": "parts/equip/sh_alchemist_f_2101.json",
+          "2115": "parts/equip/sh_alchemist_f_2101.json",
+          "2116": "parts/equip/sh_alchemist_f_2101.json",
+          "2124": "parts/equip/sh_alchemist_f_2101.json"
+        }
+      },
+      "mechanic": {
+        "m": {
+          "2101": "parts/equip/sh_blacksmith_m_2101.json",
+          "2102": "parts/equip/sh_blacksmith_m_2101.json",
+          "2103": "parts/equip/sh_blacksmith_m_2103.json",
+          "2104": "parts/equip/sh_blacksmith_m_2103.json",
+          "2107": "parts/equip/sh_blacksmith_m_2101.json",
+          "2108": "parts/equip/sh_blacksmith_m_2101.json",
+          "2110": "parts/equip/sh_blacksmith_m_2101.json",
+          "2114": "parts/equip/sh_blacksmith_m_2101.json",
+          "2115": "parts/equip/sh_blacksmith_m_2101.json",
+          "2116": "parts/equip/sh_blacksmith_m_2101.json",
+          "2124": "parts/equip/sh_blacksmith_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_blacksmith_f_2101.json",
+          "2102": "parts/equip/sh_blacksmith_f_2101.json",
+          "2103": "parts/equip/sh_blacksmith_f_2103.json",
+          "2104": "parts/equip/sh_blacksmith_f_2103.json",
+          "2107": "parts/equip/sh_blacksmith_f_2101.json",
+          "2108": "parts/equip/sh_blacksmith_f_2101.json",
+          "2110": "parts/equip/sh_blacksmith_f_2101.json",
+          "2114": "parts/equip/sh_blacksmith_f_2101.json",
+          "2115": "parts/equip/sh_blacksmith_f_2101.json",
+          "2116": "parts/equip/sh_blacksmith_f_2101.json",
+          "2124": "parts/equip/sh_blacksmith_f_2101.json"
+        }
+      },
+      "kagerou": {
+        "m": {
+          "2101": "parts/equip/sh_ninja_m_2101.json",
+          "2102": "parts/equip/sh_ninja_m_2101.json",
+          "2103": "parts/equip/sh_ninja_m_2103.json",
+          "2104": "parts/equip/sh_ninja_m_2103.json",
+          "2107": "parts/equip/sh_ninja_m_2101.json",
+          "2108": "parts/equip/sh_ninja_m_2101.json",
+          "2110": "parts/equip/sh_ninja_m_2101.json",
+          "2114": "parts/equip/sh_ninja_m_2101.json",
+          "2115": "parts/equip/sh_ninja_m_2101.json",
+          "2116": "parts/equip/sh_ninja_m_2101.json",
+          "2124": "parts/equip/sh_ninja_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_ninja_f_2101.json",
+          "2102": "parts/equip/sh_ninja_f_2101.json",
+          "2103": "parts/equip/sh_ninja_f_2103.json",
+          "2104": "parts/equip/sh_ninja_f_2103.json",
+          "2107": "parts/equip/sh_ninja_f_2101.json",
+          "2108": "parts/equip/sh_ninja_f_2101.json",
+          "2110": "parts/equip/sh_ninja_f_2101.json",
+          "2114": "parts/equip/sh_ninja_f_2101.json",
+          "2115": "parts/equip/sh_ninja_f_2101.json",
+          "2116": "parts/equip/sh_ninja_f_2101.json",
+          "2124": "parts/equip/sh_ninja_f_2101.json"
+        }
+      },
+      "rebellion": {
+        "m": {
+          "2101": "parts/equip/sh_gunslinger_m_2101.json",
+          "2102": "parts/equip/sh_gunslinger_m_2101.json",
+          "2103": "parts/equip/sh_gunslinger_m_2103.json",
+          "2104": "parts/equip/sh_gunslinger_m_2103.json",
+          "2107": "parts/equip/sh_gunslinger_m_2101.json",
+          "2108": "parts/equip/sh_gunslinger_m_2101.json",
+          "2110": "parts/equip/sh_gunslinger_m_2101.json",
+          "2114": "parts/equip/sh_gunslinger_m_2101.json",
+          "2115": "parts/equip/sh_gunslinger_m_2101.json",
+          "2116": "parts/equip/sh_gunslinger_m_2101.json",
+          "2124": "parts/equip/sh_gunslinger_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_gunslinger_f_2101.json",
+          "2102": "parts/equip/sh_gunslinger_f_2101.json",
+          "2103": "parts/equip/sh_gunslinger_f_2103.json",
+          "2104": "parts/equip/sh_gunslinger_f_2103.json",
+          "2107": "parts/equip/sh_gunslinger_f_2101.json",
+          "2108": "parts/equip/sh_gunslinger_f_2101.json",
+          "2110": "parts/equip/sh_gunslinger_f_2101.json",
+          "2114": "parts/equip/sh_gunslinger_f_2101.json",
+          "2115": "parts/equip/sh_gunslinger_f_2101.json",
+          "2116": "parts/equip/sh_gunslinger_f_2101.json",
+          "2124": "parts/equip/sh_gunslinger_f_2101.json"
+        }
+      },
+      "star_emperor": {
+        "m": {
+          "2101": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2102": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2103": "parts/equip/sh_star_gladiator_m_2103.json",
+          "2104": "parts/equip/sh_star_gladiator_m_2103.json",
+          "2107": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2108": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2110": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2114": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2115": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2116": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2124": "parts/equip/sh_star_gladiator_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2102": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2103": "parts/equip/sh_star_gladiator_f_2103.json",
+          "2104": "parts/equip/sh_star_gladiator_f_2103.json",
+          "2107": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2108": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2110": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2114": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2115": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2116": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2124": "parts/equip/sh_star_gladiator_f_2101.json"
+        }
+      },
+      "soul_reaper": {
+        "m": {
+          "2101": "parts/equip/sh_soul_linker_m_2101.json",
+          "2102": "parts/equip/sh_soul_linker_m_2101.json",
+          "2103": "parts/equip/sh_soul_linker_m_2101.json",
+          "2104": "parts/equip/sh_soul_linker_m_2101.json",
+          "2107": "parts/equip/sh_soul_linker_m_2101.json",
+          "2108": "parts/equip/sh_soul_linker_m_2101.json",
+          "2110": "parts/equip/sh_soul_linker_m_2101.json",
+          "2114": "parts/equip/sh_soul_linker_m_2101.json",
+          "2115": "parts/equip/sh_soul_linker_m_2101.json",
+          "2116": "parts/equip/sh_soul_linker_m_2101.json",
+          "2124": "parts/equip/sh_soul_linker_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_soul_linker_f_2101.json",
+          "2102": "parts/equip/sh_soul_linker_f_2101.json",
+          "2103": "parts/equip/sh_soul_linker_f_2101.json",
+          "2104": "parts/equip/sh_soul_linker_f_2101.json",
+          "2107": "parts/equip/sh_soul_linker_f_2101.json",
+          "2108": "parts/equip/sh_soul_linker_f_2101.json",
+          "2110": "parts/equip/sh_soul_linker_f_2101.json",
+          "2114": "parts/equip/sh_soul_linker_f_2101.json",
+          "2115": "parts/equip/sh_soul_linker_f_2101.json",
+          "2116": "parts/equip/sh_soul_linker_f_2101.json",
+          "2124": "parts/equip/sh_soul_linker_f_2101.json"
         }
       }
     },
