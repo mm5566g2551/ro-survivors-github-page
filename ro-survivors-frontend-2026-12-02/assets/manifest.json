@@ -2475,11 +2475,11 @@
       },
       "shadow_chaser": {
         "m": {
-          "json": "parts/body_rogue_m.json",
+          "json": "parts/body_shadow_chaser_m.json",
           "palettes": 4
         },
         "f": {
-          "json": "parts/body_rogue_f.json",
+          "json": "parts/body_shadow_chaser_f.json",
           "palettes": 4
         }
       }
