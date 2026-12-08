@@ -2465,7 +2465,7 @@
       },
       "guillotine_cross": {
         "m": {
-          "json": "parts/body_assassin_m.json",
+          "json": "parts/body_guillotine_cross_m.json",
           "palettes": 4
         },
         "f": {
