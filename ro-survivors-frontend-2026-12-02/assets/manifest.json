@@ -2505,7 +2505,7 @@
       },
       "warlock": {
         "m": {
-          "json": "parts/body_wizard_m.json",
+          "json": "parts/body_warlock_m.json",
           "palettes": 4
         },
         "f": {
@@ -2515,7 +2515,7 @@
       },
       "sorcerer": {
         "m": {
-          "json": "parts/body_sage_m.json",
+          "json": "parts/body_sorcerer_m.json",
           "palettes": 4
         },
         "f": {
