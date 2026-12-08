@@ -2495,11 +2495,11 @@
       },
       "royal_guard": {
         "m": {
-          "json": "parts/body_crusader_m.json",
+          "json": "parts/body_royal_guard_m.json",
           "palettes": 4
         },
         "f": {
-          "json": "parts/body_crusader_f.json",
+          "json": "parts/body_royal_guard_f.json",
           "palettes": 4
         }
       }
