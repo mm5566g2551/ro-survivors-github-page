@@ -2525,17 +2525,17 @@
       },
       "ranger": {
         "m": {
-          "json": "parts/body_hunter_m.json",
+          "json": "parts/body_ranger_m.json",
           "palettes": 4
         },
         "f": {
-          "json": "parts/body_hunter_f.json",
+          "json": "parts/body_ranger_f.json",
           "palettes": 4
         }
       },
       "minstrel": {
         "m": {
-          "json": "parts/body_bard_m.json",
+          "json": "parts/body_minstrel_m.json",
           "palettes": 4
         },
         "f": {
@@ -2545,21 +2545,21 @@
       },
       "arch_bishop": {
         "m": {
-          "json": "parts/body_priest_m.json",
+          "json": "parts/body_arch_bishop_m.json",
           "palettes": 4
         },
         "f": {
-          "json": "parts/body_priest_f.json",
+          "json": "parts/body_arch_bishop_f.json",
           "palettes": 4
         }
       },
       "sura": {
         "m": {
-          "json": "parts/body_monk_m.json",
+          "json": "parts/body_sura_m.json",
           "palettes": 4
         },
         "f": {
-          "json": "parts/body_monk_f.json",
+          "json": "parts/body_sura_f.json",
           "palettes": 4
         }
       }
