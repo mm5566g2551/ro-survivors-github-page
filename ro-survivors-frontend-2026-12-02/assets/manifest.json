@@ -2509,7 +2509,7 @@
           "palettes": 4
         },
         "f": {
-          "json": "parts/body_wizard_f.json",
+          "json": "parts/body_warlock_f.json",
           "palettes": 4
         }
       },
@@ -2519,7 +2519,7 @@
           "palettes": 4
         },
         "f": {
-          "json": "parts/body_sage_f.json",
+          "json": "parts/body_sorcerer_f.json",
           "palettes": 4
         }
       }
