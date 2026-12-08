@@ -2485,11 +2485,11 @@
       },
       "rune_knight": {
         "m": {
-          "json": "parts/body_knight_m.json",
+          "json": "parts/body_rune_knight_m.json",
           "palettes": 4
         },
         "f": {
-          "json": "parts/body_knight_f.json",
+          "json": "parts/body_rune_knight_f.json",
           "palettes": 4
         }
       }
