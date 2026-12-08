@@ -2462,6 +2462,16 @@
           "json": "parts/body_sniper_f.json",
           "palettes": 4
         }
+      },
+      "guillotine_cross": {
+        "m": {
+          "json": "parts/body_assassin_m.json",
+          "palettes": 4
+        },
+        "f": {
+          "json": "parts/body_assassin_f.json",
+          "palettes": 4
+        }
       }
     },
     "heads": {
@@ -16171,6 +16181,88 @@
           "1722": "parts/equip/wpn_sniper_f_bow.json",
           "1734": "parts/equip/wpn_sniper_f_bow.json"
         }
+      },
+      "guillotine_cross": {
+        "m": {
+          "1104": "parts/equip/wpn_assassin_m_sword.json",
+          "1105": "parts/equip/wpn_assassin_m_sword.json",
+          "1108": "parts/equip/wpn_assassin_m_sword.json",
+          "1110": "parts/equip/wpn_assassin_m_sword.json",
+          "1125": "parts/equip/wpn_assassin_m_1125.json",
+          "1127": "parts/equip/wpn_assassin_m_1127.json",
+          "1128": "parts/equip/wpn_assassin_m_1128.json",
+          "1135": "parts/equip/wpn_assassin_m_sword.json",
+          "1201": "parts/equip/wpn_assassin_m_dagger.json",
+          "1202": "parts/equip/wpn_assassin_m_dagger.json",
+          "1207": "parts/equip/wpn_assassin_m_dagger.json",
+          "1208": "parts/equip/wpn_assassin_m_dagger.json",
+          "1209": "parts/equip/wpn_assassin_m_dagger.json",
+          "1210": "parts/equip/wpn_assassin_m_dagger.json",
+          "1213": "parts/equip/wpn_assassin_m_dagger.json",
+          "1214": "parts/equip/wpn_assassin_m_dagger.json",
+          "1216": "parts/equip/wpn_assassin_m_dagger.json",
+          "1217": "parts/equip/wpn_assassin_m_dagger.json",
+          "1218": "parts/equip/wpn_assassin_m_dagger.json",
+          "1219": "parts/equip/wpn_assassin_m_dagger.json",
+          "1220": "parts/equip/wpn_assassin_m_dagger.json",
+          "1221": "parts/equip/wpn_assassin_m_dagger.json",
+          "1222": "parts/equip/wpn_assassin_m_dagger.json",
+          "1228": "parts/equip/wpn_assassin_m_dagger.json",
+          "1234": "parts/equip/wpn_assassin_m_dagger.json",
+          "1250": "parts/equip/wpn_assassin_m_dagger.json",
+          "1252": "parts/equip/wpn_assassin_m_katar.json",
+          "1253": "parts/equip/wpn_assassin_m_dagger.json",
+          "1254": "parts/equip/wpn_assassin_m_katar.json",
+          "1256": "parts/equip/wpn_assassin_m_katar.json",
+          "1258": "parts/equip/wpn_assassin_m_katar.json",
+          "1261": "parts/equip/wpn_assassin_m_dagger.json",
+          "1262": "parts/equip/wpn_assassin_m_katar.json",
+          "1265": "parts/equip/wpn_assassin_m_dagger.json",
+          "1277": "parts/equip/wpn_assassin_m_katar.json",
+          "13030": "parts/equip/wpn_assassin_m_dagger.json",
+          "13046": "parts/equip/wpn_assassin_m_dagger.json",
+          "13420": "parts/equip/wpn_assassin_m_sword.json"
+        },
+        "f": {
+          "1104": "parts/equip/wpn_assassin_f_sword.json",
+          "1105": "parts/equip/wpn_assassin_f_sword.json",
+          "1108": "parts/equip/wpn_assassin_f_sword.json",
+          "1110": "parts/equip/wpn_assassin_f_sword.json",
+          "1125": "parts/equip/wpn_assassin_f_1125.json",
+          "1127": "parts/equip/wpn_assassin_f_1127.json",
+          "1128": "parts/equip/wpn_assassin_f_1128.json",
+          "1135": "parts/equip/wpn_assassin_f_sword.json",
+          "1201": "parts/equip/wpn_assassin_f_dagger.json",
+          "1202": "parts/equip/wpn_assassin_f_dagger.json",
+          "1207": "parts/equip/wpn_assassin_f_dagger.json",
+          "1208": "parts/equip/wpn_assassin_f_dagger.json",
+          "1209": "parts/equip/wpn_assassin_f_dagger.json",
+          "1210": "parts/equip/wpn_assassin_f_dagger.json",
+          "1213": "parts/equip/wpn_assassin_f_dagger.json",
+          "1214": "parts/equip/wpn_assassin_f_dagger.json",
+          "1216": "parts/equip/wpn_assassin_f_dagger.json",
+          "1217": "parts/equip/wpn_assassin_f_dagger.json",
+          "1218": "parts/equip/wpn_assassin_f_dagger.json",
+          "1219": "parts/equip/wpn_assassin_f_dagger.json",
+          "1220": "parts/equip/wpn_assassin_f_dagger.json",
+          "1221": "parts/equip/wpn_assassin_f_dagger.json",
+          "1222": "parts/equip/wpn_assassin_f_dagger.json",
+          "1228": "parts/equip/wpn_assassin_f_dagger.json",
+          "1234": "parts/equip/wpn_assassin_f_dagger.json",
+          "1250": "parts/equip/wpn_assassin_f_dagger.json",
+          "1252": "parts/equip/wpn_assassin_f_katar.json",
+          "1253": "parts/equip/wpn_assassin_f_dagger.json",
+          "1254": "parts/equip/wpn_assassin_f_katar.json",
+          "1256": "parts/equip/wpn_assassin_f_katar.json",
+          "1258": "parts/equip/wpn_assassin_f_katar.json",
+          "1261": "parts/equip/wpn_assassin_f_dagger.json",
+          "1262": "parts/equip/wpn_assassin_f_katar.json",
+          "1265": "parts/equip/wpn_assassin_f_dagger.json",
+          "1277": "parts/equip/wpn_assassin_f_katar.json",
+          "13030": "parts/equip/wpn_assassin_f_dagger.json",
+          "13046": "parts/equip/wpn_assassin_f_dagger.json",
+          "13420": "parts/equip/wpn_assassin_f_sword.json"
+        }
       }
     },
     "shields": {
@@ -16985,10 +17077,50 @@
           "2116": "parts/equip/sh_sniper_f_2101.json",
           "2124": "parts/equip/sh_sniper_f_2101.json"
         }
+      },
+      "guillotine_cross": {
+        "m": {
+          "2101": "parts/equip/sh_assassin_m_2101.json",
+          "2102": "parts/equip/sh_assassin_m_2101.json",
+          "2103": "parts/equip/sh_assassin_m_2103.json",
+          "2104": "parts/equip/sh_assassin_m_2103.json",
+          "2107": "parts/equip/sh_assassin_m_2101.json",
+          "2108": "parts/equip/sh_assassin_m_2101.json",
+          "2110": "parts/equip/sh_assassin_m_2101.json",
+          "2114": "parts/equip/sh_assassin_m_2101.json",
+          "2115": "parts/equip/sh_assassin_m_2101.json",
+          "2116": "parts/equip/sh_assassin_m_2101.json",
+          "2124": "parts/equip/sh_assassin_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_assassin_f_2101.json",
+          "2102": "parts/equip/sh_assassin_f_2101.json",
+          "2103": "parts/equip/sh_assassin_f_2103.json",
+          "2104": "parts/equip/sh_assassin_f_2103.json",
+          "2107": "parts/equip/sh_assassin_f_2101.json",
+          "2108": "parts/equip/sh_assassin_f_2101.json",
+          "2110": "parts/equip/sh_assassin_f_2101.json",
+          "2114": "parts/equip/sh_assassin_f_2101.json",
+          "2115": "parts/equip/sh_assassin_f_2101.json",
+          "2116": "parts/equip/sh_assassin_f_2101.json",
+          "2124": "parts/equip/sh_assassin_f_2101.json"
+        }
       }
     },
     "dual": {
       "assassin": {
+        "m": {
+          "단검_단검": "parts/equip/wpn_assassin_m_dagger_dagger.json",
+          "단검_검": "parts/equip/wpn_assassin_m_dagger_sword.json",
+          "검_검": "parts/equip/wpn_assassin_m_sword_sword.json"
+        },
+        "f": {
+          "단검_단검": "parts/equip/wpn_assassin_f_dagger_dagger.json",
+          "단검_검": "parts/equip/wpn_assassin_f_dagger_sword.json",
+          "검_검": "parts/equip/wpn_assassin_f_sword_sword.json"
+        }
+      },
+      "guillotine_cross": {
         "m": {
           "단검_단검": "parts/equip/wpn_assassin_m_dagger_dagger.json",
           "단검_검": "parts/equip/wpn_assassin_m_dagger_sword.json",
