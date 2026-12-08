@@ -7,7 +7,7 @@
 - 僅供自己與朋友遊玩；原作已關閉並授權開源修改。
 
 ## 架構重點
-- 前端是 Vite 打包後的壓縮檔 `build/main-B5fPZH1M-r151.js`、`build/soul_linker-JI7_ZzFw-r132.js`(職業/技能/天賦)、`build/talents-C3qgea03.js`；沒有原始碼，直接修改壓縮檔(用精確字串替換並先備份)。
+- 前端是 Vite 打包後的壓縮檔 `build/main-B5fPZH1M-r152.js`、`build/soul_linker-JI7_ZzFw-r132.js`(職業/技能/天賦)、`build/talents-C3qgea03.js`；沒有原始碼，直接修改壓縮檔(用精確字串替換並先備份)。
 - `data-game-mode="standalone"`：使用 `RoPlazaNet`(Supabase Realtime) 取代原作 WebSocket；組隊/合作多數顯示「尚未連接伺服器」。
 - 登入/雲端存檔在 `online-lobby.js`：帳號名 → RPC `ro_login_email` → `signInWithPassword`；設定 `window.roAuthenticatedName`，主程式已 patch 讓 `at.current/at.logout`、`pb-name`、`pb-register` 認得它。
 - 廣場同步 (`RoPlazaNet`)：channel `ro-plaza-v1`；移動用 **Broadcast** event `mv`(≥150ms)；Presence 只在名稱/外觀改變或每 >20s 才 track。原因：頻繁 presence 會觸發 `ClientPresenceRateLimitReached` 使 channel 被關閉(玩家一下就消失)。
