@@ -32,9 +32,9 @@ jobs:
         run: |
           cd ro-survivors-frontend-2026-12-02
           node --input-type=module --check < online-lobby.js
-          node --input-type=module --check < build/main-B5fPZH1M-r128.js
+          node --input-type=module --check < build/main-B5fPZH1M-r129.js
           grep -F 'ro-cloud-save-owner-v1' online-lobby.js
-          grep -F 'class RoPlazaNet' build/main-B5fPZH1M-r128.js
+          grep -F 'class RoPlazaNet' build/main-B5fPZH1M-r129.js
       - name: Stage the game
         run: |
           mkdir -p "$RUNNER_TEMP/pages"
