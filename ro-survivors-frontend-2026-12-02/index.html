@@ -29,7 +29,7 @@
     <meta property="og:description" content="A free Ragnarok Online–inspired survivors game in your browser. No sign-up, no ads." />
     
     <script src="./ro-bots.js?v=R132"></script>
-    <script type="module" crossorigin src="./build/main-B5fPZH1M-r202.js"></script>
+    <script type="module" crossorigin src="./build/main-B5fPZH1M-r203.js"></script>
     <link rel="modulepreload" crossorigin href="./build/soul_linker-JI7_ZzFw-r132.js">
     <link rel="modulepreload" crossorigin href="./build/CanvasPool-bLqDWbUq.js">
     <link rel="modulepreload" crossorigin href="./build/TextStyle-CK9MK7vO.js">
@@ -38,6 +38,7 @@
   <style>#sp-register input:not([type=checkbox]),#sp-login input{pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important;touch-action:auto!important}#sp-register fieldset,#sp-login fieldset{pointer-events:auto!important}</style><style>.sp-foot .sp-links{display:none!important}html.ro-authenticated .lobby-name.self.guest::after,html.ro-authenticated .lobby-name.self.guest::before{content:none!important;display:none!important}</style>
 <style id="ro-splash-layout-fix">#charselect .select-window .btn-row:not(.ro-action-row){position:static;margin:8px 0 0;padding:0;background:none;border-top:0}#charselect .select-window .btn-row.ro-action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:-8px;margin:8px -8px -8px;padding:8px}#charselect .ro-action-row #btn-create,#charselect .ro-action-row #btn-play{grid-column:auto;width:100%}#splash .sp-card{z-index:4;min-height:0;max-height:calc(100dvh - 100px)}#splash .sp-card .ro-body{min-height:0;overflow-y:auto;overscroll-behavior:contain}#splash .sp-foot{z-index:3;pointer-events:none}#splash .sp-foot a{pointer-events:auto}@media(max-width:700px) and (orientation:portrait){#splash .sp-card{max-height:calc(100dvh - 280px)}}@media(orientation:landscape) and (max-height:500px){#splash .sp-card{max-height:calc(100dvh - 24px)}}@media (min-width:821px),(max-height:560px) and (max-width:1100px){#splash .sp-logo{grid-column:1;grid-row:1}#splash .sp-card{grid-column:2;grid-row:1}#splash>p[role=status]{position:absolute;left:6vw;top:64px;max-width:45vw;margin:0;z-index:5;pointer-events:none}}</style>
 <style id="ro-ios-picker-fix">@supports (-webkit-touch-callout:none){#picker{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}#picker .pk-inner{max-height:none;overflow:visible;padding-bottom:calc(28px + env(safe-area-inset-bottom))}}</style>
+<style id="ro-runchat-lift">@media (max-width:700px),(pointer:coarse){#run-chat{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 108px)!important;width:min(320px,calc(100vw - 24px))}}</style>
 </head>
   <body>
     <!-- Cloudflare no cifra los correos de la página (su script no corre en la ventana del aviso legal del juego) -->
@@ -847,7 +848,7 @@
     <div id="loading" class="overlay hidden"><div class="loading-ring"></div><div class="loading-text">Cargando assets de Ragnarok…</div></div>
 
     <!--/email_off-->
-  <script type="module" src="./online-lobby.js?v=20261209-R202"></script>
+  <script type="module" src="./online-lobby.js?v=20261209-R203"></script>
 <script id="ro-drop-opts-js">(function(){try{var cb=document.getElementById('ro-lite-cb'),bt=document.getElementById('ro-lootmin');if(!cb||!bt)return;var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};window.ROLITE=ls.get('roLite')==='1';window.ROLOOTMIN=parseInt(ls.get('roLootMin')||'2',10)||0;
 var ZH={Common:'普通',Uncommon:'優良',Rare:'稀有',Epic:'史詩',Legendary:'傳說',Relic:'聖物'};function names(){return typeof window.ROQ==='function'?window.ROQ().map(function(x){return ZH[x]||x}):[]}
 function paint(){cb.checked=!!window.ROLITE;var n=names();if(window.ROLOOTMIN>=n.length)window.ROLOOTMIN=Math.max(0,n.length-1);bt.classList.toggle('hidden',!window.ROLITE);bt.textContent='拾取：'+(window.ROLOOTMIN<=0?'全部':(n[window.ROLOOTMIN]||'?')+'以上')}
