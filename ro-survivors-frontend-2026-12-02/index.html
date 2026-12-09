@@ -29,7 +29,7 @@
     <meta property="og:description" content="A free Ragnarok Online–inspired survivors game in your browser. No sign-up, no ads." />
     
     <script src="./ro-bots.js?v=R132"></script>
-    <script type="module" crossorigin src="./build/main-B5fPZH1M-r161.js"></script>
+    <script type="module" crossorigin src="./build/main-B5fPZH1M-r162.js"></script>
     <link rel="modulepreload" crossorigin href="./build/soul_linker-JI7_ZzFw-r132.js">
     <link rel="modulepreload" crossorigin href="./build/CanvasPool-bLqDWbUq.js">
     <link rel="modulepreload" crossorigin href="./build/TextStyle-CK9MK7vO.js">
@@ -65,6 +65,10 @@
           <span class="chip hidden" id="speed-btn"><span id="speed-label">x1</span></span>
         </div>
         <div id="weather"></div>
+        <div id="ro-drop-opts" style="display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:4px;pointer-events:auto">
+          <label class="chip" id="ro-lite" style="cursor:pointer;display:inline-flex;gap:4px;align-items:center"><input type="checkbox" id="ro-lite-cb"> 精簡掉落</label>
+          <span class="chip hidden" id="ro-lootmin" style="cursor:pointer"></span>
+        </div>
         <button class="ro-btn small hidden" id="finish-btn" type="button">Acabar partida</button>
         <button class="ro-btn small hidden" id="bank-btn" type="button"><span id="bank-label">Subidas</span> <b id="bank-n">0</b><kbd class="desktop-only">B</kbd><kbd class="pad-key">Y</kbd></button>
       </div>
@@ -843,6 +847,12 @@
     <div id="loading" class="overlay hidden"><div class="loading-ring"></div><div class="loading-text">Cargando assets de Ragnarok…</div></div>
 
     <!--/email_off-->
-  <script type="module" src="./online-lobby.js?v=20261208-R161"></script>
+  <script type="module" src="./online-lobby.js?v=20261209-R162"></script>
+<script id="ro-drop-opts-js">(function(){try{var cb=document.getElementById('ro-lite-cb'),bt=document.getElementById('ro-lootmin');if(!cb||!bt)return;var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};window.ROLITE=ls.get('roLite')==='1';window.ROLOOTMIN=parseInt(ls.get('roLootMin')||'2',10)||0;
+var ZH={Common:'普通',Uncommon:'優良',Rare:'稀有',Epic:'史詩',Legendary:'傳說',Relic:'聖物'};function names(){return typeof window.ROQ==='function'?window.ROQ().map(function(x){return ZH[x]||x}):[]}
+function paint(){cb.checked=!!window.ROLITE;var n=names();if(window.ROLOOTMIN>=n.length)window.ROLOOTMIN=Math.max(0,n.length-1);bt.classList.toggle('hidden',!window.ROLITE);bt.textContent='拾取：'+(window.ROLOOTMIN<=0?'全部':(n[window.ROLOOTMIN]||'?')+'以上')}
+cb.addEventListener('change',function(){window.ROLITE=cb.checked;ls.set('roLite',cb.checked?'1':'0');paint()});
+bt.addEventListener('click',function(e){e.preventDefault();var n=names().length||1;window.ROLOOTMIN=(window.ROLOOTMIN+1)%n;ls.set('roLootMin',String(window.ROLOOTMIN));paint()});
+paint();setTimeout(paint,1500)}catch(e){}})()</script>
 </body>
 </html>
