@@ -13,7 +13,7 @@ const reg=document.querySelector('#sp-register'),login=document.querySelector('#
 const msg=(form,s)=>form.querySelector('.sp-error').textContent=s;
 const check=r=>{if(r.error)throw r.error;return r.data};
 const email=document.createElement('label');email.className='sp-field';email.textContent='電子郵件（找回密碼）';const input=document.createElement('input');input.type='email';input.name='email';input.required=true;input.autocomplete='email';email.append(input);
-login.elements.username.type='text';login.elements.username.removeAttribute('maxlength');login.elements.username.autocomplete='username';login.elements.username.placeholder='帳號名稱';const releaseLabel=document.createElement('small');releaseLabel.textContent='登入版本 2026.12.09-R195';login.append(releaseLabel);login.querySelectorAll('.sp-note').forEach(n=>n.textContent='使用帳號及密碼登入');
+login.elements.username.type='text';login.elements.username.removeAttribute('maxlength');login.elements.username.autocomplete='username';login.elements.username.placeholder='帳號名稱';const releaseLabel=document.createElement('small');releaseLabel.textContent='登入版本 2026.12.09-R196';login.append(releaseLabel);login.querySelectorAll('.sp-note').forEach(n=>n.textContent='使用帳號及密碼登入');
 for(const selector of ['.rq-head','.sp-check:has([name=questions])','#sp-rq-help','#sp-rq-declined','[data-questions]','#sp-upload','#sp-upload-note'])reg.querySelectorAll(selector).forEach(n=>{n.style.display='none'});
 reg.elements.questions.checked=false;
 document.querySelector('#sp-forgot').style.display='none';
@@ -43,7 +43,7 @@ async function connectOnline(session){
 }
 
 const notice=document.createElement('p');notice.setAttribute('role','status');notice.style.cssText='padding:8px;color:#234c85;overflow-wrap:anywhere';document.querySelector('#splash .sp-logo').after(notice);
-const resend=document.createElement('button');resend.type='button';resend.className='ro-btn';resend.textContent='重寄驗證信（舊帳號）';reg.append(resend);
+const resend=document.createElement('button');resend.type='button';resend.className='ro-btn';resend.textContent='重寄驗證信（舊帳號）';resend.style.display='none';reg.append(resend);
 resend.onclick=async()=>{if(!input.reportValidity())return;resend.disabled=true;try{const db=await dbPromise;check(await db.auth.resend({type:'signup',email:input.value.trim(),options:{emailRedirectTo:redirect}}));msg(reg,'驗證信已寄出，請查看信箱。')}catch(e){msg(reg,e.message)}finally{resend.disabled=false}};
 async function restoreAccount(){if(callbackParams.get('type')==='recovery')return;try{const db=await dbPromise;if(callbackError){notice.textContent='驗證連結無效或已過期，請登入或重寄驗證信。';return}const {session}=check(await db.auth.getSession());if(session){const {user}=check(await db.auth.getUser());if(user.id===session.user.id){notice.textContent='電子郵件已驗證，帳號已登入。';await enter(session)}}}catch(e){notice.textContent='帳號狀態確認失敗：'+e.message}}
 queueMicrotask(restoreAccount);
