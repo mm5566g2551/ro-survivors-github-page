@@ -224,6 +224,7 @@
     "rice_cake_boy": "sprites/rice_cake_boy.json",
     "the_paper": "sprites/the_paper.json",
     "wooden_golem": "sprites/wooden_golem.json",
+    "training_dummy": "sprites/wooden_golem.json",
     "stone_shooter": "sprites/stone_shooter.json",
     "leaf_cat": "sprites/leaf_cat.json",
     "kapha": "sprites/kapha.json",
