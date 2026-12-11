@@ -2481,6 +2481,16 @@
           "palettes": 4
         }
       },
+      "shadow_cross": {
+        "m": {
+          "json": "parts/body_shadow_cross_m.json",
+          "palettes": 1
+        },
+        "f": {
+          "json": "parts/body_shadow_cross_f.json",
+          "palettes": 1
+        }
+      },
       "shadow_chaser": {
         "m": {
           "json": "parts/body_shadow_chaser_m.json",
