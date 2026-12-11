@@ -2483,11 +2483,11 @@
       },
       "shadow_cross": {
         "m": {
-          "json": "parts/body_shadow_cross_m.json",
+          "json": "parts/body_shadow_cross_m_v2.json",
           "palettes": 1
         },
         "f": {
-          "json": "parts/body_shadow_cross_f.json",
+          "json": "parts/body_shadow_cross_f_v2.json",
           "palettes": 1
         }
       },
