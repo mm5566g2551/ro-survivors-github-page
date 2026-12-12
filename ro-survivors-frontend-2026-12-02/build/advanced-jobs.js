@@ -19,6 +19,21 @@ export function registerAdvancedJobs({ jobs, localizeJob, kit, effects }, { clas
         continue;
       }
       registeredSkills.set(id, definition);
+      if (options.support) {
+        Ce(id, name, icon, { cd, type: "buff", tags: ["buff", "holy"] },
+          () => description,
+          skill => new cls.pa(skill, q(cd), world => {
+            if (!options.support(world)) return false;
+            world.player.cast();
+            const { x, y } = world.player;
+            if (!playAnimation(effects.original, id, world, x, y)) {
+              const effect = effects[branch.style](world, x, y, 45, style.color);
+              if (effect) world.addFx(effect);
+            }
+            return true;
+          }, ["cd"]));
+        continue;
+      }
       Ce(id, name, icon, {
         cd, type: splash ? "aoe" : "single",
         tags: [...style.tags, splash ? "area" : "single", options.element ?? "shadow"]
@@ -36,7 +51,18 @@ export function registerAdvancedJobs({ jobs, localizeJob, kit, effects }, { clas
       }));
     }
 
-    const paths = branch.skills.flatMap(([id, name, icon]) => [
+    const paths = branch.skills.flatMap(([id, name, icon, , , , , , , , , options]) => options?.support ? [
+      {
+        name: name + " Renewal", desc: "Shorten the cooldown of the healing spell.",
+        steps: [ut.ic(ut.sc("Quick Follow-up", id, 0.06, 3), icon)],
+        final: fin.quick(id + ".a", id, "Unbroken Momentum", icon)
+      },
+      {
+        name: name + " Recovery", desc: "Reduce the time between heals.",
+        steps: [ut.ic(ut.sc("Fast Recovery", id, 0.07, 3), icon)],
+        final: fin.quick(id + ".b", id, "Unbroken Momentum", icon)
+      }
+    ] : [
       {
         name: name + " Mastery", desc: "Increase damage, add critical strikes and mark targets.",
         steps: [
