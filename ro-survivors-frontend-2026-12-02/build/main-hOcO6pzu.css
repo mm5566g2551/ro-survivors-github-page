@@ -8,3 +8,7 @@
 .pk-slot.asking .pk-skill-details, #picker.closing .pk-skill-details { visibility:hidden; }
 
 .tooltip.skill-tip.st-pinned { max-height:calc(min(62dvh, 490px) / var(--ui, 1)); pointer-events:auto; overflow-y:auto; overscroll-behavior:contain; }
+
+/* Keep training overlays behind the skill picker. */
+body:has(#picker:not(.hidden)) #ro-train-sign,
+body:has(#picker:not(.hidden)) #ro-train-panel { display:none !important; }

@@ -18591,6 +18591,54 @@
           "1648": "parts/equip/wpn_soul_linker_f_rod.json",
           "1663": "parts/equip/wpn_soul_linker_f_rod.json"
         }
+      },
+      "star_gladiator": {
+        "m": {
+          "1550": "parts/equip/wpn_sage_m_1550.json",
+          "1553": "parts/equip/wpn_sage_m_1553.json",
+          "1555": "parts/equip/wpn_sage_m_1555.json",
+          "1557": "parts/equip/wpn_sage_m_1557.json",
+          "1558": "parts/equip/wpn_sage_m_1558.json"
+        },
+        "f": {
+          "1550": "parts/equip/wpn_sage_f_1550.json",
+          "1553": "parts/equip/wpn_sage_f_1553.json",
+          "1555": "parts/equip/wpn_sage_f_1555.json",
+          "1557": "parts/equip/wpn_sage_f_1557.json",
+          "1558": "parts/equip/wpn_sage_f_1558.json"
+        }
+      },
+      "star_emperor": {
+        "m": {
+          "1550": "parts/equip/wpn_sage_m_1550.json",
+          "1553": "parts/equip/wpn_sage_m_1553.json",
+          "1555": "parts/equip/wpn_sage_m_1555.json",
+          "1557": "parts/equip/wpn_sage_m_1557.json",
+          "1558": "parts/equip/wpn_sage_m_1558.json"
+        },
+        "f": {
+          "1550": "parts/equip/wpn_sage_f_1550.json",
+          "1553": "parts/equip/wpn_sage_f_1553.json",
+          "1555": "parts/equip/wpn_sage_f_1555.json",
+          "1557": "parts/equip/wpn_sage_f_1557.json",
+          "1558": "parts/equip/wpn_sage_f_1558.json"
+        }
+      },
+      "sky_emperor": {
+        "m": {
+          "1550": "parts/equip/wpn_sage_m_1550.json",
+          "1553": "parts/equip/wpn_sage_m_1553.json",
+          "1555": "parts/equip/wpn_sage_m_1555.json",
+          "1557": "parts/equip/wpn_sage_m_1557.json",
+          "1558": "parts/equip/wpn_sage_m_1558.json"
+        },
+        "f": {
+          "1550": "parts/equip/wpn_sage_f_1550.json",
+          "1553": "parts/equip/wpn_sage_f_1553.json",
+          "1555": "parts/equip/wpn_sage_f_1555.json",
+          "1557": "parts/equip/wpn_sage_f_1557.json",
+          "1558": "parts/equip/wpn_sage_f_1558.json"
+        }
       }
     },
     "shields": {
@@ -20345,6 +20393,18 @@
         }
       },
       "guillotine_cross": {
+        "m": {
+          "단검_단검": "parts/equip/wpn_assassin_m_dagger_dagger.json",
+          "단검_검": "parts/equip/wpn_assassin_m_dagger_sword.json",
+          "검_검": "parts/equip/wpn_assassin_m_sword_sword.json"
+        },
+        "f": {
+          "단검_단검": "parts/equip/wpn_assassin_f_dagger_dagger.json",
+          "단검_검": "parts/equip/wpn_assassin_f_dagger_sword.json",
+          "검_검": "parts/equip/wpn_assassin_f_sword_sword.json"
+        }
+      },
+      "shadow_cross": {
         "m": {
           "단검_단검": "parts/equip/wpn_assassin_m_dagger_dagger.json",
           "단검_검": "parts/equip/wpn_assassin_m_dagger_sword.json",
