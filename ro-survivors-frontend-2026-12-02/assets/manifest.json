@@ -18935,9 +18935,9 @@
     "str_mystery_illusion_cast_bottom": "str/str_mystery_illusion_cast_bottom/str.json",
     "str_mystery_illusion_hit": "str/str_mystery_illusion_hit/str.json",
     "str_rain_of_crystal_attack": "str/str_rain_of_crystal_attack/str.json",
-    "str_rain_of_crystal_attack_bottom": "str/str_rain_of_crystal_attack_bottom/str.json",
-    "str_rain_of_crystal_casting": "str/str_rain_of_crystal_casting/str.json",
-    "str_rain_of_crystal_casting_bottom": "str/str_rain_of_crystal_casting_bottom/str.json",
+    "str_rain_of_crystal_attack_bottom": "str/str_rain_of_crystal_attack_bottom/str-transparent.json",
+    "str_rain_of_crystal_casting": "str/str_rain_of_crystal_casting/str-transparent.json",
+    "str_rain_of_crystal_casting_bottom": "str/str_rain_of_crystal_casting_bottom/str-transparent.json",
     "str_soul_vc_strike_cast": "str/str_soul_vc_strike_cast/str.json",
     "str_soul_vc_strike_cast_bottom": "str/str_soul_vc_strike_cast_bottom/str.json",
     "str_soul_vc_strike_hit": "str/str_soul_vc_strike_hit/str.json"
