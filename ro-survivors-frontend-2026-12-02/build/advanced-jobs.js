@@ -9,9 +9,16 @@ export function registerAdvancedJobs({ jobs, localizeJob, kit, effects }, { clas
     promotions.push(registered);
   }
 
+  const registeredSkills = new Map();
   function makeTree(branch) {
     const style = styles[branch.style];
-    for (const [id, name, icon, cd, damage, range, count, splash, description, burst = 1, mark = 0, options = {}] of branch.skills) {
+    for (const definition of branch.skills) {
+      const [id, name, icon, cd, damage, range, count, splash, description, burst = 1, mark = 0, options = {}] = definition;
+      if (registeredSkills.has(id)) {
+        if (registeredSkills.get(id) !== definition) throw new Error("Conflicting shared skill " + id);
+        continue;
+      }
+      registeredSkills.set(id, definition);
       Ce(id, name, icon, {
         cd, type: splash ? "aoe" : "single",
         tags: [...style.tags, splash ? "area" : "single", options.element ?? "shadow"]
