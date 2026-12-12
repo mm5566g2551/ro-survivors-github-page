@@ -1,3 +1,4 @@
+import { registerAdvancedJobs } from "./advanced-jobs.js";
 import { playAbyssAnimation } from "./abyss-effects.js";
 
 const shadowChaser = {
@@ -63,75 +64,6 @@ const styles = {
   magic: { tags: ["magic"], sound: "ef_tremor", color: 0xba75fc }
 };
 
-export function registerAbyssChaser({ jobs, localizeJob, kit, effects }) {
-  const { Ce, cls, q, ae, ut, tree3, step, fin, stat, L } = kit;
-  for (const job of [shadowChaser, abyssChaser]) {
-    const registered = localizeJob({
-      ...job, start: "envenom", castAction: "attack", scaling: "melee", armor: 0
-    }, ["name", "desc"]);
-    jobs.push(registered);
-    const promotions = job.rank === 3 ? (window.RO_J3_JOBS ??= []) : (window.RO_J4_JOBS ??= []);
-    promotions.push(registered);
-  }
-
-  function makeTree(branch) {
-    const style = styles[branch.style];
-    for (const [id, name, icon, cd, damage, range, count, splash, description, burst = 1, mark = 0] of branch.skills) {
-      Ce(id, name, icon, {
-        cd, type: splash ? "aoe" : "single",
-        tags: [...style.tags, splash ? "area" : "single", "shadow"]
-      }, level => level === 1 ? description : L("+20% damage.", "傷害 +20%。"),
-      skill => new cls.At(skill, {
-        cd: q(cd), dmg: ae(damage, 0.2), count: q(count), target: "strongest", range,
-        splash: q(splash), splashPct: splash ? 0.6 : 0,
-        burst: q(burst), burstGap: 0.09, sound: style.sound,
-        hit: () => ({ sound: style.sound, ...(mark && { mark, markTime: 4 }),
-          ...(id === "chaos_panic" && { stun: 0.5, stunChance: 1 }) }),
-        fx: (world, x, y, radius) => {
-          if (playAbyssAnimation(effects.original, id, world, x, y)) return null;
-          return effects[branch.style](world, x, y, Math.max(24, radius || splash), style.color);
-        }
-      }));
-    }
-
-    const paths = branch.skills.flatMap(([id, name, icon]) => [
-      {
-        name: name + " Mastery", desc: "Increase damage, add critical strikes and mark targets.",
-        steps: [
-          ut.ic(ut.sd("Deep Strike", id, 0.08, 3), icon),
-          step.crit("Precise Strike", id, icon, 3),
-          step.mark("Mark Prey", id, icon, 3),
-          ut.ic(ut.sc("Quick Follow-up", id, 0.06, 3), icon)
-        ],
-        final: fin.heavy(id + ".a", id, "Finishing Strike", icon, 1, 0.25)
-      },
-      {
-        name: name + " Momentum", desc: "Reach more enemies and cast more often.",
-        steps: [
-          ut.ic(ut.sn("Extra Target", id, 1, 2, "objetivo"), icon),
-          ut.ic(ut.sc("Fast Recovery", id, 0.07, 3), icon),
-          step.slow("Crippling Hit", id, icon, 3),
-          ut.ic(ut.sd("Relentless Hit", id, 0.08, 3), icon)
-        ],
-        final: fin.quick(id + ".b", id, "Unbroken Momentum", icon)
-      }
-    ]);
-    const icon = branch.skills[0][2];
-    const passives = [
-      ["Quick Hands", stat.haste(0.02)], ["Shadow Step", stat.speedMult(0.015)],
-      ["Prepared Defense", stat.maxHpPct(0.02)], ["Keen Eye", stat.critChance(0.01)],
-      ["Evasion", stat.flee(0.01)], ["Deadly Focus", stat.critMult(0.05)],
-      ["Wide Reach", stat.areaMult(0.02)], ["Extra Strike", stat.doubleChance(0.015)],
-      ["Hardened", stat.damageReduction(0.01)]
-    ].map(([name, bonus]) => ut.st(name, icon, bonus, 5));
-    return tree3(branch.job, {
-      name: branch.name, icon, desc: branch.skills.map(skill => skill[1]).join(" / "),
-      skills: branch.skills.map(skill => skill[0]), paths, passives
-    });
-  }
-
-  for (const job of [shadowChaser, abyssChaser]) {
-    const trees = branches.filter(branch => branch.job === job.id).map(makeTree);
-    ut.trees(job.id, trees);
-  }
+export function registerAbyssChaser(game) {
+  registerAdvancedJobs(game, { classes: [shadowChaser, abyssChaser], branches, styles, playAnimation: playAbyssAnimation });
 }
