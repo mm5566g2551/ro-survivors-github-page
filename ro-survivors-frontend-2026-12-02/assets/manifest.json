@@ -2770,6 +2770,66 @@
           "json": "parts/body_genetic_f.json",
           "palettes": 4
         }
+      },
+      "oboro": {
+        "m": {
+          "json": "parts/body_ninja_m.json",
+          "palettes": 4
+        },
+        "f": {
+          "json": "parts/body_oboro_f.json",
+          "palettes": 1
+        }
+      },
+      "shinkiro": {
+        "m": {
+          "json": "parts/body_shinkiro_m.json",
+          "palettes": 1
+        },
+        "f": {
+          "json": "parts/body_ninja_f.json",
+          "palettes": 4
+        }
+      },
+      "shiranui": {
+        "m": {
+          "json": "parts/body_ninja_m.json",
+          "palettes": 4
+        },
+        "f": {
+          "json": "parts/body_shiranui_f.json",
+          "palettes": 1
+        }
+      },
+      "night_watch": {
+        "m": {
+          "json": "parts/body_night_watch_m.json",
+          "palettes": 1
+        },
+        "f": {
+          "json": "parts/body_night_watch_f.json",
+          "palettes": 1
+        }
+      },
+      "sky_emperor": {
+        "m": {
+          "json": "parts/body_sky_emperor_m.json",
+          "palettes": 1
+        },
+        "f": {
+          "json": "parts/body_sky_emperor_f.json",
+          "palettes": 1
+        }
+      },
+      "soul_ascetic": {
+        "m": {
+          "json": "parts/body_soul_ascetic_m.json",
+          "palettes": 1
+        },
+        "f": {
+          "json": "parts/body_soul_ascetic_f.json",
+          "palettes": 1
+        }
       }
     },
     "heads": {
@@ -18331,6 +18391,206 @@
           "13030": "parts/equip/wpn_alchemist_f_dagger.json",
           "13420": "parts/equip/wpn_alchemist_f_sword.json"
         }
+      },
+      "oboro": {
+        "m": {
+          "1201": "parts/equip/wpn_ninja_m_dagger.json",
+          "1202": "parts/equip/wpn_ninja_m_dagger.json",
+          "1207": "parts/equip/wpn_ninja_m_dagger.json",
+          "1208": "parts/equip/wpn_ninja_m_dagger.json",
+          "1209": "parts/equip/wpn_ninja_m_dagger.json",
+          "1213": "parts/equip/wpn_ninja_m_dagger.json",
+          "1214": "parts/equip/wpn_ninja_m_dagger.json",
+          "1216": "parts/equip/wpn_ninja_m_dagger.json",
+          "1217": "parts/equip/wpn_ninja_m_dagger.json",
+          "1218": "parts/equip/wpn_ninja_m_dagger.json",
+          "1219": "parts/equip/wpn_ninja_m_dagger.json",
+          "1220": "parts/equip/wpn_ninja_m_dagger.json",
+          "1221": "parts/equip/wpn_ninja_m_dagger.json",
+          "1222": "parts/equip/wpn_ninja_m_dagger.json",
+          "1228": "parts/equip/wpn_ninja_m_dagger.json",
+          "1234": "parts/equip/wpn_ninja_m_dagger.json",
+          "13001": "parts/equip/wpn_ninja_m_dagger.json",
+          "13006": "parts/equip/wpn_ninja_m_dagger.json",
+          "13007": "parts/equip/wpn_ninja_m_dagger.json",
+          "13011": "parts/equip/wpn_ninja_m_dagger.json",
+          "13030": "parts/equip/wpn_ninja_m_dagger.json",
+          "13301": "parts/equip/wpn_ninja_m_huuma.json",
+          "13303": "parts/equip/wpn_ninja_m_huuma.json"
+        },
+        "f": {
+          "1201": "parts/equip/wpn_ninja_f_dagger.json",
+          "1202": "parts/equip/wpn_ninja_f_dagger.json",
+          "1207": "parts/equip/wpn_ninja_f_dagger.json",
+          "1208": "parts/equip/wpn_ninja_f_dagger.json",
+          "1209": "parts/equip/wpn_ninja_f_dagger.json",
+          "1213": "parts/equip/wpn_ninja_f_dagger.json",
+          "1214": "parts/equip/wpn_ninja_f_dagger.json",
+          "1216": "parts/equip/wpn_ninja_f_dagger.json",
+          "1217": "parts/equip/wpn_ninja_f_dagger.json",
+          "1218": "parts/equip/wpn_ninja_f_dagger.json",
+          "1219": "parts/equip/wpn_ninja_f_dagger.json",
+          "1220": "parts/equip/wpn_ninja_f_dagger.json",
+          "1221": "parts/equip/wpn_ninja_f_dagger.json",
+          "1222": "parts/equip/wpn_ninja_f_dagger.json",
+          "1228": "parts/equip/wpn_ninja_f_dagger.json",
+          "1234": "parts/equip/wpn_ninja_f_dagger.json",
+          "13001": "parts/equip/wpn_ninja_f_dagger.json",
+          "13006": "parts/equip/wpn_ninja_f_dagger.json",
+          "13007": "parts/equip/wpn_ninja_f_dagger.json",
+          "13011": "parts/equip/wpn_ninja_f_dagger.json",
+          "13030": "parts/equip/wpn_ninja_f_dagger.json",
+          "13301": "parts/equip/wpn_ninja_f_huuma.json",
+          "13303": "parts/equip/wpn_ninja_f_huuma.json"
+        }
+      },
+      "shinkiro": {
+        "m": {
+          "1201": "parts/equip/wpn_ninja_m_dagger.json",
+          "1202": "parts/equip/wpn_ninja_m_dagger.json",
+          "1207": "parts/equip/wpn_ninja_m_dagger.json",
+          "1208": "parts/equip/wpn_ninja_m_dagger.json",
+          "1209": "parts/equip/wpn_ninja_m_dagger.json",
+          "1213": "parts/equip/wpn_ninja_m_dagger.json",
+          "1214": "parts/equip/wpn_ninja_m_dagger.json",
+          "1216": "parts/equip/wpn_ninja_m_dagger.json",
+          "1217": "parts/equip/wpn_ninja_m_dagger.json",
+          "1218": "parts/equip/wpn_ninja_m_dagger.json",
+          "1219": "parts/equip/wpn_ninja_m_dagger.json",
+          "1220": "parts/equip/wpn_ninja_m_dagger.json",
+          "1221": "parts/equip/wpn_ninja_m_dagger.json",
+          "1222": "parts/equip/wpn_ninja_m_dagger.json",
+          "1228": "parts/equip/wpn_ninja_m_dagger.json",
+          "1234": "parts/equip/wpn_ninja_m_dagger.json",
+          "13001": "parts/equip/wpn_ninja_m_dagger.json",
+          "13006": "parts/equip/wpn_ninja_m_dagger.json",
+          "13007": "parts/equip/wpn_ninja_m_dagger.json",
+          "13011": "parts/equip/wpn_ninja_m_dagger.json",
+          "13030": "parts/equip/wpn_ninja_m_dagger.json",
+          "13301": "parts/equip/wpn_ninja_m_huuma.json",
+          "13303": "parts/equip/wpn_ninja_m_huuma.json"
+        },
+        "f": {
+          "1201": "parts/equip/wpn_ninja_f_dagger.json",
+          "1202": "parts/equip/wpn_ninja_f_dagger.json",
+          "1207": "parts/equip/wpn_ninja_f_dagger.json",
+          "1208": "parts/equip/wpn_ninja_f_dagger.json",
+          "1209": "parts/equip/wpn_ninja_f_dagger.json",
+          "1213": "parts/equip/wpn_ninja_f_dagger.json",
+          "1214": "parts/equip/wpn_ninja_f_dagger.json",
+          "1216": "parts/equip/wpn_ninja_f_dagger.json",
+          "1217": "parts/equip/wpn_ninja_f_dagger.json",
+          "1218": "parts/equip/wpn_ninja_f_dagger.json",
+          "1219": "parts/equip/wpn_ninja_f_dagger.json",
+          "1220": "parts/equip/wpn_ninja_f_dagger.json",
+          "1221": "parts/equip/wpn_ninja_f_dagger.json",
+          "1222": "parts/equip/wpn_ninja_f_dagger.json",
+          "1228": "parts/equip/wpn_ninja_f_dagger.json",
+          "1234": "parts/equip/wpn_ninja_f_dagger.json",
+          "13001": "parts/equip/wpn_ninja_f_dagger.json",
+          "13006": "parts/equip/wpn_ninja_f_dagger.json",
+          "13007": "parts/equip/wpn_ninja_f_dagger.json",
+          "13011": "parts/equip/wpn_ninja_f_dagger.json",
+          "13030": "parts/equip/wpn_ninja_f_dagger.json",
+          "13301": "parts/equip/wpn_ninja_f_huuma.json",
+          "13303": "parts/equip/wpn_ninja_f_huuma.json"
+        }
+      },
+      "shiranui": {
+        "m": {
+          "1201": "parts/equip/wpn_ninja_m_dagger.json",
+          "1202": "parts/equip/wpn_ninja_m_dagger.json",
+          "1207": "parts/equip/wpn_ninja_m_dagger.json",
+          "1208": "parts/equip/wpn_ninja_m_dagger.json",
+          "1209": "parts/equip/wpn_ninja_m_dagger.json",
+          "1213": "parts/equip/wpn_ninja_m_dagger.json",
+          "1214": "parts/equip/wpn_ninja_m_dagger.json",
+          "1216": "parts/equip/wpn_ninja_m_dagger.json",
+          "1217": "parts/equip/wpn_ninja_m_dagger.json",
+          "1218": "parts/equip/wpn_ninja_m_dagger.json",
+          "1219": "parts/equip/wpn_ninja_m_dagger.json",
+          "1220": "parts/equip/wpn_ninja_m_dagger.json",
+          "1221": "parts/equip/wpn_ninja_m_dagger.json",
+          "1222": "parts/equip/wpn_ninja_m_dagger.json",
+          "1228": "parts/equip/wpn_ninja_m_dagger.json",
+          "1234": "parts/equip/wpn_ninja_m_dagger.json",
+          "13001": "parts/equip/wpn_ninja_m_dagger.json",
+          "13006": "parts/equip/wpn_ninja_m_dagger.json",
+          "13007": "parts/equip/wpn_ninja_m_dagger.json",
+          "13011": "parts/equip/wpn_ninja_m_dagger.json",
+          "13030": "parts/equip/wpn_ninja_m_dagger.json",
+          "13301": "parts/equip/wpn_ninja_m_huuma.json",
+          "13303": "parts/equip/wpn_ninja_m_huuma.json"
+        },
+        "f": {
+          "1201": "parts/equip/wpn_ninja_f_dagger.json",
+          "1202": "parts/equip/wpn_ninja_f_dagger.json",
+          "1207": "parts/equip/wpn_ninja_f_dagger.json",
+          "1208": "parts/equip/wpn_ninja_f_dagger.json",
+          "1209": "parts/equip/wpn_ninja_f_dagger.json",
+          "1213": "parts/equip/wpn_ninja_f_dagger.json",
+          "1214": "parts/equip/wpn_ninja_f_dagger.json",
+          "1216": "parts/equip/wpn_ninja_f_dagger.json",
+          "1217": "parts/equip/wpn_ninja_f_dagger.json",
+          "1218": "parts/equip/wpn_ninja_f_dagger.json",
+          "1219": "parts/equip/wpn_ninja_f_dagger.json",
+          "1220": "parts/equip/wpn_ninja_f_dagger.json",
+          "1221": "parts/equip/wpn_ninja_f_dagger.json",
+          "1222": "parts/equip/wpn_ninja_f_dagger.json",
+          "1228": "parts/equip/wpn_ninja_f_dagger.json",
+          "1234": "parts/equip/wpn_ninja_f_dagger.json",
+          "13001": "parts/equip/wpn_ninja_f_dagger.json",
+          "13006": "parts/equip/wpn_ninja_f_dagger.json",
+          "13007": "parts/equip/wpn_ninja_f_dagger.json",
+          "13011": "parts/equip/wpn_ninja_f_dagger.json",
+          "13030": "parts/equip/wpn_ninja_f_dagger.json",
+          "13301": "parts/equip/wpn_ninja_f_huuma.json",
+          "13303": "parts/equip/wpn_ninja_f_huuma.json"
+        }
+      },
+      "night_watch": {
+        "m": {
+          "13101": "parts/equip/wpn_gunslinger_m_pistol.json",
+          "13104": "parts/equip/wpn_gunslinger_m_pistol.json",
+          "13150": "parts/equip/wpn_gunslinger_m_13150.json",
+          "13151": "parts/equip/wpn_gunslinger_m_13151.json",
+          "13152": "parts/equip/wpn_gunslinger_m_13151.json",
+          "13156": "parts/equip/wpn_gunslinger_m_13156.json",
+          "13160": "parts/equip/wpn_gunslinger_m_13160.json"
+        },
+        "f": {
+          "13101": "parts/equip/wpn_gunslinger_f_pistol.json",
+          "13104": "parts/equip/wpn_gunslinger_f_pistol.json",
+          "13150": "parts/equip/wpn_gunslinger_f_13150.json",
+          "13151": "parts/equip/wpn_gunslinger_f_13151.json",
+          "13152": "parts/equip/wpn_gunslinger_f_13151.json",
+          "13156": "parts/equip/wpn_gunslinger_f_13156.json",
+          "13160": "parts/equip/wpn_gunslinger_f_13160.json"
+        }
+      },
+      "soul_ascetic": {
+        "m": {
+          "1601": "parts/equip/wpn_soul_linker_m_rod.json",
+          "1602": "parts/equip/wpn_soul_linker_m_rod.json",
+          "1604": "parts/equip/wpn_soul_linker_m_rod.json",
+          "1607": "parts/equip/wpn_soul_linker_m_rod.json",
+          "1610": "parts/equip/wpn_soul_linker_m_1610.json",
+          "1612": "parts/equip/wpn_soul_linker_m_1610.json",
+          "1613": "parts/equip/wpn_soul_linker_m_1613.json",
+          "1648": "parts/equip/wpn_soul_linker_m_rod.json",
+          "1663": "parts/equip/wpn_soul_linker_m_rod.json"
+        },
+        "f": {
+          "1601": "parts/equip/wpn_soul_linker_f_rod.json",
+          "1602": "parts/equip/wpn_soul_linker_f_rod.json",
+          "1604": "parts/equip/wpn_soul_linker_f_rod.json",
+          "1607": "parts/equip/wpn_soul_linker_f_rod.json",
+          "1610": "parts/equip/wpn_soul_linker_f_1610.json",
+          "1612": "parts/equip/wpn_soul_linker_f_1610.json",
+          "1613": "parts/equip/wpn_soul_linker_f_1613.json",
+          "1648": "parts/equip/wpn_soul_linker_f_rod.json",
+          "1663": "parts/equip/wpn_soul_linker_f_rod.json"
+        }
       }
     },
     "shields": {
@@ -19901,6 +20161,174 @@
           "2116": "parts/equip/sh_alchemist_f_2101.json",
           "2124": "parts/equip/sh_alchemist_f_2101.json"
         }
+      },
+      "oboro": {
+        "m": {
+          "2101": "parts/equip/sh_ninja_m_2101.json",
+          "2102": "parts/equip/sh_ninja_m_2101.json",
+          "2103": "parts/equip/sh_ninja_m_2103.json",
+          "2104": "parts/equip/sh_ninja_m_2103.json",
+          "2107": "parts/equip/sh_ninja_m_2101.json",
+          "2108": "parts/equip/sh_ninja_m_2101.json",
+          "2110": "parts/equip/sh_ninja_m_2101.json",
+          "2114": "parts/equip/sh_ninja_m_2101.json",
+          "2115": "parts/equip/sh_ninja_m_2101.json",
+          "2116": "parts/equip/sh_ninja_m_2101.json",
+          "2124": "parts/equip/sh_ninja_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_ninja_f_2101.json",
+          "2102": "parts/equip/sh_ninja_f_2101.json",
+          "2103": "parts/equip/sh_ninja_f_2103.json",
+          "2104": "parts/equip/sh_ninja_f_2103.json",
+          "2107": "parts/equip/sh_ninja_f_2101.json",
+          "2108": "parts/equip/sh_ninja_f_2101.json",
+          "2110": "parts/equip/sh_ninja_f_2101.json",
+          "2114": "parts/equip/sh_ninja_f_2101.json",
+          "2115": "parts/equip/sh_ninja_f_2101.json",
+          "2116": "parts/equip/sh_ninja_f_2101.json",
+          "2124": "parts/equip/sh_ninja_f_2101.json"
+        }
+      },
+      "shinkiro": {
+        "m": {
+          "2101": "parts/equip/sh_ninja_m_2101.json",
+          "2102": "parts/equip/sh_ninja_m_2101.json",
+          "2103": "parts/equip/sh_ninja_m_2103.json",
+          "2104": "parts/equip/sh_ninja_m_2103.json",
+          "2107": "parts/equip/sh_ninja_m_2101.json",
+          "2108": "parts/equip/sh_ninja_m_2101.json",
+          "2110": "parts/equip/sh_ninja_m_2101.json",
+          "2114": "parts/equip/sh_ninja_m_2101.json",
+          "2115": "parts/equip/sh_ninja_m_2101.json",
+          "2116": "parts/equip/sh_ninja_m_2101.json",
+          "2124": "parts/equip/sh_ninja_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_ninja_f_2101.json",
+          "2102": "parts/equip/sh_ninja_f_2101.json",
+          "2103": "parts/equip/sh_ninja_f_2103.json",
+          "2104": "parts/equip/sh_ninja_f_2103.json",
+          "2107": "parts/equip/sh_ninja_f_2101.json",
+          "2108": "parts/equip/sh_ninja_f_2101.json",
+          "2110": "parts/equip/sh_ninja_f_2101.json",
+          "2114": "parts/equip/sh_ninja_f_2101.json",
+          "2115": "parts/equip/sh_ninja_f_2101.json",
+          "2116": "parts/equip/sh_ninja_f_2101.json",
+          "2124": "parts/equip/sh_ninja_f_2101.json"
+        }
+      },
+      "shiranui": {
+        "m": {
+          "2101": "parts/equip/sh_ninja_m_2101.json",
+          "2102": "parts/equip/sh_ninja_m_2101.json",
+          "2103": "parts/equip/sh_ninja_m_2103.json",
+          "2104": "parts/equip/sh_ninja_m_2103.json",
+          "2107": "parts/equip/sh_ninja_m_2101.json",
+          "2108": "parts/equip/sh_ninja_m_2101.json",
+          "2110": "parts/equip/sh_ninja_m_2101.json",
+          "2114": "parts/equip/sh_ninja_m_2101.json",
+          "2115": "parts/equip/sh_ninja_m_2101.json",
+          "2116": "parts/equip/sh_ninja_m_2101.json",
+          "2124": "parts/equip/sh_ninja_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_ninja_f_2101.json",
+          "2102": "parts/equip/sh_ninja_f_2101.json",
+          "2103": "parts/equip/sh_ninja_f_2103.json",
+          "2104": "parts/equip/sh_ninja_f_2103.json",
+          "2107": "parts/equip/sh_ninja_f_2101.json",
+          "2108": "parts/equip/sh_ninja_f_2101.json",
+          "2110": "parts/equip/sh_ninja_f_2101.json",
+          "2114": "parts/equip/sh_ninja_f_2101.json",
+          "2115": "parts/equip/sh_ninja_f_2101.json",
+          "2116": "parts/equip/sh_ninja_f_2101.json",
+          "2124": "parts/equip/sh_ninja_f_2101.json"
+        }
+      },
+      "night_watch": {
+        "m": {
+          "2101": "parts/equip/sh_gunslinger_m_2101.json",
+          "2102": "parts/equip/sh_gunslinger_m_2101.json",
+          "2103": "parts/equip/sh_gunslinger_m_2103.json",
+          "2104": "parts/equip/sh_gunslinger_m_2103.json",
+          "2107": "parts/equip/sh_gunslinger_m_2101.json",
+          "2108": "parts/equip/sh_gunslinger_m_2101.json",
+          "2110": "parts/equip/sh_gunslinger_m_2101.json",
+          "2114": "parts/equip/sh_gunslinger_m_2101.json",
+          "2115": "parts/equip/sh_gunslinger_m_2101.json",
+          "2116": "parts/equip/sh_gunslinger_m_2101.json",
+          "2124": "parts/equip/sh_gunslinger_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_gunslinger_f_2101.json",
+          "2102": "parts/equip/sh_gunslinger_f_2101.json",
+          "2103": "parts/equip/sh_gunslinger_f_2103.json",
+          "2104": "parts/equip/sh_gunslinger_f_2103.json",
+          "2107": "parts/equip/sh_gunslinger_f_2101.json",
+          "2108": "parts/equip/sh_gunslinger_f_2101.json",
+          "2110": "parts/equip/sh_gunslinger_f_2101.json",
+          "2114": "parts/equip/sh_gunslinger_f_2101.json",
+          "2115": "parts/equip/sh_gunslinger_f_2101.json",
+          "2116": "parts/equip/sh_gunslinger_f_2101.json",
+          "2124": "parts/equip/sh_gunslinger_f_2101.json"
+        }
+      },
+      "sky_emperor": {
+        "m": {
+          "2101": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2102": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2103": "parts/equip/sh_star_gladiator_m_2103.json",
+          "2104": "parts/equip/sh_star_gladiator_m_2103.json",
+          "2107": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2108": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2110": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2114": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2115": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2116": "parts/equip/sh_star_gladiator_m_2101.json",
+          "2124": "parts/equip/sh_star_gladiator_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2102": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2103": "parts/equip/sh_star_gladiator_f_2103.json",
+          "2104": "parts/equip/sh_star_gladiator_f_2103.json",
+          "2107": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2108": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2110": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2114": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2115": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2116": "parts/equip/sh_star_gladiator_f_2101.json",
+          "2124": "parts/equip/sh_star_gladiator_f_2101.json"
+        }
+      },
+      "soul_ascetic": {
+        "m": {
+          "2101": "parts/equip/sh_soul_linker_m_2101.json",
+          "2102": "parts/equip/sh_soul_linker_m_2101.json",
+          "2103": "parts/equip/sh_soul_linker_m_2101.json",
+          "2104": "parts/equip/sh_soul_linker_m_2101.json",
+          "2107": "parts/equip/sh_soul_linker_m_2101.json",
+          "2108": "parts/equip/sh_soul_linker_m_2101.json",
+          "2110": "parts/equip/sh_soul_linker_m_2101.json",
+          "2114": "parts/equip/sh_soul_linker_m_2101.json",
+          "2115": "parts/equip/sh_soul_linker_m_2101.json",
+          "2116": "parts/equip/sh_soul_linker_m_2101.json",
+          "2124": "parts/equip/sh_soul_linker_m_2101.json"
+        },
+        "f": {
+          "2101": "parts/equip/sh_soul_linker_f_2101.json",
+          "2102": "parts/equip/sh_soul_linker_f_2101.json",
+          "2103": "parts/equip/sh_soul_linker_f_2101.json",
+          "2104": "parts/equip/sh_soul_linker_f_2101.json",
+          "2107": "parts/equip/sh_soul_linker_f_2101.json",
+          "2108": "parts/equip/sh_soul_linker_f_2101.json",
+          "2110": "parts/equip/sh_soul_linker_f_2101.json",
+          "2114": "parts/equip/sh_soul_linker_f_2101.json",
+          "2115": "parts/equip/sh_soul_linker_f_2101.json",
+          "2116": "parts/equip/sh_soul_linker_f_2101.json",
+          "2124": "parts/equip/sh_soul_linker_f_2101.json"
+        }
       }
     },
     "dual": {
@@ -20202,7 +20630,41 @@
     "str_thirdflamebomb_bottom": "str/str_thirdflamebomb_bottom/str.json",
     "str_thirdpunish": "str/str_thirdpunish/str.json",
     "str_thirdpunish_bottom": "str/str_thirdpunish_bottom/str.json",
-    "str_triple_laser": "str/str_triple_laser/str.json"
+    "str_triple_laser": "str/str_triple_laser/str.json",
+    "str_basic_grenade": "str/str_basic_grenade/str.json",
+    "str_basic_grenade_bottom": "str/str_basic_grenade_bottom/str.json",
+    "str_exorcism_of_malicuous_soul": "str/str_exorcism_of_malicuous_soul/str.json",
+    "str_fuumakouchiku": "str/str_fuumakouchiku/str.json",
+    "str_fuumakouchiku_blasting": "str/str_fuumakouchiku_blasting/str.json",
+    "str_fuumashouaku": "str/str_fuumashouaku/str.json",
+    "str_kageakumu": "str/str_kageakumu/str.json",
+    "str_kagegari": "str/str_kagegari/str.json",
+    "str_kagenomai": "str/str_kagenomai/str.json",
+    "str_kinryuuhou": "str/str_kinryuuhou/str.json",
+    "str_kinryuuhou_hit": "str/str_kinryuuhou_hit/str.json",
+    "str_kunaikaiten_00": "str/str_kunaikaiten_00/str.json",
+    "str_kunaikussetsu": "str/str_kunaikussetsu/str.json",
+    "str_kunaiwaikyoku": "str/str_kunaiwaikyoku/str.json",
+    "str_only_one_bullet_hit": "str/str_only_one_bullet_hit/str.json",
+    "str_raidenpou": "str/str_raidenpou/str.json",
+    "str_reiketsuhou": "str/str_reiketsuhou/str.json",
+    "str_sekienhou": "str/str_sekienhou/str.json",
+    "str_ske_dawn_break": "str/str_ske_dawn_break/str.json",
+    "str_ske_midnight_kick": "str/str_ske_midnight_kick/str.json",
+    "str_ske_noon_blast": "str/str_ske_noon_blast/str.json",
+    "str_ske_star_cannon": "str/str_ske_star_cannon/str.json",
+    "str_sky_moon_hit": "str/str_sky_moon_hit/str.json",
+    "str_spiral_shooting": "str/str_spiral_shooting/str.json",
+    "str_star_light_kick_hit": "str/str_star_light_kick_hit/str.json",
+    "str_talisman_of_black_tortoise": "str/str_talisman_of_black_tortoise/str.json",
+    "str_talisman_of_blue_dragon": "str/str_talisman_of_blue_dragon/str.json",
+    "str_talisman_of_red_phoenix": "str/str_talisman_of_red_phoenix/str.json",
+    "str_talisman_of_white_tiger": "str/str_talisman_of_white_tiger/str.json",
+    "str_the_vigilante_at_night_bottom": "str/str_the_vigilante_at_night_bottom/str.json",
+    "str_the_vigilante_at_night_crack": "str/str_the_vigilante_at_night_crack/str.json",
+    "str_totem_of_tutelary_start": "str/str_totem_of_tutelary_start/str.json",
+    "str_wild_fire": "str/str_wild_fire/str.json",
+    "str_wild_shot_hit": "str/str_wild_shot_hit/str.json"
   },
   "fxTextures": {
     "tex_poisonbottle": "fxtex/tex_poisonbottle.png",
