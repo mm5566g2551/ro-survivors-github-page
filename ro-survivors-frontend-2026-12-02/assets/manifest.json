@@ -2483,11 +2483,11 @@
       },
       "shadow_cross": {
         "m": {
-          "json": "parts/body_shadow_cross_m_v3.json",
+          "json": "parts/body_shadow_cross_m_v4.json",
           "palettes": 1
         },
         "f": {
-          "json": "parts/body_shadow_cross_f_v3.json",
+          "json": "parts/body_shadow_cross_f_v4.json",
           "palettes": 1
         }
       },
@@ -18741,7 +18741,7 @@
     "str_fatal_shadow_crow": "str/str_fatal_shadow_crow/str.json",
     "str_fatal_shadow_crow_bottom": "str/str_fatal_shadow_crow_bottom/str.json",
     "str_fatal_shadow_crow_hit": "str/str_fatal_shadow_crow_hit/str.json",
-    "str_impact_crater": "str/str_impact_crater/str.json",
+    "str_impact_crater": "str/str_impact_crater/str-alpha.json",
     "str_impact_crater_bottom": "str/str_impact_crater_bottom/str.json",
     "str_impact_crater_hit": "str/str_impact_crater_hit/str.json"
   },
