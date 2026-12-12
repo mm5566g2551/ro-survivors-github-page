@@ -1,3 +1,5 @@
+import { playAbyssAnimation } from "./abyss-effects.js";
+
 const shadowChaser = {
   id: "shadow_chaser", base: "rogue", name: "Shadow Chaser",
   desc: "Follow the trail with blades, arrows and shadow magic.",
@@ -85,7 +87,10 @@ export function registerAbyssChaser({ jobs, localizeJob, kit, effects }) {
         burst: q(burst), burstGap: 0.09, sound: style.sound,
         hit: () => ({ sound: style.sound, ...(mark && { mark, markTime: 4 }),
           ...(id === "chaos_panic" && { stun: 0.5, stunChance: 1 }) }),
-        fx: (world, x, y, radius) => effects[branch.style](world, x, y, Math.max(24, radius || splash), style.color)
+        fx: (world, x, y, radius) => {
+          if (playAbyssAnimation(effects.original, id, world, x, y)) return null;
+          return effects[branch.style](world, x, y, Math.max(24, radius || splash), style.color);
+        }
       }));
     }
 
