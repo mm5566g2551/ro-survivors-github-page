@@ -846,10 +846,10 @@
       </div>
     </div>
 
-    <div id="loading" class="overlay hidden"><div class="loading-ring"></div><div class="loading-text">Cargando assets de Ragnarok…</div></div>
+    <div id="loading" class="overlay hidden"><div class="loading-ring"></div><div class="loading-text">Cargando assets de Ragnarok…</div><div style="margin-top:10px;max-width:280px;text-align:center;font-size:12px;opacity:.75;line-height:1.5">首次載入需下載遊戲資料（約 20 MB），使用行動網路請耐心等候；下載完成後之後開啟會快很多。</div></div>
 
     <!--/email_off-->
-  <script type="module" src="./online-lobby.js?v=20261212-R267"></script>
+  <script type="module" src="./online-lobby.js?v=20261212-R268"></script>
 <script id="ro-drop-opts-js">(function(){try{var cb=document.getElementById('ro-lite-cb'),bt=document.getElementById('ro-lootmin');if(!cb||!bt)return;var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};window.ROLITE=ls.get('roLite')==='1';window.ROLOOTMIN=parseInt(ls.get('roLootMin')||'2',10)||0;
 var ZH={Common:'普通',Uncommon:'優良',Rare:'稀有',Epic:'史詩',Legendary:'傳說',Relic:'聖物'};function names(){return typeof window.ROQ==='function'?window.ROQ().map(function(x){return ZH[x]||x}):[]}
 function paint(){cb.checked=!!window.ROLITE;var n=names();if(window.ROLOOTMIN>=n.length)window.ROLOOTMIN=Math.max(0,n.length-1);bt.classList.toggle('hidden',!window.ROLITE);bt.textContent='拾取：'+(window.ROLOOTMIN<=0?'全部':(n[window.ROLOOTMIN]||'?')+'以上')}
