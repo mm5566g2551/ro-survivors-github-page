@@ -258,7 +258,11 @@
     "t3_caster": "sprites/t3_caster.json",
     "petite_acc": "sprites/petite_acc.json",
     "petite_pet": "sprites/petite_pet.json",
-    "goblin_leader_pet": "sprites/goblin_leader_pet.json"
+    "goblin_leader_pet": "sprites/goblin_leader_pet.json",
+    "mine_poisonous": "sprites/ein_dun03/mine_poisonous.json",
+    "mine_toxious": "sprites/ein_dun03/mine_toxious.json",
+    "mine_porcellio": "sprites/ein_dun03/mine_porcellio.json",
+    "mine_jewgoliant": "sprites/ein_dun03/mine_jewgoliant.json"
   },
   "icons": {
     "job_knight": "icons/job_knight.png",
@@ -2155,7 +2159,8 @@
     "byalan": "bgm/byalan.mp3",
     "endless": "bgm/endless.mp3",
     "louyang": "bgm/louyang.mp3",
-    "geffen": "bgm/geffen.mp3"
+    "geffen": "bgm/geffen.mp3",
+    "ein_dun03": "bgm/ein_dun03.mp3"
   },
   "maps": {
     "prt_fild08": "maps/prt_fild08/map.json",
@@ -2177,7 +2182,8 @@
     "goblin_camp": "maps/goblin_camp/map.json",
     "goblin_pit": "maps/goblin_pit/map.json",
     "gef_fild08": "maps/gef_fild08/map.json",
-    "gef_fild09_sur": "maps/gef_fild09_sur/map.json"
+    "gef_fild09_sur": "maps/gef_fild09_sur/map.json",
+    "ein_dun03": "maps/ein_dun03/map.json"
   },
   "characters": {
     "bodies": {
