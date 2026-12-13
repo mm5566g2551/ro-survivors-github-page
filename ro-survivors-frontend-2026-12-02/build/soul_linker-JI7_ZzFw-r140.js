@@ -1,3 +1,6 @@
+import {expeditionCardEffect} from './expedition-card-runtime.js';
+import {makeHeroExpeditions, heroEquipment} from './expedition-hero.js';
+import {expeditionMetadata} from './expedition-chapters.js';
 import {expeditionLoot, expeditionCards} from './expedition-loot.js';
 import {expeditionMonsters, expeditionStages} from './expedition-chapters.js';
 import {addFourthJobTraditionalChinese} from "./fourth-jobs-zh-tw.js";
@@ -615,4 +618,57 @@ for (const [monster, {id, slot}] of Object.entries(expeditionCards)) {
   if (!Df[id]) de(id, monster, slot, 1, expeditionCardBonuses[id] ?? []);
   Dr[monster] = id;
 }
+
+de(4640, 'hero_reward_4640', "armor", 1, [v1(5),na(0.05),Cs(0.035)]);
+de(4641, 'hero_reward_4641', "headgear", 1, [ra(4),na(0.03),He(15)]);
+de(4642, 'hero_reward_4642', "weapon", 1, [X(0.07),Ga(0.08),nn(0.025)]);
+de(4643, 'hero_reward_4643', "armor", 1, [He(88),ra(2)]);
+de(4644, 'hero_reward_4644', "armor", 1, [ra(4),He(88)]);
+de(4645, 'hero_reward_4645', "armor", 1, [ca(0.09),ra(2)]);
+de(4646, 'hero_reward_4646', "garment", 1, [Ze(0.07),Cs(0.06)]);
+de(4647, 'hero_reward_4647', "armor", 1, [nn(0.08),na(0.08)]);
+de(4648, 'hero_reward_4648', "headgear", 1, [X(0.09),lc(4)]);
+de(4649, 'hero_reward_4649', "weapon", 1, [Me(0.08),X(0.065)]);
+de(4650, 'hero_reward_4650', "weapon", 1, [ps(0.2),X(0.065)]);
+de(4651, 'hero_reward_4651', "shoes", 1, [Ze(0.104),Cs(0.072)]);
+de(4652, 'hero_reward_4652', "garment", 1, [ca(0.1),Me(0.04)]);
+de(4653, 'hero_reward_4653', "accessory", 1, [nn(0.06),na(0.07),it(0.4)]);
+de(4654, 'hero_reward_4654', "weapon", 1, [X(0.09),Me(0.045)]);
+de(4655, 'hero_reward_4655', "garment", 1, [ca(0.1),va(0.075)]);
+de(4656, 'hero_reward_4656', "armor", 1, [Cs(0.095),ra(4)]);
+de(4657, 'hero_reward_4657', "headgear", 1, [X(0.08),ca(0.04)]);
+de(4658, 'hero_reward_4658', "armor", 1, [ra(3),na(0.06),He(16)]);
+de(4659, 'hero_reward_4659', "shield", 1, [Cs(0.12),na(0.045)]);
+de(4660, 'hero_reward_4660', "shield", 1, [na(0.09),it(0.6)]);
+de(4661, 'hero_reward_4661', "shield", 1, [it(1.3),He(42),na(0.02)]);
+de(4662, 'hero_reward_4662', "accessory", 1, [wn(0.2),nc(0.375),Me(0.08)]);
+de(4663, 'hero_reward_4663', "weapon", 1, [X(0.08),Ga(0.1)]);
+de(4664, 'hero_reward_4664', "weapon", 1, [X(0.09),Ca(0.16)]);
+de(4665, 'hero_reward_4665', "garment", 1, [ca(0.09),Ze(0.045)]);
+de(4666, 'hero_reward_4666', "armor", 1, [na(0.09),Cs(0.06)]);
+de(4667, 'hero_reward_4667', "accessory", 1, [ps(0.2),X(0.07)]);
+de(4668, 'hero_reward_4668', "garment", 1, [ps(0.2),X(0.085)]);
+de(4968, 'hero_reward_4968', "garment", 1, [ca(0.1),Me(0.05),X(0.1),expeditionCardEffect(4968)]);
+de(4969, 'hero_reward_4969', "armor", 1, [na(0.07),Cs(0.08),it(1),X(0.04),expeditionCardEffect(4969)]);
+de(4970, 'hero_reward_4970', "shoes", 1, [Ga(0.12),X(0.14),it(1),expeditionCardEffect(4970)]);
+de(4971, 'hero_reward_4971', "garment", 1, [ca(0.1),Ca(0.15),X(0.12),expeditionCardEffect(4971)]);
+de(4972, 'hero_reward_4972', "headgear", 1, [ps(0.18),X(0.14),Me(0.04),expeditionCardEffect(4972)]);
+de(4973, 'hero_reward_4973', "headgear", 1, [Ze(0.1),an(0.08),X(0.1),expeditionCardEffect(4973)]);
+de(4974, 'hero_reward_4974', "headgear", 1, [X(0.16),Ca(0.15),ps(0.15),Cs(-0.04),expeditionCardEffect(4974)]);
+de(4975, 'hero_reward_4975', "headgear", 1, [an(0.12),X(0.14),Ga(0.1),expeditionCardEffect(4975)]);
+de(4976, 'hero_reward_4976', "weapon", 1, [LO(0.18),X(0.16),Me(0.05),expeditionCardEffect(4976)]);
+de(4977, 'hero_reward_4977', "shield", 1, [na(0.1),Cs(0.08),ra(2),X(0.04),expeditionCardEffect(4977)]);
+de(4978, 'hero_reward_4978', "headgear", 1, [Ze(0.1),an(0.1),X(0.12),expeditionCardEffect(4978)]);
+de(4979, 'hero_reward_4979', "armor", 1, [X(0.16),Cs(0.06),ps(0.12),expeditionCardEffect(4979)]);
+for (const id of [4123,4143,4144,4147,4121,4134,4145,4146,4148,4168,4236,4238,4243,4263,4276,4318,4330,4357,4359,4363,4365,4367,4372,4374,4376,4386,4399,4403,4407,4419,4430,4441,4456,4462,4485,4487,4488,4490,4534,4601,4980,4983,4985,4988,4989,4990,4991,4992,4993,4994,4995,4996,4997,4197,4128,4137,4525,4131]) {
+  if (Df[id]) Df[id].bonuses.push(expeditionCardEffect(id));
+}
+globalThis.RO_FRIENDS_LANG = () => sa.lang;
+const heroExpeditions = makeHeroExpeditions(expeditionStages, expeditionMetadata, _l);
+Object.assign(u1, heroExpeditions.defs);
+for (const rewards of Object.values(heroEquipment)) for (const {id,base} of rewards) {
+  const original = Lo[base];
+  Lo[id] = {...original,id,rare:true,bonuses:[...original.bonuses,ps(.12)]};
+}
+export {heroExpeditions};
 export{Qt as $,G3 as A,Un as B,Fr as C,Vo as D,ct as E,El as F,gf as G,qt as H,s_ as I,tm as J,Fp as K,Dp as L,Sy as M,Gr as N,ds as O,JT as P,Ra as Q,up as R,Cy as S,P2 as T,co as U,jd as V,No as W,wz as X,BR as Y,Pu as Z,qs as _,Q2 as a,qa as a$,at as a0,vL as a1,Wu as a2,md as a3,eu as a4,dx as a5,mp as a6,M2 as a7,ma as a8,Qe as a9,S2 as aA,g_ as aB,Pt as aC,X3 as aD,b_ as aE,cg as aF,__ as aG,Q3 as aH,C2 as aI,KL as aJ,KR as aK,HR as aL,qz as aM,l3 as aN,mq as aO,pq as aP,xq as aQ,yq as aR,Sq as aS,_y as aT,ls as aU,F_ as aV,k2 as aW,h3 as aX,dr as aY,Af as aZ,aa as a_,yf as aa,kq as ab,Iq as ac,F2 as ad,kv as ae,Oo as af,Cm as ag,Cv as ah,ms as ai,E3 as aj,fe as ak,LR as al,bf as am,D_ as an,hp as ao,ff as ap,jp as aq,Ds as ar,X2 as as,uq as at,hq as au,_q as av,vq as aw,m3 as ax,wq as ay,Is as az,W2 as b,jO as b$,Oe as b0,So as b1,na as b2,it as b3,He as b4,Ca as b5,Ga as b6,Ze as b7,Me as b8,MP as b9,Cs as bA,wl as bB,ra as bC,nm as bD,va as bE,Wd as bF,Df as bG,UJ as bH,$J as bI,Gu as bJ,bJ as bK,xJ as bL,ZX as bM,eJ as bN,kP as bO,_P as bP,ef as bQ,aJ as bR,en as bS,jX as bT,IO as bU,PP as bV,CJ as bW,MJ as bX,AJ as bY,qQ as bZ,TQ as b_,v1 as ba,im as bb,g1 as bc,rm as bd,lc as be,AP as bf,Lo as bg,gu as bh,VJ as bi,fX as bj,WY as bk,XJ as bl,YX as bm,KJ as bn,VX as bo,m1 as bp,Wb as bq,$X as br,cm as bs,CX as bt,h1 as bu,p1 as bv,_l as bw,X as bx,ca as by,an as bz,sc as c,qg as c$,nt as c0,$O as c1,UX as c2,HP as c3,Wn as c4,u1 as c5,SO as c6,Ff as c7,DX as c8,vP as c9,TU as cA,gX as cB,dU as cC,GQ as cD,OQ as cE,GX as cF,NX as cG,Da as cH,DJ as cI,zU as cJ,wX as cK,Ma as cL,_n as cM,fc as cN,EJ as cO,Gt as cP,tk as cQ,t8 as cR,PJ as cS,EX as cT,he as cU,iX as cV,UY as cW,ha as cX,Ms as cY,YY as cZ,KY as c_,ZY as ca,TO as cb,zO as cc,nO as cd,TX as ce,WX as cf,VY as cg,KQ as ch,RQ as ci,WQ as cj,NQ as ck,$Q as cl,UQ as cm,VQ as cn,FQ as co,HQ as cp,IQ as cq,cU as cr,yJ as cs,KX as ct,YJ as cu,WJ as cv,nU as cw,rU as cx,XK as cy,KO as cz,Js as d,Uo as d$,Rg as d0,D0 as d1,OJ as d2,$Y as d3,nJ as d4,rJ as d5,dQ as d6,uk as d7,_Q as d8,J9 as d9,Ew as dA,PX as dB,qX as dC,zX as dD,kX as dE,bP as dF,RX as dG,Go as dH,Xa as dI,Ea as dJ,Ya as dK,ua as dL,sn as dM,hE as dN,vE as dO,Xn as dP,gs as dQ,Ee as dR,bi as dS,D as dT,Za as dU,Te as dV,vl as dW,qu as dX,ac as dY,ws as dZ,Gn as d_,of as da,PQ as db,aX as dc,HU as dd,w1 as de,wJ as df,SJ as dg,iJ as dh,Pd as di,xs as dj,kp as dk,Jb as dl,ml as dm,FU as dn,BJ as dp,jJ as dq,ba as dr,yQ as ds,zd as dt,mn as du,Iu as dv,Hs as dw,JU as dx,kh as dy,Xb as dz,sa as e,mQ as e$,Nt as e0,ft as e1,C1 as e2,tt as e3,UG as e4,mX as e5,yl as e6,HJ as e7,js as e8,Ha as e9,Ft as eA,I1 as eB,Es as eC,ik as eD,Qu as eE,Tf as eF,Nf as eG,eN as eH,FJ as eI,MX as eJ,_d as eK,rX as eL,SQ as eM,KT as eN,X9 as eO,xQ as eP,oX as eQ,gJ as eR,vJ as eS,_w as eT,LJ as eU,tf as eV,wQ as eW,vy as eX,cC as eY,LU as eZ,zQ as e_,IJ as ea,Kn as eb,dW as ec,xX as ed,Mt as ee,f8 as ef,x1 as eg,lJ as eh,Qp as ei,Yn as ej,Nb as ek,Vp as el,Hy as em,Iy as en,Er as eo,OX as ep,Vt as eq,QH as er,ZH as es,TE as et,mJ as eu,zu as ev,cJ as ew,NJ as ex,mm as ey,es as ez,XT as f,Dr as f$,hQ as f0,XP as f1,kQ as f2,cQ as f3,JJ as f4,fJ as f5,JY as f6,lO as f7,_X as f8,XV as f9,vC as fA,x7 as fB,_7 as fC,rT as fD,oQ as fE,nM as fF,vQ as fG,x8 as fH,T0 as fI,r7 as fJ,aQ as fK,eQ as fL,ZJ as fM,hX as fN,tQ as fO,lX as fP,sP as fQ,Z8 as fR,gn as fS,e7 as fT,a7 as fU,p7 as fV,h7 as fW,c1 as fX,Xu as fY,pX as fZ,n7 as f_,p8 as fa,uc as fb,XY as fc,yX as fd,mO as fe,SX as ff,uJ as fg,CQ as fh,m7 as fi,k7 as fj,MQ as fk,MU as fl,hm as fm,ru as fn,jh as fo,s7 as fp,t7 as fq,dX as fr,o7 as fs,cX as ft,pQ as fu,gQ as fv,iQ as fw,lQ as fx,fQ as fy,P7 as fz,rt as g,RY as g$,JX as g0,zJ as g1,qJ as g2,XX as g3,QX as g4,kJ as g5,TJ as g6,RJ as g7,CU as g8,Mi as g9,C0 as gA,sJ as gB,lV as gC,tJ as gD,_1 as gE,oJ as gF,_J as gG,NP as gH,pw as gI,PY as gJ,wY as gK,oD as gL,FY as gM,zf as gN,sf as gO,gm as gP,VP as gQ,GP as gR,OK as gS,t5 as gT,FX as gU,IX as gV,Kb as gW,cK as gX,vY as gY,HY as gZ,TY as g_,ZP as ga,uX as gb,nQ as gc,sQ as gd,rQ as ge,bQ as gf,w7 as gg,hJ as gh,QJ as gi,i7 as gj,GJ as gk,f6 as gl,pJ as gm,GV as gn,uQ as go,AQ as gp,ga as gq,kr as gr,yM as gs,xT as gt,Mk as gu,OY as gv,QY as gw,NY as gx,LX as gy,zP as gz,bX as h,qY as h0,LY as h1,zY as h2,DY as h3,kY as h4,xY as h5,BY as h6,MY as h7,CY as h8,AY as h9,ZO as hA,jE as hB,lU as hC,Ap as hD,pd as hE,rK as hF,nK as hG,sK as hH,$K as hI,vU as hJ,aU as hK,EQ as hL,li as hM,tX as hN,UN as hO,sX as hP,nX as hQ,dJ as hR,GY as hS,ww as hT,BX as hU,EY as ha,AX as hb,jY as hc,_Y as hd,yY as he,SY as hf,IY as hg,Pr as hh,bY as hi,Ku as hj,_f as hk,ZV as hl,HX as hm,eX as hn,Aw as ho,iU as hp,xr as hq,hU as hr,mU as hs,pU as ht,OP as hu,NU as hv,GU as hw,Rw as hx,OU as hy,BP as hz,a5 as i,$n as j,dK as k,jQ as l,BQ as m,e5 as n,By as o,vX as p,WK as q,VK as r,TA as s,_a as t,o5 as u,K1 as v,KK as w,LQ as x,DQ as y,St as z};

@@ -23,20 +23,6 @@
   "shadow": "shadow.png",
   "light": "light.png",
   "minimap": "minimap.png",
-  "textures": [
-    "필드바닥\\gp-lostdun_g03.bmp",
-    "기타마을내부\\gla-floor2.bmp",
-    "기타마을내부\\gla_chu3.bmp",
-    "기타마을내부\\gla_chu2.bmp",
-    "기타마을내부\\gla_chu1-1.bmp",
-    "기타마을내부\\gla_chu2-1.bmp",
-    "기타마을내부\\gla_chu1.bmp",
-    "기타마을내부\\gla-floor1.bmp",
-    "기타마을내부\\gla-floor3.bmp",
-    "기타마을내부\\gla-carpet3.bmp",
-    "기타마을내부\\gla-carpet2.bmp",
-    "기타마을내부\\gla-carpet1.bmp"
-  ],
   "warps": [],
   "start": [
     124,

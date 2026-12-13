@@ -22,14 +22,6 @@
   "shadow": "shadow.png",
   "light": "light.png",
   "minimap": "minimap.png",
-  "textures": [
-    "BACKSIDE.BMP",
-    "필드바닥\\토르동굴_05.bmp",
-    "필드바닥\\토르동굴_04.bmp",
-    "필드바닥\\토르동굴_01.bmp",
-    "필드바닥\\토르동굴_03.bmp",
-    "필드바닥\\토르동굴_02.bmp"
-  ],
   "warps": [],
   "start": [
     147,

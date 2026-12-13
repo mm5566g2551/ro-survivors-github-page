@@ -23,13 +23,6 @@
   "shadow": "shadow.png",
   "light": "light.png",
   "minimap": "minimap.png",
-  "textures": [
-    "BACKSIDE.BMP",
-    "필드바닥\\antflat-2.bmp",
-    "필드바닥\\antflat-3.bmp",
-    "필드바닥\\antflat-1.bmp",
-    "필드바닥\\antflat-4.bmp"
-  ],
   "warps": [],
   "start": [
     207,

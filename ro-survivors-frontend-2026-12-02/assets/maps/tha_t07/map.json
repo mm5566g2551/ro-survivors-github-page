@@ -23,18 +23,6 @@
   "shadow": "shadow.png",
   "light": "light.png",
   "minimap": "minimap.png",
-  "textures": [
-    "BACKSIDE.BMP",
-    "기타마을내부\\TN_in017.bmp",
-    "기타마을내부\\TN_in006.bmp",
-    "기타마을내부\\TN_in009.bmp",
-    "기타마을내부\\TN_in407.bmp",
-    "기타마을내부\\TN_in003.bmp",
-    "기타마을내부\\TN_in403.bmp",
-    "기타마을내부\\TN_in402.bmp",
-    "기타마을내부\\TN_in406.bmp",
-    "기타마을내부\\TN_in008.bmp"
-  ],
   "warps": [],
   "start": [
     59,

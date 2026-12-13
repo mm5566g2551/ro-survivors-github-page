@@ -23,14 +23,6 @@
   "shadow": "shadow.png",
   "light": "light.png",
   "minimap": "minimap.png",
-  "textures": [
-    "BACKSIDE.BMP",
-    "워프대기실내부\\moc_a_inside04.bmp",
-    "모로코내부\\in_sphinx_03.bmp",
-    "모로코내부\\in_sphinx_04.bmp",
-    "모로코내부\\in_sphinx_01.bmp",
-    "모로코내부\\in_sphinx_02.bmp"
-  ],
   "warps": [],
   "start": [
     94,

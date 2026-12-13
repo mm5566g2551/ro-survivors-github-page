@@ -465,7 +465,130 @@
     "expedition_morocc_incarnation_2": "sprites/expedition/morocc_incarnation_2.json",
     "expedition_morocc_incarnation_3": "sprites/expedition/morocc_incarnation_3.json",
     "expedition_wounded_morocc": "sprites/expedition/wounded_morocc.json",
-    "expedition_morocc_incarnation_true": "sprites/expedition/morocc_incarnation_true.json"
+    "expedition_morocc_incarnation_true": "sprites/expedition/morocc_incarnation_true.json",
+    "expedition_dame_of_sentinel_hero1": "sprites/expedition/dame_of_sentinel.json",
+    "expedition_dame_of_sentinel_hero2": "sprites/expedition/dame_of_sentinel.json",
+    "expedition_dame_of_sentinel_hero3": "sprites/expedition/dame_of_sentinel.json",
+    "expedition_gemini_s58_hero1": "sprites/expedition/gemini_s58.json",
+    "expedition_gemini_s58_hero2": "sprites/expedition/gemini_s58.json",
+    "expedition_gemini_s58_hero3": "sprites/expedition/gemini_s58.json",
+    "expedition_monemus_hero1": "sprites/expedition/monemus.json",
+    "expedition_monemus_hero2": "sprites/expedition/monemus.json",
+    "expedition_monemus_hero3": "sprites/expedition/monemus.json",
+    "expedition_apocalipse_hero1": "sprites/expedition/apocalipse.json",
+    "expedition_apocalipse_hero2": "sprites/expedition/apocalipse.json",
+    "expedition_apocalipse_hero3": "sprites/expedition/apocalipse.json",
+    "expedition_vesper_hero1": "sprites/expedition/vesper.json",
+    "expedition_vesper_hero2": "sprites/expedition/vesper.json",
+    "expedition_vesper_hero3": "sprites/expedition/vesper.json",
+    "expedition_rsx_0806_hero1": "sprites/expedition/rsx_0806.json",
+    "expedition_rsx_0806_hero2": "sprites/expedition/rsx_0806.json",
+    "expedition_rsx_0806_hero3": "sprites/expedition/rsx_0806.json",
+    "expedition_alicel_prototype_hero1": "sprites/expedition/alicel_prototype.json",
+    "expedition_alicel_prototype_hero2": "sprites/expedition/alicel_prototype.json",
+    "expedition_alicel_prototype_hero3": "sprites/expedition/alicel_prototype.json",
+    "expedition_aliot_guardian_hero1": "sprites/expedition/aliot_guardian.json",
+    "expedition_aliot_guardian_hero2": "sprites/expedition/aliot_guardian.json",
+    "expedition_aliot_guardian_hero3": "sprites/expedition/aliot_guardian.json",
+    "expedition_aliza_head_maid_hero1": "sprites/expedition/aliza_head_maid.json",
+    "expedition_aliza_head_maid_hero2": "sprites/expedition/aliza_head_maid.json",
+    "expedition_aliza_head_maid_hero3": "sprites/expedition/aliza_head_maid.json",
+    "expedition_kiel_d01_hero1": "sprites/expedition/kiel_d01.json",
+    "expedition_kiel_d01_hero2": "sprites/expedition/kiel_d01.json",
+    "expedition_kiel_d01_hero3": "sprites/expedition/kiel_d01.json",
+    "expedition_seyren_windsor_hero1": "sprites/expedition/seyren_windsor.json",
+    "expedition_seyren_windsor_hero2": "sprites/expedition/seyren_windsor.json",
+    "expedition_seyren_windsor_hero3": "sprites/expedition/seyren_windsor.json",
+    "expedition_eremes_guile_hero1": "sprites/expedition/eremes_guile.json",
+    "expedition_eremes_guile_hero2": "sprites/expedition/eremes_guile.json",
+    "expedition_eremes_guile_hero3": "sprites/expedition/eremes_guile.json",
+    "expedition_whitesmith_howard_hero1": "sprites/expedition/whitesmith_howard.json",
+    "expedition_whitesmith_howard_hero2": "sprites/expedition/whitesmith_howard.json",
+    "expedition_whitesmith_howard_hero3": "sprites/expedition/whitesmith_howard.json",
+    "expedition_lord_knight_seyren_hero1": "sprites/expedition/lord_knight_seyren.json",
+    "expedition_lord_knight_seyren_hero2": "sprites/expedition/lord_knight_seyren.json",
+    "expedition_lord_knight_seyren_hero3": "sprites/expedition/lord_knight_seyren.json",
+    "expedition_assassin_cross_eremes_hero1": "sprites/expedition/assassin_cross_eremes.json",
+    "expedition_assassin_cross_eremes_hero2": "sprites/expedition/assassin_cross_eremes.json",
+    "expedition_assassin_cross_eremes_hero3": "sprites/expedition/assassin_cross_eremes.json",
+    "expedition_mutated_egnigem_hero1": "sprites/expedition/mutated_egnigem.json",
+    "expedition_mutated_egnigem_hero2": "sprites/expedition/mutated_egnigem.json",
+    "expedition_mutated_egnigem_hero3": "sprites/expedition/mutated_egnigem.json",
+    "expedition_mutated_kavach_hero1": "sprites/expedition/mutated_kavach.json",
+    "expedition_mutated_kavach_hero2": "sprites/expedition/mutated_kavach.json",
+    "expedition_mutated_kavach_hero3": "sprites/expedition/mutated_kavach.json",
+    "expedition_mutated_errende_hero1": "sprites/expedition/mutated_errende.json",
+    "expedition_mutated_errende_hero2": "sprites/expedition/mutated_errende.json",
+    "expedition_mutated_errende_hero3": "sprites/expedition/mutated_errende.json",
+    "expedition_high_priest_margaretha_hero1": "sprites/expedition/high_priest_margaretha.json",
+    "expedition_high_priest_margaretha_hero2": "sprites/expedition/high_priest_margaretha.json",
+    "expedition_high_priest_margaretha_hero3": "sprites/expedition/high_priest_margaretha.json",
+    "expedition_high_wizard_kathryne_hero1": "sprites/expedition/high_wizard_kathryne.json",
+    "expedition_high_wizard_kathryne_hero2": "sprites/expedition/high_wizard_kathryne.json",
+    "expedition_high_wizard_kathryne_hero3": "sprites/expedition/high_wizard_kathryne.json",
+    "expedition_sniper_cecil_hero1": "sprites/expedition/sniper_cecil.json",
+    "expedition_sniper_cecil_hero2": "sprites/expedition/sniper_cecil.json",
+    "expedition_sniper_cecil_hero3": "sprites/expedition/sniper_cecil.json",
+    "expedition_desert_wolf_alpha_hero1": "sprites/expedition/desert_wolf_alpha.json",
+    "expedition_desert_wolf_alpha_hero2": "sprites/expedition/desert_wolf_alpha.json",
+    "expedition_desert_wolf_alpha_hero3": "sprites/expedition/desert_wolf_alpha.json",
+    "expedition_frilldora_king_hero1": "sprites/expedition/frilldora_king.json",
+    "expedition_frilldora_king_hero2": "sprites/expedition/frilldora_king.json",
+    "expedition_frilldora_king_hero3": "sprites/expedition/frilldora_king.json",
+    "expedition_sandman_colossus_hero1": "sprites/expedition/sandman_colossus.json",
+    "expedition_sandman_colossus_hero2": "sprites/expedition/sandman_colossus.json",
+    "expedition_sandman_colossus_hero3": "sprites/expedition/sandman_colossus.json",
+    "expedition_phreeoni_hero1": "sprites/expedition/phreeoni.json",
+    "expedition_phreeoni_hero2": "sprites/expedition/phreeoni.json",
+    "expedition_phreeoni_hero3": "sprites/expedition/phreeoni.json",
+    "expedition_maya_purple_hero1": "sprites/expedition/maya_purple.json",
+    "expedition_maya_purple_hero2": "sprites/expedition/maya_purple.json",
+    "expedition_maya_purple_hero3": "sprites/expedition/maya_purple.json",
+    "expedition_soldier_ant_captain_hero1": "sprites/expedition/soldier_ant_captain.json",
+    "expedition_soldier_ant_captain_hero2": "sprites/expedition/soldier_ant_captain.json",
+    "expedition_soldier_ant_captain_hero3": "sprites/expedition/soldier_ant_captain.json",
+    "expedition_ant_egg_nest_hero1": "sprites/expedition/ant_egg_nest.json",
+    "expedition_ant_egg_nest_hero2": "sprites/expedition/ant_egg_nest.json",
+    "expedition_ant_egg_nest_hero3": "sprites/expedition/ant_egg_nest.json",
+    "expedition_maya_hero1": "sprites/expedition/maya.json",
+    "expedition_maya_hero2": "sprites/expedition/maya.json",
+    "expedition_maya_hero3": "sprites/expedition/maya.json",
+    "expedition_anubis_hero1": "sprites/expedition/anubis.json",
+    "expedition_anubis_hero2": "sprites/expedition/anubis.json",
+    "expedition_anubis_hero3": "sprites/expedition/anubis.json",
+    "expedition_c5_ancient_mummy_hero1": "sprites/expedition/c5_ancient_mummy.json",
+    "expedition_c5_ancient_mummy_hero2": "sprites/expedition/c5_ancient_mummy.json",
+    "expedition_c5_ancient_mummy_hero3": "sprites/expedition/c5_ancient_mummy.json",
+    "expedition_c5_mimic_hero1": "sprites/expedition/c5_mimic.json",
+    "expedition_c5_mimic_hero2": "sprites/expedition/c5_mimic.json",
+    "expedition_c5_mimic_hero3": "sprites/expedition/c5_mimic.json",
+    "expedition_pharaoh_hero1": "sprites/expedition/pharaoh.json",
+    "expedition_pharaoh_hero2": "sprites/expedition/pharaoh.json",
+    "expedition_pharaoh_hero3": "sprites/expedition/pharaoh.json",
+    "expedition_amon_ra_hero1": "sprites/expedition/amon_ra.json",
+    "expedition_amon_ra_hero2": "sprites/expedition/amon_ra.json",
+    "expedition_amon_ra_hero3": "sprites/expedition/amon_ra.json",
+    "expedition_mutant_dragonoid_hero1": "sprites/expedition/mutant_dragonoid.json",
+    "expedition_mutant_dragonoid_hero2": "sprites/expedition/mutant_dragonoid.json",
+    "expedition_mutant_dragonoid_hero3": "sprites/expedition/mutant_dragonoid.json",
+    "expedition_morocc_incarnation_1_hero1": "sprites/expedition/morocc_incarnation_1.json",
+    "expedition_morocc_incarnation_1_hero2": "sprites/expedition/morocc_incarnation_1.json",
+    "expedition_morocc_incarnation_1_hero3": "sprites/expedition/morocc_incarnation_1.json",
+    "expedition_morocc_incarnation_2_hero1": "sprites/expedition/morocc_incarnation_2.json",
+    "expedition_morocc_incarnation_2_hero2": "sprites/expedition/morocc_incarnation_2.json",
+    "expedition_morocc_incarnation_2_hero3": "sprites/expedition/morocc_incarnation_2.json",
+    "expedition_morocc_incarnation_3_hero1": "sprites/expedition/morocc_incarnation_3.json",
+    "expedition_morocc_incarnation_3_hero2": "sprites/expedition/morocc_incarnation_3.json",
+    "expedition_morocc_incarnation_3_hero3": "sprites/expedition/morocc_incarnation_3.json",
+    "expedition_wounded_morocc_hero1": "sprites/expedition/wounded_morocc.json",
+    "expedition_wounded_morocc_hero2": "sprites/expedition/wounded_morocc.json",
+    "expedition_wounded_morocc_hero3": "sprites/expedition/wounded_morocc.json",
+    "expedition_morocc_incarnation_true_hero1": "sprites/expedition/morocc_incarnation_true.json",
+    "expedition_morocc_incarnation_true_hero2": "sprites/expedition/morocc_incarnation_true.json",
+    "expedition_morocc_incarnation_true_hero3": "sprites/expedition/morocc_incarnation_true.json",
+    "expedition_satan_morocc_hero1": "sprites/expedition/satan_morocc.json",
+    "expedition_satan_morocc_hero2": "sprites/expedition/satan_morocc.json",
+    "expedition_satan_morocc_hero3": "sprites/expedition/satan_morocc.json"
   },
   "icons": {
     "job_knight": "icons/job_knight.png",
@@ -4202,7 +4325,7 @@
       "art": "items/1110_art.png"
     },
     "1111": {
-      "name": "Rapier",
+      "name": "擊刺長劍",
       "slots": 0,
       "icon": "items/1111.png",
       "art": "items/1111_art.png",
@@ -4216,7 +4339,7 @@
       ]
     },
     "1114": {
-      "name": "Scimitar",
+      "name": "彎刀",
       "slots": 0,
       "icon": "items/1114.png",
       "art": "items/1114_art.png",
@@ -4265,7 +4388,7 @@
       ]
     },
     "1119": {
-      "name": "Tsurugi",
+      "name": "日本刀",
       "slots": 0,
       "icon": "items/1119.png",
       "art": "items/1119_art.png",
@@ -4452,7 +4575,7 @@
       "art": "items/1135_art.png"
     },
     "1136": {
-      "name": "Solar Sword",
+      "name": "烈陽之劍",
       "slots": 0,
       "icon": "items/1136.png",
       "art": "items/1136_art.png",
@@ -4466,7 +4589,7 @@
       ]
     },
     "1137": {
-      "name": "Excalibur",
+      "name": "石中劍",
       "slots": 0,
       "icon": "items/1137.png",
       "art": "items/1137_art.png",
@@ -4509,7 +4632,7 @@
       "art": "items/1138_art.png"
     },
     "1139": {
-      "name": "Tirfing",
+      "name": "魔刀 吞神",
       "slots": 0,
       "icon": "items/1139.png",
       "art": "items/1139_art.png",
@@ -4523,7 +4646,7 @@
       ]
     },
     "1141": {
-      "name": "Immaterial Sword",
+      "name": "聖劍 渾沌",
       "slots": 0,
       "icon": "items/1141.png",
       "art": "items/1141_art.png",
@@ -4537,7 +4660,7 @@
       ]
     },
     "1143": {
-      "name": "Gaia Sword",
+      "name": "尋礦之劍",
       "slots": 0,
       "icon": "items/1143.png",
       "art": "items/1143_art.png",
@@ -4551,7 +4674,7 @@
       ]
     },
     "1148": {
-      "name": "Star Dust Blade",
+      "name": "星塵劍",
       "slots": 0,
       "icon": "items/1148.png",
       "art": "items/1148_art.png",
@@ -4582,7 +4705,7 @@
       ]
     },
     "1155": {
-      "name": "Bastard Sword",
+      "name": "亞爾特劍",
       "slots": 0,
       "icon": "items/1155.png",
       "art": "items/1155_art.png",
@@ -4596,7 +4719,7 @@
       ]
     },
     "1158": {
-      "name": "Two-Handed Sword",
+      "name": "雙手巨劍",
       "slots": 2,
       "icon": "items/1158.png",
       "description": [
@@ -4613,7 +4736,7 @@
       ]
     },
     "1162": {
-      "name": "Broad Sword",
+      "name": "雙手重劍",
       "slots": 0,
       "icon": "items/1162.png",
       "art": "items/1162_art.png",
@@ -4645,7 +4768,7 @@
       "art": "items/1163_art.png"
     },
     "1165": {
-      "name": "Masamune",
+      "name": "秘刀 十六夜月",
       "slots": 0,
       "icon": "items/1165.png",
       "art": "items/1165_art.png",
@@ -4681,7 +4804,7 @@
       ]
     },
     "1168": {
-      "name": "Zweihander",
+      "name": "巨大雙手劍",
       "slots": 0,
       "icon": "items/1168.png",
       "art": "items/1168_art.png",
@@ -4695,7 +4818,7 @@
       ]
     },
     "1170": {
-      "name": "Katzbalger",
+      "name": "亞藍斯之劍",
       "slots": 0,
       "icon": "items/1170.png",
       "art": "items/1170_art.png",
@@ -4709,7 +4832,7 @@
       ]
     },
     "1175": {
-      "name": "Atlas Weapon",
+      "name": "阿特羅斯的巨劍",
       "slots": 0,
       "icon": "items/1175.png",
       "art": "items/1175_art.png",
@@ -4723,7 +4846,7 @@
       ]
     },
     "1181": {
-      "name": "Tae Goo Lyeon",
+      "name": "太九連",
       "slots": 0,
       "icon": "items/1181.png",
       "art": "items/1181_art.png",
@@ -4737,7 +4860,7 @@
       ]
     },
     "1182": {
-      "name": "Bloody Eater",
+      "name": "血靈魔劍",
       "slots": 0,
       "icon": "items/1182.png",
       "art": "items/1182_art.png",
@@ -4751,7 +4874,7 @@
       ]
     },
     "1185": {
-      "name": "Violet Fear",
+      "name": "湛紫魔劍",
       "slots": 0,
       "icon": "items/1185.png",
       "art": "items/1185_art.png",
@@ -4765,7 +4888,7 @@
       ]
     },
     "1186": {
-      "name": "Death Guidance",
+      "name": "死亡引導者",
       "slots": 0,
       "icon": "items/1186.png",
       "art": "items/1186_art.png",
@@ -4779,7 +4902,7 @@
       ]
     },
     "1187": {
-      "name": "Glorious Claymore",
+      "name": "勇士十字巨劍",
       "slots": 0,
       "icon": "items/1187.png",
       "art": "items/1187_art.png",
@@ -5105,7 +5228,7 @@
       "art": "items/1228_art.png"
     },
     "1229": {
-      "name": "Kitchen Knife",
+      "name": "廚刀",
       "slots": 0,
       "icon": "items/1229.png",
       "art": "items/1229_art.png",
@@ -5119,7 +5242,7 @@
       ]
     },
     "1230": {
-      "name": "Ice Pick",
+      "name": "破甲短錐",
       "slots": 0,
       "icon": "items/1230.png",
       "art": "items/1230_art.png",
@@ -5133,7 +5256,7 @@
       ]
     },
     "1231": {
-      "name": "Bazerald",
+      "name": "華麗短劍",
       "slots": 0,
       "icon": "items/1231.png",
       "art": "items/1231_art.png",
@@ -5147,7 +5270,7 @@
       ]
     },
     "1232": {
-      "name": "Assassin Dagger",
+      "name": "妖短劍 泣神怨",
       "slots": 0,
       "icon": "items/1232.png",
       "art": "items/1232_art.png",
@@ -5161,7 +5284,7 @@
       ]
     },
     "1233": {
-      "name": "Exorciser",
+      "name": "除靈短劍",
       "slots": 0,
       "icon": "items/1233.png",
       "art": "items/1233_art.png",
@@ -5199,7 +5322,7 @@
       "art": "items/1234_art.png"
     },
     "1237": {
-      "name": "Grimtooth",
+      "name": "無影之牙",
       "slots": 0,
       "icon": "items/1237.png",
       "art": "items/1237_art.png",
@@ -5213,7 +5336,7 @@
       ]
     },
     "1238": {
-      "name": "Zeny Knife",
+      "name": "金幣短劍",
       "slots": 0,
       "icon": "items/1238.png",
       "art": "items/1238_art.png",
@@ -5227,7 +5350,7 @@
       ]
     },
     "1241": {
-      "name": "Cursed Dagger",
+      "name": "詛咒的短劍",
       "slots": 0,
       "icon": "items/1241.png",
       "art": "items/1241_art.png",
@@ -5241,7 +5364,7 @@
       ]
     },
     "1244": {
-      "name": "Holy Dagger",
+      "name": "神聖大駒短劍",
       "slots": 0,
       "icon": "items/1244.png",
       "art": "items/1244_art.png",
@@ -5373,7 +5496,7 @@
       "art": "items/1258_art.png"
     },
     "1259": {
-      "name": "Katar of Piercing Wind",
+      "name": "風靈拳刃",
       "slots": 0,
       "icon": "items/1259.png",
       "art": "items/1259_art.png",
@@ -5433,7 +5556,7 @@
       "art": "items/1262_art.png"
     },
     "1264": {
-      "name": "Specialty Jur",
+      "name": "多變拳刃",
       "slots": 0,
       "icon": "items/1264.png",
       "art": "items/1264_art.png",
@@ -5473,7 +5596,7 @@
       "art": "items/1265_art.png"
     },
     "1268": {
-      "name": "Wild Beast Claw",
+      "name": "野獸的指甲",
       "slots": 0,
       "icon": "items/1268.png",
       "art": "items/1268_art.png",
@@ -5487,7 +5610,7 @@
       ]
     },
     "1269": {
-      "name": "Inverse Scale",
+      "name": "茵博斯拳刃",
       "slots": 0,
       "icon": "items/1269.png",
       "art": "items/1269_art.png",
@@ -5501,7 +5624,7 @@
       ]
     },
     "1270": {
-      "name": "Drill Katar",
+      "name": "鑽孔機拳刃",
       "slots": 0,
       "icon": "items/1270.png",
       "art": "items/1270_art.png",
@@ -5515,7 +5638,7 @@
       ]
     },
     "1271": {
-      "name": "Blood Tears",
+      "name": "血淚拳刃",
       "slots": 0,
       "icon": "items/1271.png",
       "art": "items/1271_art.png",
@@ -5529,7 +5652,7 @@
       ]
     },
     "1273": {
-      "name": "Refined Bloody Roar",
+      "name": "精製血拳刃",
       "slots": 0,
       "icon": "items/1273.png",
       "art": "items/1273_art.png",
@@ -5543,7 +5666,7 @@
       ]
     },
     "1274": {
-      "name": "Refined Unholy Touch",
+      "name": "精製邪惡拳刃",
       "slots": 0,
       "icon": "items/1274.png",
       "art": "items/1274_art.png",
@@ -5557,7 +5680,7 @@
       ]
     },
     "1276": {
-      "name": "Katar of Quaking",
+      "name": "刺藤拳刃",
       "slots": 0,
       "icon": "items/1276.png",
       "art": "items/1276_art.png",
@@ -5591,7 +5714,7 @@
       ]
     },
     "1279": {
-      "name": "Brave Carnage Katar",
+      "name": "屠殺的拳刃",
       "slots": 0,
       "icon": "items/1279.png",
       "art": "items/1279_art.png",
@@ -5605,7 +5728,7 @@
       ]
     },
     "1280": {
-      "name": "Valorous Carnage Katar",
+      "name": "英勇的屠殺的拳刃",
       "slots": 0,
       "icon": "items/1280.png",
       "art": "items/1280_art.png",
@@ -5619,7 +5742,7 @@
       ]
     },
     "1281": {
-      "name": "Glorious Bloody Roar",
+      "name": "勇士血拳刃",
       "slots": 0,
       "icon": "items/1281.png",
       "art": "items/1281_art.png",
@@ -5633,7 +5756,7 @@
       ]
     },
     "1282": {
-      "name": "Glorious Jamadhar",
+      "name": "勇士秘刃 闇嘯",
       "slots": 0,
       "icon": "items/1282.png",
       "art": "items/1282_art.png",
@@ -5647,7 +5770,7 @@
       ]
     },
     "1283": {
-      "name": "Katar Of Speed",
+      "name": "迅捷拳刃",
       "slots": 0,
       "icon": "items/1283.png",
       "art": "items/1283_art.png",
@@ -5661,7 +5784,7 @@
       ]
     },
     "1284": {
-      "name": "Krishna",
+      "name": "克裡希納拳刃",
       "slots": 0,
       "icon": "items/1284.png",
       "art": "items/1284_art.png",
@@ -5729,7 +5852,7 @@
       "art": "items/1304_art.png"
     },
     "1306": {
-      "name": "War Axe",
+      "name": "血腥戰斧",
       "slots": 0,
       "icon": "items/1306.png",
       "art": "items/1306_art.png",
@@ -5743,7 +5866,7 @@
       ]
     },
     "1307": {
-      "name": "Windhawk",
+      "name": "希爾之斧",
       "slots": 0,
       "icon": "items/1307.png",
       "art": "items/1307_art.png",
@@ -5757,7 +5880,7 @@
       ]
     },
     "1308": {
-      "name": "Golden Axe",
+      "name": "金斧頭",
       "slots": 0,
       "icon": "items/1308.png",
       "art": "items/1308_art.png",
@@ -5788,7 +5911,7 @@
       ]
     },
     "1310": {
-      "name": "Glorious Cleaver",
+      "name": "勇士切削之斧",
       "slots": 0,
       "icon": "items/1310.png",
       "art": "items/1310_art.png",
@@ -5802,7 +5925,7 @@
       ]
     },
     "1311": {
-      "name": "Vecer Axe",
+      "name": "貝伽勒巨斧",
       "slots": 0,
       "icon": "items/1311.png",
       "art": "items/1311_art.png",
@@ -5816,7 +5939,7 @@
       ]
     },
     "1312": {
-      "name": "Refined Orcish Axe",
+      "name": "精製獸人斧",
       "slots": 0,
       "icon": "items/1312.png",
       "art": "items/1312_art.png",
@@ -5882,7 +6005,7 @@
       ]
     },
     "1364": {
-      "name": "Great Axe",
+      "name": "克萊伊特斧",
       "slots": 0,
       "icon": "items/1364.png",
       "art": "items/1364_art.png",
@@ -5896,7 +6019,7 @@
       ]
     },
     "1365": {
-      "name": "Sabbath",
+      "name": "暗靈之斧",
       "slots": 0,
       "icon": "items/1365.png",
       "art": "items/1365_art.png",
@@ -5910,7 +6033,7 @@
       ]
     },
     "1369": {
-      "name": "Guillotine",
+      "name": "斬首之斧",
       "slots": 0,
       "icon": "items/1369.png",
       "art": "items/1369_art.png",
@@ -5953,7 +6076,7 @@
       "art": "items/1370_art.png"
     },
     "1375": {
-      "name": "Berdysz",
+      "name": "肉搏斧",
       "slots": 0,
       "icon": "items/1375.png",
       "art": "items/1375_art.png",
@@ -5967,7 +6090,7 @@
       ]
     },
     "1376": {
-      "name": "Heart Breaker",
+      "name": "心破壞斧",
       "slots": 0,
       "icon": "items/1376.png",
       "art": "items/1376_art.png",
@@ -6009,7 +6132,7 @@
       "art": "items/1377_art.png"
     },
     "1383": {
-      "name": "Celestial Axe",
+      "name": "聖天斧",
       "slots": 0,
       "icon": "items/1383.png",
       "art": "items/1383_art.png",
@@ -6023,7 +6146,7 @@
       ]
     },
     "1385": {
-      "name": "Bradium Stone Hammer",
+      "name": "鈽鐳石鎚",
       "slots": 0,
       "icon": "items/1385.png",
       "art": "items/1385_art.png",
@@ -6142,7 +6265,7 @@
       ]
     },
     "1411": {
-      "name": "Lance",
+      "name": "騎士長矛",
       "slots": 0,
       "icon": "items/1411.png",
       "art": "items/1411_art.png",
@@ -6181,7 +6304,7 @@
       "art": "items/1413_art.png"
     },
     "1415": {
-      "name": "Brocca",
+      "name": "魔力之矛",
       "slots": 0,
       "icon": "items/1415.png",
       "art": "items/1415_art.png",
@@ -6195,7 +6318,7 @@
       ]
     },
     "1416": {
-      "name": "Tjungkuletti",
+      "name": "邪靈之矛",
       "slots": 0,
       "icon": "items/1416.png",
       "description": [
@@ -6216,7 +6339,7 @@
       ]
     },
     "1417": {
-      "name": "Pole Axe",
+      "name": "鐮戟",
       "slots": 0,
       "icon": "items/1417.png",
       "art": "items/1417_art.png",
@@ -6230,7 +6353,7 @@
       ]
     },
     "1420": {
-      "name": "Long Horn",
+      "name": "長角槍",
       "slots": 0,
       "icon": "items/1420.png",
       "art": "items/1420_art.png",
@@ -6244,7 +6367,7 @@
       ]
     },
     "1421": {
-      "name": "Battle Hook",
+      "name": "戰鬥鉤槍",
       "slots": 0,
       "icon": "items/1421.png",
       "art": "items/1421_art.png",
@@ -6258,7 +6381,7 @@
       ]
     },
     "1422": {
-      "name": "Hunting Spear",
+      "name": "狩獵長矛",
       "slots": 0,
       "icon": "items/1422.png",
       "art": "items/1422_art.png",
@@ -6272,7 +6395,7 @@
       ]
     },
     "1425": {
-      "name": "Assaulter Spear",
+      "name": "突襲隊長的長矛",
       "slots": 0,
       "icon": "items/1425.png",
       "art": "items/1425_art.png",
@@ -6286,7 +6409,7 @@
       ]
     },
     "1426": {
-      "name": "Glorious Spear",
+      "name": "勇士長矛",
       "slots": 0,
       "icon": "items/1426.png",
       "art": "items/1426_art.png",
@@ -6317,7 +6440,7 @@
       ]
     },
     "1458": {
-      "name": "Partizan",
+      "name": "雙刃長戟",
       "slots": 0,
       "icon": "items/1458.png",
       "art": "items/1458_art.png",
@@ -6388,7 +6511,7 @@
       "art": "items/1466_art.png"
     },
     "1469": {
-      "name": "Longinus's Spear",
+      "name": "龍戚弩斯長矛",
       "slots": 0,
       "icon": "items/1469.png",
       "art": "items/1469_art.png",
@@ -6402,7 +6525,7 @@
       ]
     },
     "1470": {
-      "name": "Brionac",
+      "name": "聖光之戟",
       "slots": 0,
       "icon": "items/1470.png",
       "art": "items/1470_art.png",
@@ -6416,7 +6539,7 @@
       ]
     },
     "1472": {
-      "name": "Soul Staff",
+      "name": "靈魂之杖",
       "slots": 0,
       "icon": "items/1472.png",
       "art": "items/1472_art.png",
@@ -6430,7 +6553,7 @@
       ]
     },
     "1473": {
-      "name": "Wizardry Staff",
+      "name": "大巫師之杖",
       "slots": 0,
       "icon": "items/1473.png",
       "art": "items/1473_art.png",
@@ -6444,7 +6567,7 @@
       ]
     },
     "1475": {
-      "name": "Equestrian's Spear",
+      "name": "馬背長矛",
       "slots": 0,
       "icon": "items/1475.png",
       "art": "items/1475_art.png",
@@ -6490,7 +6613,7 @@
       "art": "items/1477_art.png"
     },
     "1478": {
-      "name": "Ahlspiess",
+      "name": "爾休披斯槍",
       "slots": 0,
       "icon": "items/1478.png",
       "art": "items/1478_art.png",
@@ -6535,7 +6658,7 @@
       ]
     },
     "1484": {
-      "name": "Cardo",
+      "name": "樞機長槍",
       "slots": 0,
       "icon": "items/1484.png",
       "art": "items/1484_art.png",
@@ -6744,7 +6867,7 @@
       "art": "items/1519_art.png"
     },
     "1520": {
-      "name": "Chain",
+      "name": "鏈錘",
       "slots": 0,
       "icon": "items/1520.png",
       "art": "items/1520_art.png",
@@ -6806,7 +6929,7 @@
       "art": "items/1525_art.png"
     },
     "1527": {
-      "name": "Quadrille",
+      "name": "秘錘 冷月",
       "slots": 0,
       "icon": "items/1527.png",
       "art": "items/1527_art.png",
@@ -6845,7 +6968,7 @@
       "art": "items/1528_art.png"
     },
     "1529": {
-      "name": "Iron Driver",
+      "name": "高爾夫球桿",
       "slots": 0,
       "icon": "items/1529.png",
       "art": "items/1529_art.png",
@@ -6887,7 +7010,7 @@
       "art": "items/1530_art.png"
     },
     "1532": {
-      "name": "Stunner",
+      "name": "昏迷之錘",
       "slots": 0,
       "icon": "items/1532.png",
       "art": "items/1532_art.png",
@@ -6901,7 +7024,7 @@
       ]
     },
     "1539": {
-      "name": "Sand Dynasty Golden Mace",
+      "name": "黃金之錘",
       "slots": 0,
       "icon": "items/1539.png",
       "art": "items/1539_art.png",
@@ -6915,7 +7038,7 @@
       ]
     },
     "1541": {
-      "name": "Nemesis",
+      "name": "納米西斯錘",
       "slots": 0,
       "icon": "items/1541.png",
       "art": "items/1541_art.png",
@@ -6929,7 +7052,7 @@
       ]
     },
     "1542": {
-      "name": "Valorous Battlefield Morning Star",
+      "name": "鬥士的日星錘",
       "slots": 0,
       "icon": "items/1542.png",
       "art": "items/1542_art.png",
@@ -6943,7 +7066,7 @@
       ]
     },
     "1544": {
-      "name": "Lunakaligo",
+      "name": "露娜平底鍋",
       "slots": 0,
       "icon": "items/1544.png",
       "art": "items/1544_art.png",
@@ -6957,7 +7080,7 @@
       ]
     },
     "1546": {
-      "name": "Glorious Morning Star",
+      "name": "勇士日星錘",
       "slots": 0,
       "icon": "items/1546.png",
       "art": "items/1546_art.png",
@@ -6971,7 +7094,7 @@
       ]
     },
     "1548": {
-      "name": "Veteran Hammer",
+      "name": "熟練者之錘",
       "slots": 0,
       "icon": "items/1548.png",
       "art": "items/1548_art.png",
@@ -7003,7 +7126,7 @@
       "art": "items/1550_art.png"
     },
     "1552": {
-      "name": "Tablet",
+      "name": "智慧石碑",
       "slots": 0,
       "icon": "items/1552.png",
       "art": "items/1552_art.png",
@@ -7036,7 +7159,7 @@
       "art": "items/1553_art.png"
     },
     "1554": {
-      "name": "Book of Mother Earth",
+      "name": "地靈之書",
       "slots": 0,
       "icon": "items/1554.png",
       "art": "items/1554_art.png",
@@ -7069,7 +7192,7 @@
       "art": "items/1555_art.png"
     },
     "1556": {
-      "name": "Book of Gust of Wind",
+      "name": "風靈之書",
       "slots": 0,
       "icon": "items/1556.png",
       "art": "items/1556_art.png",
@@ -7128,7 +7251,7 @@
       "art": "items/1558_art.png"
     },
     "1560": {
-      "name": "Sage's Diary",
+      "name": "賢者的日記",
       "slots": 0,
       "icon": "items/1560.png",
       "art": "items/1560_art.png",
@@ -7142,7 +7265,7 @@
       ]
     },
     "1561": {
-      "name": "Hardcover Book",
+      "name": "精裝之書",
       "slots": 0,
       "icon": "items/1561.png",
       "art": "items/1561_art.png",
@@ -7156,7 +7279,7 @@
       ]
     },
     "1562": {
-      "name": "Battlefield Textbook",
+      "name": "前章之書",
       "slots": 0,
       "icon": "items/1562.png",
       "art": "items/1562_art.png",
@@ -7170,7 +7293,7 @@
       ]
     },
     "1564": {
-      "name": "Encyclopedia",
+      "name": "大百科全書",
       "slots": 0,
       "icon": "items/1564.png",
       "art": "items/1564_art.png",
@@ -7184,7 +7307,7 @@
       ]
     },
     "1565": {
-      "name": "Ledger of Death",
+      "name": "死神的名簿",
       "slots": 0,
       "icon": "items/1565.png",
       "art": "items/1565_art.png",
@@ -7198,7 +7321,7 @@
       ]
     },
     "1568": {
-      "name": "Book of Billows",
+      "name": "水靈之書",
       "slots": 0,
       "icon": "items/1568.png",
       "art": "items/1568_art.png",
@@ -7212,7 +7335,7 @@
       ]
     },
     "1572": {
-      "name": "Principles of Magic",
+      "name": "魔法經典",
       "slots": 0,
       "icon": "items/1572.png",
       "art": "items/1572_art.png",
@@ -7226,7 +7349,7 @@
       ]
     },
     "1573": {
-      "name": "Ancient Magic",
+      "name": "古老魔法書",
       "slots": 0,
       "icon": "items/1573.png",
       "art": "items/1573_art.png",
@@ -7240,7 +7363,7 @@
       ]
     },
     "1574": {
-      "name": "Brave Battle Strategy Book",
+      "name": "孫子兵法",
       "slots": 0,
       "icon": "items/1574.png",
       "art": "items/1574_art.png",
@@ -7254,7 +7377,7 @@
       ]
     },
     "1575": {
-      "name": "Valorous Battle Strategy Book",
+      "name": "英勇的孫子兵法",
       "slots": 0,
       "icon": "items/1575.png",
       "art": "items/1575_art.png",
@@ -7268,7 +7391,7 @@
       ]
     },
     "1576": {
-      "name": "Glorious Tablet",
+      "name": "勇士智慧石碑",
       "slots": 0,
       "icon": "items/1576.png",
       "art": "items/1576_art.png",
@@ -7282,7 +7405,7 @@
       ]
     },
     "1577": {
-      "name": "Glorious Apocalypse",
+      "name": "勇士啟示錄",
       "slots": 0,
       "icon": "items/1577.png",
       "art": "items/1577_art.png",
@@ -7296,7 +7419,7 @@
       ]
     },
     "1578": {
-      "name": "Book Of Prayer",
+      "name": "祈禱者之書",
       "slots": 0,
       "icon": "items/1578.png",
       "art": "items/1578_art.png",
@@ -7310,7 +7433,7 @@
       ]
     },
     "1579": {
-      "name": "Book of the Dead",
+      "name": "亡者之書",
       "slots": 0,
       "icon": "items/1579.png",
       "art": "items/1579_art.png",
@@ -7324,7 +7447,7 @@
       ]
     },
     "1580": {
-      "name": "Giant Encyclopedia",
+      "name": "精製大百科全書",
       "slots": 0,
       "icon": "items/1580.png",
       "art": "items/1580_art.png",
@@ -7482,7 +7605,7 @@
       "art": "items/1613_art.png"
     },
     "1621": {
-      "name": "Hypnotist's Staff",
+      "name": "催眠師的魔杖",
       "slots": 0,
       "icon": "items/1621.png",
       "art": "items/1621_art.png",
@@ -7496,7 +7619,7 @@
       ]
     },
     "1624": {
-      "name": "Lich's Bone Wand",
+      "name": "里奇的骷髏魔杖",
       "slots": 0,
       "icon": "items/1624.png",
       "art": "items/1624_art.png",
@@ -7510,7 +7633,7 @@
       ]
     },
     "1626": {
-      "name": "Piercing Staff",
+      "name": "銳利波之杖",
       "slots": 0,
       "icon": "items/1626.png",
       "art": "items/1626_art.png",
@@ -7524,7 +7647,7 @@
       ]
     },
     "1629": {
-      "name": "Gentleman's Staff",
+      "name": "紳士的權杖",
       "slots": 0,
       "icon": "items/1629.png",
       "art": "items/1629_art.png",
@@ -7538,7 +7661,7 @@
       ]
     },
     "1630": {
-      "name": "Release of Wish",
+      "name": "水晶魔杖",
       "slots": 0,
       "icon": "items/1630.png",
       "art": "items/1630_art.png",
@@ -7552,7 +7675,7 @@
       ]
     },
     "1631": {
-      "name": "Holy Stick",
+      "name": "驅魔聖杖",
       "slots": 0,
       "icon": "items/1631.png",
       "art": "items/1631_art.png",
@@ -7566,7 +7689,7 @@
       ]
     },
     "1632": {
-      "name": "Warlock's Magic Wand",
+      "name": "魔法師的魔杖",
       "slots": 0,
       "icon": "items/1632.png",
       "art": "items/1632_art.png",
@@ -7580,7 +7703,7 @@
       ]
     },
     "1636": {
-      "name": "Thorn Staff of Darkness",
+      "name": "黑暗的荊棘骷髏杖",
       "slots": 0,
       "icon": "items/1636.png",
       "art": "items/1636_art.png",
@@ -7594,7 +7717,7 @@
       ]
     },
     "1637": {
-      "name": "Eraser",
+      "name": "銷魂杖",
       "slots": 0,
       "icon": "items/1637.png",
       "art": "items/1637_art.png",
@@ -7608,7 +7731,7 @@
       ]
     },
     "1640": {
-      "name": "Glorious Arc Wand",
+      "name": "勇士言靈魔杖",
       "slots": 0,
       "icon": "items/1640.png",
       "art": "items/1640_art.png",
@@ -7622,7 +7745,7 @@
       ]
     },
     "1642": {
-      "name": "Staff Of Darkness",
+      "name": "黑暗之杖",
       "slots": 0,
       "icon": "items/1642.png",
       "art": "items/1642_art.png",
@@ -7636,7 +7759,7 @@
       ]
     },
     "1643": {
-      "name": "Dead Tree Cane",
+      "name": "枯木魔杖",
       "slots": 0,
       "icon": "items/1643.png",
       "art": "items/1643_art.png",
@@ -7824,7 +7947,7 @@
       "art": "items/1711_art.png"
     },
     "1715": {
-      "name": "Arbalest",
+      "name": "亞伯雷弓",
       "slots": 0,
       "icon": "items/1715.png",
       "art": "items/1715_art.png",
@@ -7838,7 +7961,7 @@
       ]
     },
     "1716": {
-      "name": "Gakkung Bow",
+      "name": "角弓",
       "slots": 0,
       "icon": "items/1716.png",
       "art": "items/1716_art.png",
@@ -7873,7 +7996,7 @@
       "art": "items/1718_art.png"
     },
     "1719": {
-      "name": "Roguemaster's Bow",
+      "name": "盜賊之弓",
       "slots": 0,
       "icon": "items/1719.png",
       "art": "items/1719_art.png",
@@ -7887,7 +8010,7 @@
       ]
     },
     "1721": {
-      "name": "Repeating Crossbow",
+      "name": "十字機弩",
       "slots": 0,
       "icon": "items/1721.png",
       "art": "items/1721_art.png",
@@ -7921,7 +8044,7 @@
       "art": "items/1722_art.png"
     },
     "1723": {
-      "name": "Luna Bow",
+      "name": "露娜弓",
       "slots": 0,
       "icon": "items/1723.png",
       "art": "items/1723_art.png",
@@ -7958,7 +8081,7 @@
       ]
     },
     "1725": {
-      "name": "Minstrel Bow",
+      "name": "吟遊詩人的弓",
       "slots": 0,
       "icon": "items/1725.png",
       "art": "items/1725_art.png",
@@ -7972,7 +8095,7 @@
       ]
     },
     "1730": {
-      "name": "Burning Bow",
+      "name": "燃燒之弓",
       "slots": 0,
       "icon": "items/1730.png",
       "art": "items/1730_art.png",
@@ -7986,7 +8109,7 @@
       ]
     },
     "1732": {
-      "name": "Earth Bow",
+      "name": "大地之弓",
       "slots": 0,
       "icon": "items/1732.png",
       "art": "items/1732_art.png",
@@ -8000,7 +8123,7 @@
       ]
     },
     "1733": {
-      "name": "Gust Bow",
+      "name": "疾風之弓",
       "slots": 0,
       "icon": "items/1733.png",
       "art": "items/1733_art.png",
@@ -8037,7 +8160,7 @@
       "art": "items/1734_art.png"
     },
     "1736": {
-      "name": "Double Bound",
+      "name": "雙發神弓",
       "slots": 0,
       "icon": "items/1736.png",
       "art": "items/1736_art.png",
@@ -8051,7 +8174,7 @@
       ]
     },
     "1737": {
-      "name": "Ixion Wings",
+      "name": "伊克希恩的羽翼",
       "slots": 0,
       "icon": "items/1737.png",
       "art": "items/1737_art.png",
@@ -8065,7 +8188,7 @@
       ]
     },
     "1740": {
-      "name": "Nepenthes Bow",
+      "name": "豬籠草之精弓",
       "slots": 0,
       "icon": "items/1740.png",
       "art": "items/1740_art.png",
@@ -8079,7 +8202,7 @@
       ]
     },
     "1741": {
-      "name": "Cursed Lyre",
+      "name": "詛咒琴弓",
       "slots": 0,
       "icon": "items/1741.png",
       "art": "items/1741_art.png",
@@ -8093,7 +8216,7 @@
       ]
     },
     "1743": {
-      "name": "Glorious Hunter Bow",
+      "name": "勇士獵人之弓",
       "slots": 0,
       "icon": "items/1743.png",
       "art": "items/1743_art.png",
@@ -8107,7 +8230,7 @@
       ]
     },
     "1744": {
-      "name": "Bow Of Evil",
+      "name": "邪惡之弓",
       "slots": 0,
       "icon": "items/1744.png",
       "art": "items/1744_art.png",
@@ -8121,7 +8244,7 @@
       ]
     },
     "1745": {
-      "name": "Falken Blitz",
+      "name": "獵鷹閃電弓",
       "slots": 0,
       "icon": "items/1745.png",
       "art": "items/1745_art.png",
@@ -8170,7 +8293,7 @@
       "art": "items/1803_art.png"
     },
     "1804": {
-      "name": "Moonlit Knuckle Dusters",
+      "name": "月夜的鋼鐵拳套",
       "slots": 0,
       "icon": "items/1804.png",
       "art": "items/1804_art.png",
@@ -8220,7 +8343,7 @@
       "art": "items/1806_art.png"
     },
     "1808": {
-      "name": "Fireworks Fist",
+      "name": "煙火的升龍拳套",
       "slots": 0,
       "icon": "items/1808.png",
       "art": "items/1808_art.png",
@@ -8254,7 +8377,7 @@
       "art": "items/1809_art.png"
     },
     "1811": {
-      "name": "Moonlit Finger",
+      "name": "月夜的鷹爪拳套",
       "slots": 0,
       "icon": "items/1811.png",
       "art": "items/1811_art.png",
@@ -8311,7 +8434,7 @@
       "art": "items/1813_art.png"
     },
     "1814": {
-      "name": "Masquerade Berserk",
+      "name": "假面舞會的秘拳套 閃光",
       "slots": 0,
       "icon": "items/1814.png",
       "art": "items/1814_art.png",
@@ -8325,7 +8448,7 @@
       ]
     },
     "1817": {
-      "name": "Refined Kaiser Knuckle",
+      "name": "精製風靈拳套",
       "slots": 0,
       "icon": "items/1817.png",
       "art": "items/1817_art.png",
@@ -8339,7 +8462,7 @@
       ]
     },
     "1818": {
-      "name": "Magma Fist",
+      "name": "岩漿拳套",
       "slots": 0,
       "icon": "items/1818.png",
       "art": "items/1818_art.png",
@@ -8353,7 +8476,7 @@
       ]
     },
     "1820": {
-      "name": "Electric Fist",
+      "name": "雷電拳套",
       "slots": 0,
       "icon": "items/1820.png",
       "art": "items/1820_art.png",
@@ -8367,7 +8490,7 @@
       ]
     },
     "1821": {
-      "name": "Seismic Fist",
+      "name": "大地拳套",
       "slots": 0,
       "icon": "items/1821.png",
       "art": "items/1821_art.png",
@@ -8381,7 +8504,7 @@
       ]
     },
     "1822": {
-      "name": "Combo Battle Glove",
+      "name": "連擊的套甲",
       "slots": 0,
       "icon": "items/1822.png",
       "art": "items/1822_art.png",
@@ -8395,7 +8518,7 @@
       ]
     },
     "1823": {
-      "name": "Valorous Battle Fist",
+      "name": "斗士的戰鬥升龍拳套",
       "slots": 0,
       "icon": "items/1823.png",
       "art": "items/1823_art.png",
@@ -8409,7 +8532,7 @@
       ]
     },
     "1824": {
-      "name": "Brave Battle Fist",
+      "name": "勇氣的戰鬥升龍拳套",
       "slots": 0,
       "icon": "items/1824.png",
       "art": "items/1824_art.png",
@@ -8423,7 +8546,7 @@
       ]
     },
     "1825": {
-      "name": "Horn of Hillslion",
+      "name": "三角幼獅獸之角拳套",
       "slots": 0,
       "icon": "items/1825.png",
       "art": "items/1825_art.png",
@@ -8437,7 +8560,7 @@
       ]
     },
     "1826": {
-      "name": "Glorious Claw",
+      "name": "勇士龍爪拳套",
       "slots": 0,
       "icon": "items/1826.png",
       "art": "items/1826_art.png",
@@ -8451,7 +8574,7 @@
       ]
     },
     "1827": {
-      "name": "Glorious Fist",
+      "name": "勇士升龍拳套",
       "slots": 0,
       "icon": "items/1827.png",
       "art": "items/1827_art.png",
@@ -8465,7 +8588,7 @@
       ]
     },
     "1828": {
-      "name": "Monk Knuckle",
+      "name": "武僧拳套",
       "slots": 0,
       "icon": "items/1828.png",
       "art": "items/1828_art.png",
@@ -8479,7 +8602,7 @@
       ]
     },
     "1829": {
-      "name": "Refined Fist",
+      "name": "精製升龍拳套",
       "slots": 0,
       "icon": "items/1829.png",
       "art": "items/1829_art.png",
@@ -8493,7 +8616,7 @@
       ]
     },
     "1830": {
-      "name": "Sura Rampage",
+      "name": "黃龍拳套",
       "slots": 0,
       "icon": "items/1830.png",
       "art": "items/1830_art.png",
@@ -8507,7 +8630,7 @@
       ]
     },
     "1831": {
-      "name": "Eden Knuckle I",
+      "name": "P.拳套 I",
       "slots": 0,
       "icon": "items/1831.png",
       "art": "items/1831_art.png",
@@ -8521,7 +8644,7 @@
       ]
     },
     "1832": {
-      "name": "Vellum Claw",
+      "name": "戰神龍爪拳套",
       "slots": 0,
       "icon": "items/1832.png",
       "art": "items/1832_art.png",
@@ -8535,7 +8658,7 @@
       ]
     },
     "1833": {
-      "name": "Claw of Flash",
+      "name": "閃爍拳套",
       "slots": 0,
       "icon": "items/1833.png",
       "art": "items/1833_art.png",
@@ -8549,7 +8672,7 @@
       ]
     },
     "1834": {
-      "name": "TE Woe Fist",
+      "name": "TE攻城昇龍拳套",
       "slots": 0,
       "icon": "items/1834.png",
       "art": "items/1834_art.png",
@@ -8563,7 +8686,7 @@
       ]
     },
     "1836": {
-      "name": "Thanos Knuckle",
+      "name": "塔諾斯拳套",
       "slots": 0,
       "icon": "items/1836.png",
       "art": "items/1836_art.png",
@@ -8577,7 +8700,7 @@
       ]
     },
     "1837": {
-      "name": "Iron Nail",
+      "name": "鋼爪拳套",
       "slots": 0,
       "icon": "items/1837.png",
       "art": "items/1837_art.png",
@@ -8591,7 +8714,7 @@
       ]
     },
     "1839": {
-      "name": "Crimson Knuckles",
+      "name": "緋紅色拳套",
       "slots": 0,
       "icon": "items/1839.png",
       "art": "items/1839_art.png",
@@ -8605,7 +8728,7 @@
       ]
     },
     "1846": {
-      "name": "Illusion Combo Battle Glove",
+      "name": "幻影連擊的套甲",
       "slots": 0,
       "icon": "items/1846.png",
       "art": "items/1846_art.png",
@@ -8619,7 +8742,7 @@
       ]
     },
     "1862": {
-      "name": "Burning Knuckle-OS",
+      "name": "燃燒指虎-OS",
       "slots": 0,
       "icon": "items/1862.png",
       "art": "items/1862_art.png",
@@ -8633,7 +8756,7 @@
       ]
     },
     "1866": {
-      "name": "Dedicated Bandage",
+      "name": "阿修羅繃帶拳套",
       "slots": 0,
       "icon": "items/1866.png",
       "art": "items/1866_art.png",
@@ -8647,7 +8770,7 @@
       ]
     },
     "1867": {
-      "name": "Safety Knuckle",
+      "name": "庇佑拳套",
       "slots": 0,
       "icon": "items/1867.png",
       "art": "items/1867_art.png",
@@ -8661,7 +8784,7 @@
       ]
     },
     "1870": {
-      "name": "Royal Knuckle",
+      "name": "皇室拳套",
       "slots": 0,
       "icon": "items/1870.png",
       "art": "items/1870_art.png",
@@ -8693,7 +8816,7 @@
       "art": "items/1901_art.png"
     },
     "1904": {
-      "name": "Mandolin",
+      "name": "曼陀林",
       "slots": 0,
       "icon": "items/1904.png",
       "art": "items/1904_art.png",
@@ -8745,7 +8868,7 @@
       "art": "items/1909_art.png"
     },
     "1912": {
-      "name": "Gumoongoh",
+      "name": "焚鶴琴",
       "slots": 0,
       "icon": "items/1912.png",
       "art": "items/1912_art.png",
@@ -8784,7 +8907,7 @@
       "art": "items/1913_art.png"
     },
     "1914": {
-      "name": "Burning Passion Guitar",
+      "name": "熱情的吉他",
       "slots": 0,
       "icon": "items/1914.png",
       "art": "items/1914_art.png",
@@ -8798,7 +8921,7 @@
       ]
     },
     "1916": {
-      "name": "Green Acre Guitar",
+      "name": "大地的吉他",
       "slots": 0,
       "icon": "items/1916.png",
       "art": "items/1916_art.png",
@@ -8812,7 +8935,7 @@
       ]
     },
     "1917": {
-      "name": "Gentle Breeze Guitar",
+      "name": "涼風的吉他",
       "slots": 0,
       "icon": "items/1917.png",
       "art": "items/1917_art.png",
@@ -8826,7 +8949,7 @@
       ]
     },
     "1918": {
-      "name": "Oriental Lute",
+      "name": "琵琶",
       "slots": 0,
       "icon": "items/1918.png",
       "art": "items/1918_art.png",
@@ -8840,7 +8963,7 @@
       ]
     },
     "1919": {
-      "name": "Bass Guitar",
+      "name": "低音吉他",
       "slots": 0,
       "icon": "items/1919.png",
       "art": "items/1919_art.png",
@@ -8854,7 +8977,7 @@
       ]
     },
     "1920": {
-      "name": "Berserk Guitar",
+      "name": "狂暴吉他",
       "slots": 0,
       "icon": "items/1920.png",
       "art": "items/1920_art.png",
@@ -8868,7 +8991,7 @@
       ]
     },
     "1923": {
-      "name": "Valorous Battlefield Guitar",
+      "name": "戰場的吉他",
       "slots": 0,
       "icon": "items/1923.png",
       "art": "items/1923_art.png",
@@ -8882,7 +9005,7 @@
       ]
     },
     "1924": {
-      "name": "Brave Battlefield Guitar",
+      "name": "勇氣的戰場的吉他",
       "slots": 0,
       "icon": "items/1924.png",
       "art": "items/1924_art.png",
@@ -8896,7 +9019,7 @@
       ]
     },
     "1925": {
-      "name": "Cello",
+      "name": "大提琴",
       "slots": 0,
       "icon": "items/1925.png",
       "art": "items/1925_art.png",
@@ -8910,7 +9033,7 @@
       ]
     },
     "1926": {
-      "name": "Harp of Nepenthes",
+      "name": "豬籠草之豎琴",
       "slots": 0,
       "icon": "items/1926.png",
       "art": "items/1926_art.png",
@@ -8924,7 +9047,7 @@
       ]
     },
     "1927": {
-      "name": "Glorious Guitar",
+      "name": "勇士吉他",
       "slots": 0,
       "icon": "items/1927.png",
       "art": "items/1927_art.png",
@@ -8938,7 +9061,7 @@
       ]
     },
     "1928": {
-      "name": "Spirited Guitar",
+      "name": "著魔的吉他",
       "slots": 0,
       "icon": "items/1928.png",
       "art": "items/1928_art.png",
@@ -8952,7 +9075,7 @@
       ]
     },
     "1931": {
-      "name": "Eden Guitar I",
+      "name": "P.弦樂器Ⅰ",
       "slots": 0,
       "icon": "items/1931.png",
       "art": "items/1931_art.png",
@@ -9022,7 +9145,7 @@
       "art": "items/1958_art.png"
     },
     "1962": {
-      "name": "Lariat Whip",
+      "name": "細刃鞭子",
       "slots": 0,
       "icon": "items/1962.png",
       "art": "items/1962_art.png",
@@ -9036,7 +9159,7 @@
       ]
     },
     "1963": {
-      "name": "Rapture Rose",
+      "name": "毒鞭 薔薇",
       "slots": 0,
       "icon": "items/1963.png",
       "art": "items/1963_art.png",
@@ -9074,7 +9197,7 @@
       "art": "items/1964_art.png"
     },
     "1965": {
-      "name": "Red Flame Whip",
+      "name": "火燄鞭子",
       "slots": 0,
       "icon": "items/1965.png",
       "art": "items/1965_art.png",
@@ -9088,7 +9211,7 @@
       ]
     },
     "1967": {
-      "name": "Gaia Whip",
+      "name": "大地鞭子",
       "slots": 0,
       "icon": "items/1967.png",
       "art": "items/1967_art.png",
@@ -9102,7 +9225,7 @@
       ]
     },
     "1968": {
-      "name": "Skipping Rope",
+      "name": "跳繩",
       "slots": 0,
       "icon": "items/1968.png",
       "art": "items/1968_art.png",
@@ -9116,7 +9239,7 @@
       ]
     },
     "1969": {
-      "name": "Blade Whip",
+      "name": "利刃之鞭",
       "slots": 0,
       "icon": "items/1969.png",
       "art": "items/1969_art.png",
@@ -9130,7 +9253,7 @@
       ]
     },
     "1970": {
-      "name": "Queen's Whip",
+      "name": "女王的鞭子",
       "slots": 0,
       "icon": "items/1970.png",
       "art": "items/1970_art.png",
@@ -9144,7 +9267,7 @@
       ]
     },
     "1972": {
-      "name": "Electric Eel",
+      "name": "電鰻鞭",
       "slots": 0,
       "icon": "items/1972.png",
       "art": "items/1972_art.png",
@@ -9158,7 +9281,7 @@
       ]
     },
     "1973": {
-      "name": "Sea Witch's Foot",
+      "name": "海洋魔女之腳鞭",
       "slots": 0,
       "icon": "items/1973.png",
       "art": "items/1973_art.png",
@@ -9172,7 +9295,7 @@
       ]
     },
     "1974": {
-      "name": "Carrot Whip",
+      "name": "紅蘿蔔鞭",
       "slots": 0,
       "icon": "items/1974.png",
       "art": "items/1974_art.png",
@@ -9186,7 +9309,7 @@
       ]
     },
     "1977": {
-      "name": "Valorous Battle Lariat",
+      "name": "戰鬥細刃鞭子",
       "slots": 0,
       "icon": "items/1977.png",
       "art": "items/1977_art.png",
@@ -9200,7 +9323,7 @@
       ]
     },
     "1978": {
-      "name": "Brave Battle Lariat",
+      "name": "勇氣的戰鬥細刃鞭子",
       "slots": 0,
       "icon": "items/1978.png",
       "art": "items/1978_art.png",
@@ -9214,7 +9337,7 @@
       ]
     },
     "1979": {
-      "name": "Stem of Nepenthes",
+      "name": "豬籠草之莖鞭",
       "slots": 0,
       "icon": "items/1979.png",
       "art": "items/1979_art.png",
@@ -9228,7 +9351,7 @@
       ]
     },
     "1980": {
-      "name": "Whip of Balance",
+      "name": "鐵球鞭錘",
       "slots": 0,
       "icon": "items/1980.png",
       "art": "items/1980_art.png",
@@ -9242,7 +9365,7 @@
       ]
     },
     "1981": {
-      "name": "Glorious Lariat",
+      "name": "勇士細刃鞭子",
       "slots": 0,
       "icon": "items/1981.png",
       "art": "items/1981_art.png",
@@ -9256,7 +9379,7 @@
       ]
     },
     "2000": {
-      "name": "Staff of Destruction",
+      "name": "破壞之杖",
       "slots": 0,
       "icon": "items/2000.png",
       "art": "items/2000_art.png",
@@ -9270,7 +9393,7 @@
       ]
     },
     "2001": {
-      "name": "Divine Cross",
+      "name": "神聖十字之杖",
       "slots": 0,
       "icon": "items/2001.png",
       "art": "items/2001_art.png",
@@ -9284,7 +9407,7 @@
       ]
     },
     "2002": {
-      "name": "Glorious Destruction Staff",
+      "name": "勇士毀滅魔杖",
       "slots": 0,
       "icon": "items/2002.png",
       "art": "items/2002_art.png",
@@ -9298,7 +9421,7 @@
       ]
     },
     "2003": {
-      "name": "Moonlit Staff of Destruction",
+      "name": "月夜的破壞之杖",
       "slots": 0,
       "icon": "items/2003.png",
       "art": "items/2003_art.png",
@@ -9312,7 +9435,7 @@
       ]
     },
     "2004": {
-      "name": "Kronos",
+      "name": "克羅納斯魔杖",
       "slots": 0,
       "icon": "items/2004.png",
       "art": "items/2004_art.png",
@@ -9326,7 +9449,7 @@
       ]
     },
     "2005": {
-      "name": "Dea Staff",
+      "name": "女神之杖",
       "slots": 0,
       "icon": "items/2005.png",
       "art": "items/2005_art.png",
@@ -9340,7 +9463,7 @@
       ]
     },
     "2009": {
-      "name": "Crimson Staff",
+      "name": "赤火焰魔杖",
       "slots": 0,
       "icon": "items/2009.png",
       "art": "items/2009_art.png",
@@ -9456,7 +9579,7 @@
       ]
     },
     "2109": {
-      "name": "Memory Book",
+      "name": "謊言紀錄本",
       "slots": 0,
       "icon": "items/2109.png",
       "art": "items/2109_art.png",
@@ -9596,7 +9719,7 @@
       "art": "items/2124_art.png"
     },
     "2125": {
-      "name": "Strong Shield",
+      "name": "強硬鋼盾",
       "slots": 0,
       "icon": "items/2125.png",
       "art": "items/2125_art.png",
@@ -9610,7 +9733,7 @@
       ]
     },
     "2129": {
-      "name": "Exorcism Bible",
+      "name": "驅魔寶典",
       "slots": 0,
       "icon": "items/2129.png",
       "art": "items/2129_art.png",
@@ -9624,7 +9747,7 @@
       ]
     },
     "2135": {
-      "name": "Shadow Guard",
+      "name": "暗影之盾",
       "slots": 0,
       "icon": "items/2135.png",
       "art": "items/2135_art.png",
@@ -9638,7 +9761,7 @@
       ]
     },
     "2136": {
-      "name": "Cracked Buckler",
+      "name": "歲月痕跡圓盾",
       "slots": 0,
       "icon": "items/2136.png",
       "art": "items/2136_art.png",
@@ -9652,7 +9775,7 @@
       ]
     },
     "2139": {
-      "name": "Flame Thrower",
+      "name": "火焰噴射盾",
       "slots": 0,
       "icon": "items/2139.png",
       "art": "items/2139_art.png",
@@ -9666,7 +9789,7 @@
       ]
     },
     "2153": {
-      "name": "Sand Dynasty Imperial Guard",
+      "name": "帝國黃金盾",
       "slots": 0,
       "icon": "items/2153.png",
       "art": "items/2153_art.png",
@@ -9736,7 +9859,7 @@
       "art": "items/2205_art.png"
     },
     "2206": {
-      "name": "Wedding Veil",
+      "name": "婚禮頭紗",
       "slots": 0,
       "icon": "items/2206.png",
       "description": [
@@ -10272,7 +10395,7 @@
       "art": "items/2257_art.png"
     },
     "2258": {
-      "name": "Spiky Band",
+      "name": "尖角髮圈",
       "slots": 0,
       "icon": "items/2258.png",
       "art": "items/2258_art.png",
@@ -10323,7 +10446,7 @@
       "art": "items/2262_art.png"
     },
     "2263": {
-      "name": "Zorro Mask",
+      "name": "蒙面俠面具",
       "slots": 0,
       "icon": "items/2263.png",
       "description": [
@@ -10380,7 +10503,7 @@
       ]
     },
     "2266": {
-      "name": "Iron Cain",
+      "name": "金屬口罩",
       "slots": 0,
       "icon": "items/2266.png",
       "art": "items/2266_art.png",
@@ -10528,7 +10651,7 @@
       "art": "items/2277_art.png"
     },
     "2278": {
-      "name": "Mr. Smile",
+      "name": "笑臉面具",
       "slots": 0,
       "icon": "items/2278.png",
       "art": "items/2278_art.png",
@@ -10542,7 +10665,7 @@
       ]
     },
     "2279": {
-      "name": "Bomb Wick",
+      "name": "火線頭飾",
       "slots": 0,
       "icon": "items/2279.png",
       "art": "items/2279_art.png",
@@ -10576,7 +10699,7 @@
       "art": "items/2280_art.png"
     },
     "2281": {
-      "name": "Opera Masque",
+      "name": "舞會面具",
       "slots": 0,
       "icon": "items/2281.png",
       "art": "items/2281_art.png",
@@ -10631,7 +10754,7 @@
       "art": "items/2285_art.png"
     },
     "2286": {
-      "name": "Elven Ears",
+      "name": "精靈耳",
       "slots": 0,
       "icon": "items/2286.png",
       "description": [
@@ -10711,7 +10834,7 @@
       "art": "items/2289_art.png"
     },
     "2290": {
-      "name": "Funeral Hat",
+      "name": "葬禮帽",
       "slots": 0,
       "icon": "items/2290.png",
       "art": "items/2290_art.png",
@@ -11039,7 +11162,7 @@
       "art": "items/2314_art.png"
     },
     "2315": {
-      "name": "Chain Mail",
+      "name": "鋼鐵鎖子甲",
       "slots": 0,
       "icon": "items/2315.png",
       "art": "items/2315_art.png",
@@ -11073,7 +11196,7 @@
       "art": "items/2316_art.png"
     },
     "2317": {
-      "name": "Full Plate",
+      "name": "鋼鐵鎧甲",
       "slots": 0,
       "icon": "items/2317.png",
       "art": "items/2317_art.png",
@@ -11087,7 +11210,7 @@
       ]
     },
     "2318": {
-      "name": "Lord's Clothes",
+      "name": "秘衣 美德",
       "slots": 0,
       "icon": "items/2318.png",
       "art": "items/2318_art.png",
@@ -11101,7 +11224,7 @@
       ]
     },
     "2319": {
-      "name": "Glittering Jacket",
+      "name": "秘衣 惡德",
       "slots": 0,
       "icon": "items/2319.png",
       "art": "items/2319_art.png",
@@ -11210,7 +11333,7 @@
       "art": "items/2324_art.png"
     },
     "2327": {
-      "name": "Holy Robe",
+      "name": "天衣 月舞",
       "slots": 0,
       "icon": "items/2327.png",
       "art": "items/2327_art.png",
@@ -11281,7 +11404,7 @@
       "art": "items/2330_art.png"
     },
     "2331": {
-      "name": "Tights",
+      "name": "緊身便衣",
       "slots": 0,
       "icon": "items/2331.png",
       "art": "items/2331_art.png",
@@ -11295,7 +11418,7 @@
       ]
     },
     "2333": {
-      "name": "Silver Robe",
+      "name": "秘銀之衣",
       "slots": 1,
       "icon": "items/2333.png",
       "description": [
@@ -11314,7 +11437,7 @@
       "art": "items/2333_art.png"
     },
     "2334": {
-      "name": "Mage Coat",
+      "name": "魔法外套",
       "slots": 0,
       "icon": "items/2334.png",
       "art": "items/2334_art.png",
@@ -11397,7 +11520,7 @@
       "art": "items/2337_art.png"
     },
     "2338": {
-      "name": "Wedding Dress",
+      "name": "結婚禮服",
       "slots": 0,
       "icon": "items/2338.png",
       "art": "items/2338_art.png",
@@ -11411,7 +11534,7 @@
       ]
     },
     "2342": {
-      "name": "Legion Plate Armor",
+      "name": "秘銀金屬鎧甲",
       "slots": 0,
       "icon": "items/2342.png",
       "art": "items/2342_art.png",
@@ -11425,7 +11548,7 @@
       ]
     },
     "2344": {
-      "name": "Lucius's Fierce Armor of Volcano",
+      "name": "火鱗鎧甲",
       "slots": 0,
       "icon": "items/2344.png",
       "art": "items/2344_art.png",
@@ -11457,7 +11580,7 @@
       "art": "items/2353_art.png"
     },
     "2354": {
-      "name": "Goibne's Armor",
+      "name": "哥夫內的鎧甲",
       "slots": 0,
       "icon": "items/2354.png",
       "art": "items/2354_art.png",
@@ -11550,7 +11673,7 @@
       ]
     },
     "2364": {
-      "name": "Meteo Plate Armor",
+      "name": "隕石鋼鐵鎧甲",
       "slots": 0,
       "icon": "items/2364.png",
       "art": "items/2364_art.png",
@@ -11564,7 +11687,7 @@
       ]
     },
     "2365": {
-      "name": "Orleans's Gown",
+      "name": "歐羅萊昂的制服",
       "slots": 0,
       "icon": "items/2365.png",
       "art": "items/2365_art.png",
@@ -11578,7 +11701,7 @@
       ]
     },
     "2366": {
-      "name": "Divine Cloth",
+      "name": "神聖的衣裳",
       "slots": 0,
       "icon": "items/2366.png",
       "art": "items/2366_art.png",
@@ -11616,7 +11739,7 @@
       "art": "items/2367_art.png"
     },
     "2374": {
-      "name": "Diabolus Robe",
+      "name": "魔王的外袍",
       "slots": 0,
       "icon": "items/2374.png",
       "art": "items/2374_art.png",
@@ -11630,7 +11753,7 @@
       ]
     },
     "2375": {
-      "name": "Diabolus Armor",
+      "name": "魔王的鎧甲",
       "slots": 0,
       "icon": "items/2375.png",
       "art": "items/2375_art.png",
@@ -11644,7 +11767,7 @@
       ]
     },
     "2386": {
-      "name": "Chameleon Armor",
+      "name": "變色龍鎧甲",
       "slots": 0,
       "icon": "items/2386.png",
       "art": "items/2386_art.png",
@@ -11658,7 +11781,7 @@
       ]
     },
     "2388": {
-      "name": "Sand Dynasty Kandura",
+      "name": "中東衣",
       "slots": 0,
       "icon": "items/2388.png",
       "art": "items/2388_art.png",
@@ -11673,7 +11796,7 @@
       ]
     },
     "2389": {
-      "name": "Armor of Naga",
+      "name": "那迦鱗片鎧甲",
       "slots": 0,
       "icon": "items/2389.png",
       "art": "items/2389_art.png",
@@ -11809,7 +11932,7 @@
       "art": "items/2406_art.png"
     },
     "2407": {
-      "name": "Crystal Pumps",
+      "name": "玻璃鞋",
       "slots": 0,
       "icon": "items/2407.png",
       "art": "items/2407_art.png",
@@ -11823,7 +11946,7 @@
       ]
     },
     "2408": {
-      "name": "Shackles",
+      "name": "腳鍊",
       "slots": 0,
       "icon": "items/2408.png",
       "art": "items/2408_art.png",
@@ -11882,7 +12005,7 @@
       "art": "items/2411_art.png"
     },
     "2417": {
-      "name": "Fricco's Shoes",
+      "name": "傅里哥長靴",
       "slots": 0,
       "icon": "items/2417.png",
       "art": "items/2417_art.png",
@@ -11969,7 +12092,7 @@
       "art": "items/2420_art.png"
     },
     "2421": {
-      "name": "Valkyrian Shoes",
+      "name": "巴基力的長靴",
       "slots": 0,
       "icon": "items/2421.png",
       "art": "items/2421_art.png",
@@ -11983,7 +12106,7 @@
       ]
     },
     "2422": {
-      "name": "High Fashion Sandals",
+      "name": "高級輕便鞋",
       "slots": 0,
       "icon": "items/2422.png",
       "art": "items/2422_art.png",
@@ -11997,7 +12120,7 @@
       ]
     },
     "2423": {
-      "name": "Variant Shoes",
+      "name": "變形長靴",
       "slots": 0,
       "icon": "items/2423.png",
       "art": "items/2423_art.png",
@@ -12036,7 +12159,7 @@
       "art": "items/2424_art.png"
     },
     "2425": {
-      "name": "Black Leather Boots",
+      "name": "黑色皮革長靴",
       "slots": 0,
       "icon": "items/2425.png",
       "art": "items/2425_art.png",
@@ -12050,7 +12173,7 @@
       ]
     },
     "2426": {
-      "name": "Shadow Walk",
+      "name": "陰暗步行長靴",
       "slots": 0,
       "icon": "items/2426.png",
       "art": "items/2426_art.png",
@@ -12064,7 +12187,7 @@
       ]
     },
     "2432": {
-      "name": "High Heels",
+      "name": "抗魔鞋",
       "slots": 0,
       "icon": "items/2432.png",
       "art": "items/2432_art.png",
@@ -12078,7 +12201,7 @@
       ]
     },
     "2433": {
-      "name": "Diabolus Boots",
+      "name": "魔王的長靴",
       "slots": 0,
       "icon": "items/2433.png",
       "art": "items/2433_art.png",
@@ -12092,7 +12215,7 @@
       ]
     },
     "2441": {
-      "name": "Beach Sandals",
+      "name": "海灘鞋",
       "slots": 0,
       "icon": "items/2441.png",
       "art": "items/2441_art.png",
@@ -12106,7 +12229,7 @@
       ]
     },
     "2450": {
-      "name": "Vital Tree Shoes",
+      "name": "生命樹枝鞋",
       "slots": 0,
       "icon": "items/2450.png",
       "art": "items/2450_art.png",
@@ -12120,7 +12243,7 @@
       ]
     },
     "2459": {
-      "name": "Sand Dynasty Reinforced Boots",
+      "name": "強化長靴",
       "slots": 0,
       "icon": "items/2459.png",
       "art": "items/2459_art.png",
@@ -12253,7 +12376,7 @@
       "art": "items/2507_art.png"
     },
     "2508": {
-      "name": "Ragamuffin Manteau",
+      "name": "抗魔斗篷",
       "slots": 0,
       "icon": "items/2508.png",
       "art": "items/2508_art.png",
@@ -12340,7 +12463,7 @@
       "art": "items/2515_art.png"
     },
     "2518": {
-      "name": "Morpheus's Shawl",
+      "name": "摩菲斯披肩",
       "slots": 0,
       "icon": "items/2518.png",
       "art": "items/2518_art.png",
@@ -12354,7 +12477,7 @@
       ]
     },
     "2519": {
-      "name": "Morrigane's Manteau",
+      "name": "茉莉雅娜斗篷",
       "slots": 0,
       "icon": "items/2519.png",
       "art": "items/2519_art.png",
@@ -12368,7 +12491,7 @@
       ]
     },
     "2520": {
-      "name": "Goibne's Spaulders",
+      "name": "哥夫內肩飾",
       "slots": 0,
       "icon": "items/2520.png",
       "art": "items/2520_art.png",
@@ -12382,7 +12505,7 @@
       ]
     },
     "2524": {
-      "name": "Valkyrian Manteau",
+      "name": "巴基力的斗篷",
       "slots": 0,
       "icon": "items/2524.png",
       "art": "items/2524_art.png",
@@ -12434,7 +12557,7 @@
       ]
     },
     "2529": {
-      "name": "Rider Insignia",
+      "name": "騎乘之徽章",
       "slots": 0,
       "icon": "items/2529.png",
       "art": "items/2529_art.png",
@@ -12448,7 +12571,7 @@
       ]
     },
     "2536": {
-      "name": "Skin of Ventus",
+      "name": "魔王的表皮披肩",
       "slots": 0,
       "icon": "items/2536.png",
       "art": "items/2536_art.png",
@@ -12462,7 +12585,7 @@
       ]
     },
     "2537": {
-      "name": "Diabolus Manteau",
+      "name": "魔王的斗篷",
       "slots": 0,
       "icon": "items/2537.png",
       "art": "items/2537_art.png",
@@ -12476,7 +12599,7 @@
       ]
     },
     "2542": {
-      "name": "Flame Manteau of Naght Sieger",
+      "name": "夜勝魔的火焰斗篷",
       "slots": 0,
       "icon": "items/2542.png",
       "art": "items/2542_art.png",
@@ -12490,7 +12613,7 @@
       ]
     },
     "2546": {
-      "name": "Beach Manteau",
+      "name": "海灘斗篷",
       "slots": 0,
       "icon": "items/2546.png",
       "art": "items/2546_art.png",
@@ -12527,7 +12650,7 @@
       ]
     },
     "2554": {
-      "name": "Nydhorgg's Shadow Garb",
+      "name": "代行刑者皮膚披肩",
       "slots": 0,
       "icon": "items/2554.png",
       "art": "items/2554_art.png",
@@ -12541,7 +12664,7 @@
       ]
     },
     "2577": {
-      "name": "Sand Dynasty Hood of Sabbah",
+      "name": "沙巴赫披風",
       "slots": 0,
       "icon": "items/2577.png",
       "art": "items/2577_art.png",
@@ -12747,7 +12870,7 @@
       "art": "items/2612_art.png"
     },
     "2613": {
-      "name": "Diamond Ring",
+      "name": "鑽石戒指",
       "slots": 0,
       "icon": "items/2613.png",
       "art": "items/2613_art.png",
@@ -12894,7 +13017,7 @@
       "art": "items/2620_art.png"
     },
     "2621": {
-      "name": "Ring [1]",
+      "name": "力量戒指",
       "slots": 0,
       "icon": "items/2621.png",
       "art": "items/2621_art.png",
@@ -13028,7 +13151,7 @@
       "art": "items/2630_art.png"
     },
     "2635": {
-      "name": "Wedding Ring",
+      "name": "新娘婚戒",
       "slots": 0,
       "icon": "items/2635.png",
       "art": "items/2635_art.png",
@@ -13042,7 +13165,7 @@
       ]
     },
     "2638": {
-      "name": "Sacred Incense",
+      "name": "辟邪香包",
       "slots": 0,
       "icon": "items/2638.png",
       "art": "items/2638_art.png",
@@ -13056,7 +13179,7 @@
       ]
     },
     "2639": {
-      "name": "Occult Incense",
+      "name": "驅魔香包",
       "slots": 0,
       "icon": "items/2639.png",
       "art": "items/2639_art.png",
@@ -13070,7 +13193,7 @@
       ]
     },
     "2645": {
-      "name": "Moonlight Ring",
+      "name": "月光戒指",
       "slots": 0,
       "icon": "items/2645.png",
       "art": "items/2645_art.png",
@@ -13084,7 +13207,7 @@
       ]
     },
     "2647": {
-      "name": "Nile Rose",
+      "name": "尼羅玫瑰",
       "slots": 0,
       "icon": "items/2647.png",
       "art": "items/2647_art.png",
@@ -13098,7 +13221,7 @@
       ]
     },
     "2648": {
-      "name": "Morpheus's Ring",
+      "name": "摩菲斯戒指",
       "slots": 0,
       "icon": "items/2648.png",
       "art": "items/2648_art.png",
@@ -13112,7 +13235,7 @@
       ]
     },
     "2649": {
-      "name": "Morpheus's Bracelet",
+      "name": "摩菲斯臂環",
       "slots": 0,
       "icon": "items/2649.png",
       "art": "items/2649_art.png",
@@ -13126,7 +13249,7 @@
       ]
     },
     "2654": {
-      "name": "Shinobi Sash",
+      "name": "火忍西怒畢的腰帶",
       "slots": 0,
       "icon": "items/2654.png",
       "art": "items/2654_art.png",
@@ -13158,7 +13281,7 @@
       ]
     },
     "2675": {
-      "name": "Sand Dynasty Lord Ring",
+      "name": "國王戒指",
       "slots": 0,
       "icon": "items/2675.png",
       "art": "items/2675_art.png",
@@ -13173,7 +13296,7 @@
       ]
     },
     "2677": {
-      "name": "Spiritual Ring",
+      "name": "神明戒指",
       "slots": 0,
       "icon": "items/2677.png",
       "art": "items/2677_art.png",
@@ -13236,7 +13359,7 @@
       "art": "items/2679_art.png"
     },
     "2680": {
-      "name": "Lesser Elemental Ring",
+      "name": "下級精靈的戒指",
       "slots": 0,
       "icon": "items/2680.png",
       "art": "items/2680_art.png",
@@ -13250,7 +13373,7 @@
       ]
     },
     "2683": {
-      "name": "Ring of Fire",
+      "name": "火的戒指",
       "slots": 0,
       "icon": "items/2683.png",
       "art": "items/2683_art.png",
@@ -13314,7 +13437,7 @@
       ]
     },
     "2718": {
-      "name": "Lunatic Brooch",
+      "name": "瘋兔別針",
       "slots": 0,
       "icon": "items/2718.png",
       "art": "items/2718_art.png",
@@ -13328,7 +13451,7 @@
       ]
     },
     "2728": {
-      "name": "Cursed Hand",
+      "name": "巫蠱之手",
       "slots": 0,
       "icon": "items/2728.png",
       "art": "items/2728_art.png",
@@ -13342,7 +13465,7 @@
       ]
     },
     "2729": {
-      "name": "Diabolus Ring",
+      "name": "赤焰小惡魔魔戒",
       "slots": 0,
       "icon": "items/2729.png",
       "art": "items/2729_art.png",
@@ -13356,7 +13479,7 @@
       ]
     },
     "2732": {
-      "name": "Death Loop",
+      "name": "死亡之扣環",
       "slots": 0,
       "icon": "items/2732.png",
       "art": "items/2732_art.png",
@@ -13370,7 +13493,7 @@
       ]
     },
     "2747": {
-      "name": "Black Cat",
+      "name": "黑貓墜子",
       "slots": 0,
       "icon": "items/2747.png",
       "art": "items/2747_art.png",
@@ -13384,7 +13507,7 @@
       ]
     },
     "2748": {
-      "name": "Cursed Star",
+      "name": "詛咒之星",
       "slots": 0,
       "icon": "items/2748.png",
       "art": "items/2748_art.png",
@@ -13398,7 +13521,7 @@
       ]
     },
     "2788": {
-      "name": "Bradium Earring",
+      "name": "鈽鐳耳環",
       "slots": 0,
       "icon": "items/2788.png",
       "art": "items/2788_art.png",
@@ -13412,7 +13535,7 @@
       ]
     },
     "2790": {
-      "name": "Bradium Brooch",
+      "name": "鈽鐳別針",
       "slots": 0,
       "icon": "items/2790.png",
       "art": "items/2790_art.png",
@@ -13426,7 +13549,7 @@
       ]
     },
     "2802": {
-      "name": "Suicidal Device",
+      "name": "自爆器",
       "slots": 0,
       "icon": "items/2802.png",
       "art": "items/2802_art.png",
@@ -13458,7 +13581,7 @@
       ]
     },
     "5002": {
-      "name": "Jewel Crown",
+      "name": "首領冠冕",
       "slots": 0,
       "icon": "items/5002.png",
       "art": "items/5002_art.png",
@@ -13472,7 +13595,7 @@
       ]
     },
     "5003": {
-      "name": "Joker Jester",
+      "name": "小丑帽",
       "slots": 0,
       "icon": "items/5003.png",
       "art": "items/5003_art.png",
@@ -13604,14 +13727,14 @@
       "art": "items/5019_art.png"
     },
     "5022": {
-      "name": "Hat of the Sun God",
+      "name": "太陽神頭盔",
       "slots": 0,
       "icon": "items/5022.png",
       "art": "items/5022_art.png",
       "description": []
     },
     "5031": {
-      "name": "Mine Hat",
+      "name": "礦坑安全帽",
       "slots": 0,
       "icon": "items/5031.png",
       "art": "items/5031_art.png",
@@ -13625,7 +13748,7 @@
       ]
     },
     "5034": {
-      "name": "Bulb Band",
+      "name": "燈泡髮圈",
       "slots": 0,
       "icon": "items/5034.png",
       "art": "items/5034_art.png",
@@ -13680,7 +13803,7 @@
       "art": "items/5038_art.png"
     },
     "5043": {
-      "name": "Opera Phantom Mask",
+      "name": "歌劇之魂面具",
       "slots": 0,
       "icon": "items/5043.png",
       "art": "items/5043_art.png",
@@ -13694,7 +13817,7 @@
       ]
     },
     "5045": {
-      "name": "Magician Hat",
+      "name": "魔術師帽",
       "slots": 0,
       "icon": "items/5045.png",
       "art": "items/5045_art.png",
@@ -13726,7 +13849,7 @@
       "art": "items/5046_art.png"
     },
     "5047": {
-      "name": "Fashionable Glasses",
+      "name": "時尚太陽眼鏡",
       "slots": 0,
       "icon": "items/5047.png",
       "art": "items/5047_art.png",
@@ -13740,7 +13863,7 @@
       ]
     },
     "5048": {
-      "name": "Cresent Hairpin",
+      "name": "上弦月髮夾",
       "slots": 0,
       "icon": "items/5048.png",
       "art": "items/5048_art.png",
@@ -13754,7 +13877,7 @@
       ]
     },
     "5060": {
-      "name": "Party Hat",
+      "name": "派對帽",
       "slots": 0,
       "icon": "items/5060.png",
       "art": "items/5060_art.png",
@@ -13787,7 +13910,7 @@
       ]
     },
     "5064": {
-      "name": "Smokie Leaf",
+      "name": "變身樹葉",
       "slots": 0,
       "icon": "items/5064.png",
       "description": [
@@ -13803,7 +13926,7 @@
       ]
     },
     "5066": {
-      "name": "Succubus Horn",
+      "name": "惡魔女僕的角",
       "slots": 0,
       "icon": "items/5066.png",
       "art": "items/5066_art.png",
@@ -13817,21 +13940,21 @@
       ]
     },
     "5068": {
-      "name": "Evil Wing Ears",
+      "name": "惡魔翅膀耳飾",
       "slots": 0,
       "icon": "items/5068.png",
       "art": "items/5068_art.png",
       "description": []
     },
     "5069": {
-      "name": "Kitsune Mask",
+      "name": "狐狸面具",
       "slots": 0,
       "icon": "items/5069.png",
       "art": "items/5069_art.png",
       "description": []
     },
     "5072": {
-      "name": "Incubus Horn",
+      "name": "惡魔侍者的角",
       "slots": 0,
       "icon": "items/5072.png",
       "art": "items/5072_art.png",
@@ -13845,7 +13968,7 @@
       ]
     },
     "5084": {
-      "name": "Lazy Smokie",
+      "name": "討厭的狸貓",
       "slots": 0,
       "icon": "items/5084.png",
       "art": "items/5084_art.png",
@@ -13859,7 +13982,7 @@
       ]
     },
     "5086": {
-      "name": "Alarm Mask",
+      "name": "鐘怪假面",
       "slots": 0,
       "icon": "items/5086.png",
       "art": "items/5086_art.png",
@@ -13873,7 +13996,7 @@
       ]
     },
     "5087": {
-      "name": "Poker Face",
+      "name": "無表情的假面",
       "slots": 0,
       "icon": "items/5087.png",
       "description": [
@@ -13959,7 +14082,7 @@
       ]
     },
     "5093": {
-      "name": "Coif",
+      "name": "修女的帽子",
       "slots": 0,
       "icon": "items/5093.png",
       "art": "items/5093_art.png",
@@ -13973,7 +14096,7 @@
       ]
     },
     "5096": {
-      "name": "Assassin Mask",
+      "name": "刺客口罩",
       "slots": 0,
       "icon": "items/5096.png",
       "art": "items/5096_art.png",
@@ -14008,7 +14131,7 @@
       ]
     },
     "5103": {
-      "name": "Sunflower Hairpin",
+      "name": "向日葵髮夾",
       "slots": 0,
       "icon": "items/5103.png",
       "art": "items/5103_art.png",
@@ -14022,7 +14145,7 @@
       ]
     },
     "5104": {
-      "name": "Dark Blinder",
+      "name": "黑色眼罩",
       "slots": 0,
       "icon": "items/5104.png",
       "art": "items/5104_art.png",
@@ -14054,7 +14177,7 @@
       ]
     },
     "5121": {
-      "name": "Zealotus Mask",
+      "name": "艾斯恩魔女假面",
       "slots": 0,
       "icon": "items/5121.png",
       "art": "items/5121_art.png",
@@ -14068,7 +14191,7 @@
       ]
     },
     "5122": {
-      "name": "Magni's Cap",
+      "name": "魔術無邊帽",
       "slots": 0,
       "icon": "items/5122.png",
       "art": "items/5122_art.png",
@@ -14082,7 +14205,7 @@
       ]
     },
     "5124": {
-      "name": "Fricca's Circlet",
+      "name": "菲力卡的頭箍",
       "slots": 0,
       "icon": "items/5124.png",
       "art": "items/5124_art.png",
@@ -14096,7 +14219,7 @@
       ]
     },
     "5125": {
-      "name": "Angel's Kiss",
+      "name": "天使之吻",
       "slots": 0,
       "icon": "items/5125.png",
       "art": "items/5125_art.png",
@@ -14110,7 +14233,7 @@
       ]
     },
     "5126": {
-      "name": "Morpheus's Bandana",
+      "name": "莫菲斯頭巾",
       "slots": 0,
       "icon": "items/5126.png",
       "description": [
@@ -14137,7 +14260,7 @@
       ]
     },
     "5127": {
-      "name": "Morrigane's Helm",
+      "name": "茉莉雅娜的頭盔",
       "slots": 0,
       "icon": "items/5127.png",
       "art": "items/5127_art.png",
@@ -14151,7 +14274,7 @@
       ]
     },
     "5128": {
-      "name": "Goibne's Helm",
+      "name": "哥夫內的頭具",
       "slots": 0,
       "icon": "items/5128.png",
       "art": "items/5128_art.png",
@@ -14185,7 +14308,7 @@
       ]
     },
     "5141": {
-      "name": "Marionette Doll",
+      "name": "傀儡娃娃頭飾",
       "slots": 0,
       "icon": "items/5141.png",
       "art": "items/5141_art.png",
@@ -14199,7 +14322,7 @@
       ]
     },
     "5142": {
-      "name": "Crescent Helm",
+      "name": "上弦月頭具",
       "slots": 0,
       "icon": "items/5142.png",
       "art": "items/5142_art.png",
@@ -14213,7 +14336,7 @@
       ]
     },
     "5143": {
-      "name": "Kabuki Mask",
+      "name": "歌舞伎面具",
       "slots": 0,
       "icon": "items/5143.png",
       "art": "items/5143_art.png",
@@ -14245,14 +14368,14 @@
       ]
     },
     "5162": {
-      "name": "Bone Helm",
+      "name": "骨頭頭盔",
       "slots": 0,
       "icon": "items/5162.png",
       "art": "items/5162_art.png",
       "description": []
     },
     "5166": {
-      "name": "Sand Dynasty Sphinx Helm",
+      "name": "人面獅身帽",
       "slots": 0,
       "icon": "items/5166.png",
       "art": "items/5166_art.png",
@@ -14286,7 +14409,7 @@
       ]
     },
     "5169": {
-      "name": "Bride Mask",
+      "name": "內人假面",
       "slots": 0,
       "icon": "items/5169.png",
       "art": "items/5169_art.png",
@@ -14300,7 +14423,7 @@
       ]
     },
     "5170": {
-      "name": "Feather Beret",
+      "name": "羽毛貝雷帽",
       "slots": 0,
       "icon": "items/5170.png",
       "art": "items/5170_art.png",
@@ -14314,7 +14437,7 @@
       ]
     },
     "5171": {
-      "name": "Valkyrie Helm",
+      "name": "巴基力頭具",
       "slots": 0,
       "icon": "items/5171.png",
       "art": "items/5171_art.png",
@@ -14328,7 +14451,7 @@
       ]
     },
     "5177": {
-      "name": "Mythical Lion Mask",
+      "name": "獅子假面",
       "slots": 0,
       "icon": "items/5177.png",
       "description": [
@@ -14350,7 +14473,7 @@
       ]
     },
     "5210": {
-      "name": "Flapping Angel Wing",
+      "name": "天使羽翼",
       "slots": 0,
       "icon": "items/5210.png",
       "art": "items/5210_art.png",
@@ -14364,7 +14487,7 @@
       ]
     },
     "5211": {
-      "name": "Dress Hat",
+      "name": "少女禮帽",
       "slots": 0,
       "icon": "items/5211.png",
       "art": "items/5211_art.png",
@@ -14378,7 +14501,7 @@
       ]
     },
     "5212": {
-      "name": "Satellite Hairband",
+      "name": "衛星髮夾",
       "slots": 0,
       "icon": "items/5212.png",
       "art": "items/5212_art.png",
@@ -14411,7 +14534,7 @@
       ]
     },
     "5214": {
-      "name": "Moonlight Flower Hat",
+      "name": "月夜貓帽子",
       "slots": 0,
       "icon": "items/5214.png",
       "description": [
@@ -14431,7 +14554,7 @@
       ]
     },
     "5225": {
-      "name": "Parade Hat",
+      "name": "神聖遊行者帽",
       "slots": 0,
       "icon": "items/5225.png",
       "art": "items/5225_art.png",
@@ -14445,7 +14568,7 @@
       ]
     },
     "5252": {
-      "name": "Drooping Ninetail",
+      "name": "下垂的九尾狐",
       "slots": 0,
       "icon": "items/5252.png",
       "description": [
@@ -14535,7 +14658,7 @@
       ]
     },
     "5293": {
-      "name": "Ramen Hat",
+      "name": "拉麵帽子",
       "slots": 0,
       "icon": "items/5293.png",
       "art": "items/5293_art.png",
@@ -14594,7 +14717,7 @@
       ]
     },
     "5362": {
-      "name": "Ninja Scroll",
+      "name": "忍者的卷軸",
       "slots": 0,
       "icon": "items/5362.png",
       "art": "items/5362_art.png",
@@ -14646,7 +14769,7 @@
       ]
     },
     "5367": {
-      "name": "Yao Jun Hat",
+      "name": "妖君帽",
       "slots": 0,
       "icon": "items/5367.png",
       "description": [
@@ -14686,7 +14809,7 @@
       ]
     },
     "5371": {
-      "name": "Judge Hat",
+      "name": "判官帽",
       "slots": 0,
       "icon": "items/5371.png",
       "art": "items/5371_art.png",
@@ -14719,7 +14842,7 @@
       ]
     },
     "5398": {
-      "name": "Bone Head",
+      "name": "龍骨頭具",
       "slots": 0,
       "icon": "items/5398.png",
       "art": "items/5398_art.png",
@@ -14750,7 +14873,7 @@
       ]
     },
     "5420": {
-      "name": "Mask Of Ifrit",
+      "name": "伊夫利特面具",
       "slots": 0,
       "icon": "items/5420.png",
       "art": "items/5420_art.png",
@@ -14764,7 +14887,7 @@
       ]
     },
     "5421": {
-      "name": "Ears Of Ifrit",
+      "name": "伊夫利特之耳",
       "slots": 0,
       "icon": "items/5421.png",
       "art": "items/5421_art.png",
@@ -14778,7 +14901,7 @@
       ]
     },
     "5436": {
-      "name": "Bride's Corolla",
+      "name": "新娘花冠",
       "slots": 0,
       "icon": "items/5436.png",
       "art": "items/5436_art.png",
@@ -14902,7 +15025,7 @@
       ]
     },
     "5482": {
-      "name": "Dark Knight Mask",
+      "name": "黑暗騎士面具",
       "slots": 0,
       "icon": "items/5482.png",
       "art": "items/5482_art.png",
@@ -14916,7 +15039,7 @@
       ]
     },
     "5495": {
-      "name": "Power Of Thor",
+      "name": "雷神之力。",
       "slots": 0,
       "icon": "items/5495.png",
       "art": "items/5495_art.png",
@@ -14967,7 +15090,7 @@
       ]
     },
     "5502": {
-      "name": "Necromancer's Hood",
+      "name": "降靈師的頭巾",
       "slots": 0,
       "icon": "items/5502.png",
       "art": "items/5502_art.png",
@@ -15086,7 +15209,7 @@
       ]
     },
     "5548": {
-      "name": "Scarlet Rose",
+      "name": "鮮紅玫瑰",
       "slots": 0,
       "icon": "items/5548.png",
       "art": "items/5548_art.png",
@@ -15118,7 +15241,7 @@
       ]
     },
     "5573": {
-      "name": "Dokebi Horn",
+      "name": "土人魔角",
       "slots": 0,
       "icon": "items/5573.png",
       "art": "items/5573_art.png",
@@ -15132,7 +15255,7 @@
       ]
     },
     "5579": {
-      "name": "Wanderer's Sakkat",
+      "name": "藏鏡人帽",
       "slots": 0,
       "icon": "items/5579.png",
       "art": "items/5579_art.png",
@@ -15146,7 +15269,7 @@
       ]
     },
     "5594": {
-      "name": "Donut In Mouth",
+      "name": "嘴咬甜甜圈",
       "slots": 0,
       "icon": "items/5594.png",
       "art": "items/5594_art.png",
@@ -15160,7 +15283,7 @@
       ]
     },
     "5654": {
-      "name": "Holy Marching Hat",
+      "name": "紅色指揮帽",
       "slots": 0,
       "icon": "items/5654.png",
       "art": "items/5654_art.png",
@@ -15192,7 +15315,7 @@
       ]
     },
     "5690": {
-      "name": "Red Wing Hat",
+      "name": "紅色翅膀帽子",
       "slots": 0,
       "icon": "items/5690.png",
       "art": "items/5690_art.png",
@@ -15206,7 +15329,7 @@
       ]
     },
     "5788": {
-      "name": "3D Glasses",
+      "name": "3D眼鏡",
       "slots": 0,
       "icon": "items/5788.png",
       "art": "items/5788_art.png",
@@ -15220,7 +15343,7 @@
       ]
     },
     "5808": {
-      "name": "Dark Bacilium",
+      "name": "黑暗巴西里昂冠",
       "slots": 0,
       "icon": "items/5808.png",
       "art": "items/5808_art.png",
@@ -16470,7 +16593,7 @@
       "art": "items/13001_art.png"
     },
     "13002": {
-      "name": "Ginnungagap",
+      "name": "卡卡普劍",
       "slots": 0,
       "icon": "items/13002.png",
       "art": "items/13002_art.png",
@@ -16484,7 +16607,7 @@
       ]
     },
     "13004": {
-      "name": "Cowardice Blade",
+      "name": "考爾德短刀",
       "slots": 0,
       "icon": "items/13004.png",
       "art": "items/13004_art.png",
@@ -16558,7 +16681,7 @@
       "art": "items/13011_art.png"
     },
     "13013": {
-      "name": "Murasame",
+      "name": "利劍",
       "slots": 0,
       "icon": "items/13013.png",
       "art": "items/13013_art.png",
@@ -16572,7 +16695,7 @@
       ]
     },
     "13026": {
-      "name": "Moonlight Dagger",
+      "name": "月光短劍",
       "slots": 0,
       "icon": "items/13026.png",
       "art": "items/13026_art.png",
@@ -16586,7 +16709,7 @@
       ]
     },
     "13027": {
-      "name": "Scalpel",
+      "name": "解剖刀",
       "slots": 0,
       "icon": "items/13027.png",
       "art": "items/13027_art.png",
@@ -16621,7 +16744,7 @@
       ]
     },
     "13034": {
-      "name": "Desert Twilight",
+      "name": "沙漠的黃昏",
       "slots": 0,
       "icon": "items/13034.png",
       "art": "items/13034_art.png",
@@ -16635,7 +16758,7 @@
       ]
     },
     "13035": {
-      "name": "Sand Dynasty Sandstorm",
+      "name": "沙漠風暴",
       "slots": 0,
       "icon": "items/13035.png",
       "art": "items/13035_art.png",
@@ -16673,7 +16796,7 @@
       "art": "items/13046_art.png"
     },
     "13047": {
-      "name": "Weihna",
+      "name": "毒鋸短劍",
       "slots": 0,
       "icon": "items/13047.png",
       "art": "items/13047_art.png",
@@ -16728,7 +16851,7 @@
       "art": "items/13104_art.png"
     },
     "13105": {
-      "name": "Garrison",
+      "name": "加立遜手槍",
       "slots": 0,
       "icon": "items/13105.png",
       "art": "items/13105_art.png",
@@ -16742,7 +16865,7 @@
       ]
     },
     "13107": {
-      "name": "Wasteland's Outlaw",
+      "name": "荒野的無法者",
       "slots": 0,
       "icon": "items/13107.png",
       "art": "items/13107_art.png",
@@ -16756,7 +16879,7 @@
       ]
     },
     "13108": {
-      "name": "Soldier Revolver",
+      "name": "破壞性的左輪手槍",
       "slots": 0,
       "icon": "items/13108.png",
       "art": "items/13108_art.png",
@@ -16770,7 +16893,7 @@
       ]
     },
     "13109": {
-      "name": "Refined Wasteland Outlaw",
+      "name": "精製荒野的無法者",
       "slots": 0,
       "icon": "items/13109.png",
       "art": "items/13109_art.png",
@@ -16784,7 +16907,7 @@
       ]
     },
     "13110": {
-      "name": "Glorious Pistol",
+      "name": "勇士左輪手槍",
       "slots": 0,
       "icon": "items/13110.png",
       "art": "items/13110_art.png",
@@ -16798,7 +16921,7 @@
       ]
     },
     "13112": {
-      "name": "Eden Revlover I",
+      "name": "P.左輪手槍Ⅰ",
       "slots": 0,
       "icon": "items/13112.png",
       "art": "items/13112_art.png",
@@ -16812,7 +16935,7 @@
       ]
     },
     "13113": {
-      "name": "Eden Revlover II",
+      "name": "P.左輪手槍Ⅱ",
       "slots": 0,
       "icon": "items/13113.png",
       "art": "items/13113_art.png",
@@ -16884,7 +17007,7 @@
       ]
     },
     "13154": {
-      "name": "Rolling Stone",
+      "name": "羅林史頓霰彈槍",
       "slots": 0,
       "icon": "items/13154.png",
       "art": "items/13154_art.png",
@@ -16940,7 +17063,7 @@
       "art": "items/13160_art.png"
     },
     "13163": {
-      "name": "Moonlit Long Barrel",
+      "name": "月夜的長身來福槍",
       "slots": 0,
       "icon": "items/13163.png",
       "art": "items/13163_art.png",
@@ -16954,7 +17077,7 @@
       ]
     },
     "13165": {
-      "name": "Jungle Carbine",
+      "name": "短卡賓",
       "slots": 0,
       "icon": "items/13165.png",
       "art": "items/13165_art.png",
@@ -16968,7 +17091,7 @@
       ]
     },
     "13166": {
-      "name": "Masquerade Jungle Carbine",
+      "name": "假面舞會的短卡賓",
       "slots": 0,
       "icon": "items/13166.png",
       "art": "items/13166_art.png",
@@ -16982,7 +17105,7 @@
       ]
     },
     "13167": {
-      "name": "Gate Keeper-DD",
+      "name": "短口創DD",
       "slots": 0,
       "icon": "items/13167.png",
       "art": "items/13167_art.png",
@@ -16996,7 +17119,7 @@
       ]
     },
     "13168": {
-      "name": "Fireworks Thunder P",
+      "name": "煙火的THUNDER-P",
       "slots": 0,
       "icon": "items/13168.png",
       "art": "items/13168_art.png",
@@ -17010,7 +17133,7 @@
       ]
     },
     "13169": {
-      "name": "Thunder P",
+      "name": "雷霆手槍",
       "slots": 0,
       "icon": "items/13169.png",
       "art": "items/13169_art.png",
@@ -17024,7 +17147,7 @@
       ]
     },
     "13170": {
-      "name": "Lever Action Rifle",
+      "name": "操作桿來福槍",
       "slots": 0,
       "icon": "items/13170.png",
       "art": "items/13170_art.png",
@@ -17038,7 +17161,7 @@
       ]
     },
     "13171": {
-      "name": "Soldier Rifle",
+      "name": "快速的布林其來福槍",
       "slots": 0,
       "icon": "items/13171.png",
       "art": "items/13171_art.png",
@@ -17052,7 +17175,7 @@
       ]
     },
     "13173": {
-      "name": "Soldier Shotgun",
+      "name": "敏銳的霰彈槍",
       "slots": 0,
       "icon": "items/13173.png",
       "art": "items/13173_art.png",
@@ -17066,7 +17189,7 @@
       ]
     },
     "13175": {
-      "name": "Refined Lever Action Rifle",
+      "name": "精製操作桿來福槍",
       "slots": 0,
       "icon": "items/13175.png",
       "art": "items/13175_art.png",
@@ -17080,7 +17203,7 @@
       ]
     },
     "13176": {
-      "name": "Glorious Rifle",
+      "name": "勇士來福槍",
       "slots": 0,
       "icon": "items/13176.png",
       "art": "items/13176_art.png",
@@ -17094,7 +17217,7 @@
       ]
     },
     "13178": {
-      "name": "Glorious Shotgun",
+      "name": "勇士霰彈槍",
       "slots": 0,
       "icon": "items/13178.png",
       "art": "items/13178_art.png",
@@ -17108,7 +17231,7 @@
       ]
     },
     "13181": {
-      "name": "Masquerade Shotgun",
+      "name": "假面舞會的霰彈槍",
       "slots": 0,
       "icon": "items/13181.png",
       "art": "items/13181_art.png",
@@ -17122,7 +17245,7 @@
       ]
     },
     "13186": {
-      "name": "Fireworks Shotgun",
+      "name": "煙火的霰彈槍",
       "slots": 0,
       "icon": "items/13186.png",
       "art": "items/13186_art.png",
@@ -17156,7 +17279,7 @@
       "art": "items/13301_art.png"
     },
     "13302": {
-      "name": "Huuma Giant Wheel Shuriken",
+      "name": "風魔輪飛鏢",
       "slots": 0,
       "icon": "items/13302.png",
       "art": "items/13302_art.png",
@@ -17193,7 +17316,7 @@
       "art": "items/13303_art.png"
     },
     "13305": {
-      "name": "Brave Huuma Front Shuriken",
+      "name": "戰鬥風魔翼飛鏢",
       "slots": 0,
       "icon": "items/13305.png",
       "art": "items/13305_art.png",
@@ -17207,7 +17330,7 @@
       ]
     },
     "13306": {
-      "name": "Valorous Huuma Front Shuriken",
+      "name": "英勇的戰鬥風魔翼飛鏢",
       "slots": 0,
       "icon": "items/13306.png",
       "art": "items/13306_art.png",
@@ -17221,7 +17344,7 @@
       ]
     },
     "13307": {
-      "name": "Glorious Shuriken",
+      "name": "勇士風魔飛鏢",
       "slots": 0,
       "icon": "items/13307.png",
       "art": "items/13307_art.png",
@@ -17235,7 +17358,7 @@
       ]
     },
     "13308": {
-      "name": "Huuma Blazing Shuriken",
+      "name": "風魔烈焰手裡劍",
       "slots": 0,
       "icon": "items/13308.png",
       "art": "items/13308_art.png",
@@ -17249,7 +17372,7 @@
       ]
     },
     "13309": {
-      "name": "Refined Huuma Giant Wheel",
+      "name": "精製風魔輪飛鏢",
       "slots": 0,
       "icon": "items/13309.png",
       "art": "items/13309_art.png",
@@ -17263,7 +17386,7 @@
       ]
     },
     "13310": {
-      "name": "P.Huuma Suriken I",
+      "name": "P.風魔飛鏢Ⅰ",
       "slots": 0,
       "icon": "items/13310.png",
       "art": "items/13310_art.png",
@@ -17277,7 +17400,7 @@
       ]
     },
     "13311": {
-      "name": "Sword Huuma Shuriken",
+      "name": "風魔飛鏢之殘影",
       "slots": 0,
       "icon": "items/13311.png",
       "art": "items/13311_art.png",
@@ -17291,7 +17414,7 @@
       ]
     },
     "13312": {
-      "name": "Prototype Huuma Shuriken",
+      "name": "風魔飛鏢試驗品",
       "slots": 0,
       "icon": "items/13312.png",
       "art": "items/13312_art.png",
@@ -17305,7 +17428,7 @@
       ]
     },
     "13313": {
-      "name": "Flower Huuma Shuriken",
+      "name": "風魔飛鏢之飄花",
       "slots": 0,
       "icon": "items/13313.png",
       "art": "items/13313_art.png",
@@ -17319,7 +17442,7 @@
       ]
     },
     "13314": {
-      "name": "Wave Huuma Shuriken",
+      "name": "風魔飛鏢之暴雪",
       "slots": 0,
       "icon": "items/13314.png",
       "art": "items/13314_art.png",
@@ -17333,7 +17456,7 @@
       ]
     },
     "13315": {
-      "name": "Thunderstorm Huuma Shuriken",
+      "name": "風魔飛鏢之暴雨",
       "slots": 0,
       "icon": "items/13315.png",
       "art": "items/13315_art.png",
@@ -17347,7 +17470,7 @@
       ]
     },
     "13316": {
-      "name": "Upg Huuma Shuriken",
+      "name": "威力風魔飛鏢",
       "slots": 0,
       "icon": "items/13316.png",
       "art": "items/13316_art.png",
@@ -17361,7 +17484,7 @@
       ]
     },
     "13317": {
-      "name": "TE Woe Huuma",
+      "name": "TE攻城風魔飛鏢",
       "slots": 0,
       "icon": "items/13317.png",
       "art": "items/13317_art.png",
@@ -17375,7 +17498,7 @@
       ]
     },
     "13404": {
-      "name": "Platinum Shotel",
+      "name": "白金半月劍",
       "slots": 0,
       "icon": "items/13404.png",
       "art": "items/13404_art.png",
@@ -17389,7 +17512,7 @@
       ]
     },
     "13412": {
-      "name": "Twin Edge of Naght Sieger (Blue)",
+      "name": "夜勝魔的雙子銳劍(藍)",
       "slots": 0,
       "icon": "items/13412.png",
       "art": "items/13412_art.png",
@@ -17403,7 +17526,7 @@
       ]
     },
     "13413": {
-      "name": "Twin Edge of Naght Sieger (Red)",
+      "name": "夜勝魔的雙子銳劍(紅)",
       "slots": 0,
       "icon": "items/13413.png",
       "art": "items/13413_art.png",
@@ -17463,7 +17586,7 @@
       ]
     },
     "15000": {
-      "name": "Bone Plate",
+      "name": "骷髏鎧甲",
       "slots": 0,
       "icon": "items/15000.png",
       "art": "items/15000_art.png",
@@ -17477,7 +17600,7 @@
       ]
     },
     "16000": {
-      "name": "Erde",
+      "name": "智慧之錘",
       "slots": 0,
       "icon": "items/16000.png",
       "art": "items/16000_art.png",
@@ -17491,7 +17614,7 @@
       ]
     },
     "16001": {
-      "name": "Red Square Bag",
+      "name": "紅手提包",
       "slots": 0,
       "icon": "items/16001.png",
       "art": "items/16001_art.png",
@@ -17505,7 +17628,7 @@
       ]
     },
     "18505": {
-      "name": "Umbala Spirit",
+      "name": "汶巴拉之魂",
       "slots": 0,
       "icon": "items/18505.png",
       "art": "items/18505_art.png",
@@ -17545,7 +17668,7 @@
       ]
     },
     "18612": {
-      "name": "White Musang Hat",
+      "name": "無常帽",
       "slots": 0,
       "icon": "items/18612.png",
       "art": "items/18612_art.png",
@@ -17559,7 +17682,7 @@
       ]
     },
     "18613": {
-      "name": "Black Musang Hat",
+      "name": "黑無常帽",
       "slots": 0,
       "icon": "items/18613.png",
       "art": "items/18613_art.png",
@@ -17595,7 +17718,7 @@
       ]
     },
     "18656": {
-      "name": "Witch's Pumpkin Hat",
+      "name": "魔女南瓜帽",
       "slots": 0,
       "icon": "items/18656.png",
       "art": "items/18656_art.png",
@@ -18451,7 +18574,7 @@
       ]
     },
     "560004": {
-      "name": "Ira Fist",
+      "name": "伊拉皮斯特拳套",
       "slots": 0,
       "icon": "items/560004.png",
       "art": "items/560004_art.png",
@@ -18462,6 +18585,987 @@
         "Signature ★: area",
         "_______________________",
         "Type: Knuckle (Taekwon)"
+      ]
+    },
+    "750000": {
+      "name": "英雄・雙手巨劍",
+      "slots": 2,
+      "icon": "items/1158.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "A heavy Two-handed sword that can knockdown many enemies in single swing.",
+        "_______________________",
+        "Type: Two-Handed Sword",
+        "Attack: 160",
+        "Weight: 220",
+        "Weapon Level: 3",
+        "_______________________",
+        "Requirement:",
+        "Base Level 33",
+        "Swordman classes"
+      ]
+    },
+    "750001": {
+      "name": "英雄・金斧頭",
+      "slots": 0,
+      "icon": "items/1308.png",
+      "art": "items/1308_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Golden Axe: Chapter 2 equipment (Glast Heim Monastery).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: hp",
+        "_______________________",
+        "Type: One-Handed Axe"
+      ]
+    },
+    "750002": {
+      "name": "英雄・暗靈之斧",
+      "slots": 0,
+      "icon": "items/1365.png",
+      "art": "items/1365_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Sabbath: Chapter 3 equipment (Thanatos Tower: Ghost Festival).",
+        "_______________________",
+        "Chapter 3 drops T8 on every lap (name suffix ・三章T8). Higher laps raise the quality.",
+        "Signature ★: dot, critDmg",
+        "_______________________",
+        "Type: Two-Handed Axe"
+      ]
+    },
+    "750003": {
+      "name": "英雄・克萊伊特斧",
+      "slots": 0,
+      "icon": "items/1364.png",
+      "art": "items/1364_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Great Axe: Chapter 2 equipment (Glast Heim Monastery).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: stun",
+        "_______________________",
+        "Type: Two-Handed Axe"
+      ]
+    },
+    "750004": {
+      "name": "英雄・魔力之矛",
+      "slots": 0,
+      "icon": "items/1415.png",
+      "art": "items/1415_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Brocca: Chapter 3 equipment (Gefenia: Infernal Masquerade).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: boss, reach",
+        "_______________________",
+        "Type: One-Handed Spear"
+      ]
+    },
+    "750005": {
+      "name": "英雄・鐘怪假面",
+      "slots": 0,
+      "icon": "items/5086.png",
+      "art": "items/5086_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Alarm Mask: Chapter 3 equipment (Gefenia: Infernal Masquerade).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: dr",
+        "_______________________",
+        "Type: Headgear (Middle)"
+      ]
+    },
+    "750006": {
+      "name": "英雄・刺客口罩",
+      "slots": 0,
+      "icon": "items/5096.png",
+      "art": "items/5096_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Assassin Mask: Chapter 3 equipment (Amatsu: Night Parade of a Hundred Demons).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: regen",
+        "_______________________",
+        "Type: Headgear (Lower)"
+      ]
+    },
+    "750007": {
+      "name": "英雄・骨頭頭盔",
+      "slots": 0,
+      "icon": "items/5162.png",
+      "art": "items/5162_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加"
+      ]
+    },
+    "750100": {
+      "name": "英雄・雙手重劍",
+      "slots": 0,
+      "icon": "items/1162.png",
+      "art": "items/1162_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Broad Sword: Chapter 2 equipment (Geffen Dungeon).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: boss",
+        "_______________________",
+        "Type: Two-Handed Sword"
+      ]
+    },
+    "750101": {
+      "name": "英雄・貝伽勒巨斧",
+      "slots": 0,
+      "icon": "items/1311.png",
+      "art": "items/1311_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Vecer Axe: Chapter 2 equipment (Abyss Lake).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: luk",
+        "_______________________",
+        "Type: One-Handed Axe"
+      ]
+    },
+    "750102": {
+      "name": "英雄・斬首之斧",
+      "slots": 0,
+      "icon": "items/1369.png",
+      "art": "items/1369_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Guillotine: Chapter 3 equipment (Amatsu: Night Parade of a Hundred Demons).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: critDmg, hp",
+        "_______________________",
+        "Type: Two-Handed Axe"
+      ]
+    },
+    "750103": {
+      "name": "英雄・肉搏斧",
+      "slots": 0,
+      "icon": "items/1375.png",
+      "art": "items/1375_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Berdysz: Chapter 2 equipment (Abyss Lake).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: dr",
+        "_______________________",
+        "Type: Two-Handed Axe"
+      ]
+    },
+    "750104": {
+      "name": "英雄・邪靈之矛",
+      "slots": 0,
+      "icon": "items/1416.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "A spear with the power to drain the souls of enemies it has defeated.",
+        "_______________________",
+        "Regains 1 SP with each attack and 5 SP each time an enemy is killed.",
+        "_______________________",
+        "Type: One-Handed Spear",
+        "Attack: 100",
+        "Weight: 100",
+        "Weapon Level: 4",
+        "Can be enchanted by:",
+        "<NAVI>[Mayomayo]<INFO>malangdo,213,167,0,100,0,0</INFO></NAVI>",
+        "_______________________",
+        "Requirement:",
+        "Base Level 48",
+        "Swordman classes"
+      ]
+    },
+    "750105": {
+      "name": "英雄・無表情的假面",
+      "slots": 0,
+      "icon": "items/5087.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "A mask with a blank expression on it.",
+        "_______________________",
+        "Type: Headgear",
+        "Defense: 1",
+        "Position: Middle, Lower",
+        "Weight: 10",
+        "Armor Level: 1",
+        "Refineable: No",
+        "_______________________",
+        "Requirement: None"
+      ]
+    },
+    "750106": {
+      "name": "英雄・忍者的卷軸",
+      "slots": 0,
+      "icon": "items/5362.png",
+      "art": "items/5362_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Ninja Scroll: Chapter 3 equipment (Amatsu: Night Parade of a Hundred Demons).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: cast",
+        "_______________________",
+        "Type: Headgear (Lower)"
+      ]
+    },
+    "750107": {
+      "name": "英雄・秘衣 惡德",
+      "slots": 0,
+      "icon": "items/2319.png",
+      "art": "items/2319_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Glittering Jacket: Chapter 2 equipment (Glast Heim Monastery).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: dr",
+        "_______________________",
+        "Type: Armor"
+      ]
+    },
+    "750200": {
+      "name": "英雄・狩獵長矛",
+      "slots": 0,
+      "icon": "items/1422.png",
+      "art": "items/1422_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Hunting Spear: Chapter 2 equipment (Clock Tower Basement).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: boss, area",
+        "_______________________",
+        "Type: One-Handed Spear"
+      ]
+    },
+    "750201": {
+      "name": "英雄・馬背長矛",
+      "slots": 0,
+      "icon": "items/1475.png",
+      "art": "items/1475_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Equestrian's Spear: Chapter 3 equipment (Amatsu: Night Parade of a Hundred Demons).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: area, hp",
+        "_______________________",
+        "Type: Two-Handed Spear"
+      ]
+    },
+    "750202": {
+      "name": "英雄・心破壞斧",
+      "slots": 0,
+      "icon": "items/1376.png",
+      "art": "items/1376_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Heart Breaker: Chapter 2 equipment.",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: crit, cd",
+        "_______________________",
+        "Type: Two-Handed Axe"
+      ]
+    },
+    "750203": {
+      "name": "英雄・海灘鞋",
+      "slots": 0,
+      "icon": "items/2441.png",
+      "art": "items/2441_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Beach Sandals: Chapter 3 equipment (Amatsu: Night Parade of a Hundred Demons).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: str",
+        "_______________________",
+        "Type: Shoes"
+      ]
+    },
+    "750204": {
+      "name": "英雄・樞機長槍",
+      "slots": 0,
+      "icon": "items/1484.png",
+      "art": "items/1484_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Cardo: Chapter 2 equipment (Abyss Lake).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: armor",
+        "_______________________",
+        "Type: Two-Handed Spear"
+      ]
+    },
+    "750205": {
+      "name": "英雄・勇士長矛",
+      "slots": 0,
+      "icon": "items/1426.png",
+      "art": "items/1426_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Glorious Spear: Chapter 3 equipment (Thor Volcano: New Year's Fireworks).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: boss, reach",
+        "_______________________",
+        "Type: One-Handed Spear"
+      ]
+    },
+    "750206": {
+      "name": "英雄・詛咒之星",
+      "slots": 0,
+      "icon": "items/2748.png",
+      "art": "items/2748_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Cursed Star: Chapter 3 equipment (Thor Volcano: New Year's Fireworks).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: dr",
+        "_______________________",
+        "Type: Accessory"
+      ]
+    },
+    "750300": {
+      "name": "英雄・孫子兵法",
+      "slots": 0,
+      "icon": "items/1574.png",
+      "art": "items/1574_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Brave Battle Strategy Book: Chapter 3 equipment (Gefenia: Infernal Masquerade).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: str",
+        "_______________________",
+        "Type: Book"
+      ]
+    },
+    "750301": {
+      "name": "英雄・祈禱者之書",
+      "slots": 0,
+      "icon": "items/1578.png",
+      "art": "items/1578_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Book Of Prayer: Chapter 3 equipment (Amatsu: Night Parade of a Hundred Demons).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: vit",
+        "_______________________",
+        "Type: Book"
+      ]
+    },
+    "750302": {
+      "name": "英雄・勇士日星錘",
+      "slots": 0,
+      "icon": "items/1546.png",
+      "art": "items/1546_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Glorious Morning Star: Chapter 3 equipment (Thor Volcano: New Year's Fireworks).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: boss, stun",
+        "_______________________",
+        "Type: Mace"
+      ]
+    },
+    "750303": {
+      "name": "英雄・傅里哥長靴",
+      "slots": 0,
+      "icon": "items/2417.png",
+      "art": "items/2417_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Fricco's Shoes: Chapter 2 equipment (Abyss Lake).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: agi",
+        "_______________________",
+        "Type: Shoes"
+      ]
+    },
+    "750304": {
+      "name": "英雄・豬籠草之精弓",
+      "slots": 0,
+      "icon": "items/1740.png",
+      "art": "items/1740_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Nepenthes Bow: Chapter 3 equipment (Gefenia: Infernal Masquerade).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: proj",
+        "_______________________",
+        "Type: Bow"
+      ]
+    },
+    "750305": {
+      "name": "英雄・高爾夫球桿",
+      "slots": 0,
+      "icon": "items/1529.png",
+      "art": "items/1529_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Iron Driver: Chapter 2 equipment (Niflheim Fields).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: stun, hp",
+        "_______________________",
+        "Type: Mace"
+      ]
+    },
+    "750306": {
+      "name": "英雄・自爆器",
+      "slots": 0,
+      "icon": "items/2802.png",
+      "art": "items/2802_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Suicidal Device: Chapter 3 equipment (Thor Volcano: New Year's Fireworks).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: luk",
+        "_______________________",
+        "Type: Accessory"
+      ]
+    },
+    "750400": {
+      "name": "英雄・雙手巨劍",
+      "slots": 2,
+      "icon": "items/1158.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "A heavy Two-handed sword that can knockdown many enemies in single swing.",
+        "_______________________",
+        "Type: Two-Handed Sword",
+        "Attack: 160",
+        "Weight: 220",
+        "Weapon Level: 3",
+        "_______________________",
+        "Requirement:",
+        "Base Level 33",
+        "Swordman classes"
+      ]
+    },
+    "750401": {
+      "name": "英雄・金斧頭",
+      "slots": 0,
+      "icon": "items/1308.png",
+      "art": "items/1308_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Golden Axe: Chapter 2 equipment (Glast Heim Monastery).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: hp",
+        "_______________________",
+        "Type: One-Handed Axe"
+      ]
+    },
+    "750402": {
+      "name": "英雄・暗靈之斧",
+      "slots": 0,
+      "icon": "items/1365.png",
+      "art": "items/1365_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Sabbath: Chapter 3 equipment (Thanatos Tower: Ghost Festival).",
+        "_______________________",
+        "Chapter 3 drops T8 on every lap (name suffix ・三章T8). Higher laps raise the quality.",
+        "Signature ★: dot, critDmg",
+        "_______________________",
+        "Type: Two-Handed Axe"
+      ]
+    },
+    "750403": {
+      "name": "英雄・克萊伊特斧",
+      "slots": 0,
+      "icon": "items/1364.png",
+      "art": "items/1364_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Great Axe: Chapter 2 equipment (Glast Heim Monastery).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: stun",
+        "_______________________",
+        "Type: Two-Handed Axe"
+      ]
+    },
+    "750404": {
+      "name": "英雄・魔力之矛",
+      "slots": 0,
+      "icon": "items/1415.png",
+      "art": "items/1415_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Brocca: Chapter 3 equipment (Gefenia: Infernal Masquerade).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: boss, reach",
+        "_______________________",
+        "Type: One-Handed Spear"
+      ]
+    },
+    "750405": {
+      "name": "英雄・鐘怪假面",
+      "slots": 0,
+      "icon": "items/5086.png",
+      "art": "items/5086_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Alarm Mask: Chapter 3 equipment (Gefenia: Infernal Masquerade).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: dr",
+        "_______________________",
+        "Type: Headgear (Middle)"
+      ]
+    },
+    "750406": {
+      "name": "英雄・刺客口罩",
+      "slots": 0,
+      "icon": "items/5096.png",
+      "art": "items/5096_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Assassin Mask: Chapter 3 equipment (Amatsu: Night Parade of a Hundred Demons).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: regen",
+        "_______________________",
+        "Type: Headgear (Lower)"
+      ]
+    },
+    "750407": {
+      "name": "英雄・沙漠風暴",
+      "slots": 0,
+      "icon": "items/13035.png",
+      "art": "items/13035_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Sand Dynasty Sandstorm: Chapter 5 equipment (Sograt Desert: Sandstorm), dropped by Phreeoni.",
+        "_______________________",
+        "Chapter 5 drops T10 on every lap; the server may upgrade a picked-up item to T10・Chapter 5 (small chance, daily limit).",
+        "Signature ★: proj",
+        "_______________________",
+        "Type: Dagger"
+      ]
+    },
+    "750500": {
+      "name": "英雄・雙手重劍",
+      "slots": 0,
+      "icon": "items/1162.png",
+      "art": "items/1162_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Broad Sword: Chapter 2 equipment (Geffen Dungeon).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: boss",
+        "_______________________",
+        "Type: Two-Handed Sword"
+      ]
+    },
+    "750501": {
+      "name": "英雄・貝伽勒巨斧",
+      "slots": 0,
+      "icon": "items/1311.png",
+      "art": "items/1311_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Vecer Axe: Chapter 2 equipment (Abyss Lake).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: luk",
+        "_______________________",
+        "Type: One-Handed Axe"
+      ]
+    },
+    "750502": {
+      "name": "英雄・斬首之斧",
+      "slots": 0,
+      "icon": "items/1369.png",
+      "art": "items/1369_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Guillotine: Chapter 3 equipment (Amatsu: Night Parade of a Hundred Demons).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: critDmg, hp",
+        "_______________________",
+        "Type: Two-Handed Axe"
+      ]
+    },
+    "750503": {
+      "name": "英雄・肉搏斧",
+      "slots": 0,
+      "icon": "items/1375.png",
+      "art": "items/1375_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Berdysz: Chapter 2 equipment (Abyss Lake).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: dr",
+        "_______________________",
+        "Type: Two-Handed Axe"
+      ]
+    },
+    "750504": {
+      "name": "英雄・邪靈之矛",
+      "slots": 0,
+      "icon": "items/1416.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "A spear with the power to drain the souls of enemies it has defeated.",
+        "_______________________",
+        "Regains 1 SP with each attack and 5 SP each time an enemy is killed.",
+        "_______________________",
+        "Type: One-Handed Spear",
+        "Attack: 100",
+        "Weight: 100",
+        "Weapon Level: 4",
+        "Can be enchanted by:",
+        "<NAVI>[Mayomayo]<INFO>malangdo,213,167,0,100,0,0</INFO></NAVI>",
+        "_______________________",
+        "Requirement:",
+        "Base Level 48",
+        "Swordman classes"
+      ]
+    },
+    "750505": {
+      "name": "英雄・無表情的假面",
+      "slots": 0,
+      "icon": "items/5087.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "A mask with a blank expression on it.",
+        "_______________________",
+        "Type: Headgear",
+        "Defense: 1",
+        "Position: Middle, Lower",
+        "Weight: 10",
+        "Armor Level: 1",
+        "Refineable: No",
+        "_______________________",
+        "Requirement: None"
+      ]
+    },
+    "750506": {
+      "name": "英雄・忍者的卷軸",
+      "slots": 0,
+      "icon": "items/5362.png",
+      "art": "items/5362_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Ninja Scroll: Chapter 3 equipment (Amatsu: Night Parade of a Hundred Demons).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: cast",
+        "_______________________",
+        "Type: Headgear (Lower)"
+      ]
+    },
+    "750507": {
+      "name": "英雄・國王戒指",
+      "slots": 0,
+      "icon": "items/2675.png",
+      "art": "items/2675_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Sand Dynasty Lord Ring: Chapter 5 equipment (Ant Hell: Queen's Nest), dropped by Maya.",
+        "_______________________",
+        "Chapter 5 drops T10 on every lap; the server may upgrade a picked-up item to T10・Chapter 5 (small chance, daily limit).",
+        "Part of the Sand Dynasty Set (only T10・Chapter 5 pieces count).",
+        "Signature ★: str",
+        "_______________________",
+        "Type: Accessory"
+      ]
+    },
+    "750600": {
+      "name": "英雄・狩獵長矛",
+      "slots": 0,
+      "icon": "items/1422.png",
+      "art": "items/1422_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Hunting Spear: Chapter 2 equipment (Clock Tower Basement).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: boss, area",
+        "_______________________",
+        "Type: One-Handed Spear"
+      ]
+    },
+    "750601": {
+      "name": "英雄・馬背長矛",
+      "slots": 0,
+      "icon": "items/1475.png",
+      "art": "items/1475_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Equestrian's Spear: Chapter 3 equipment (Amatsu: Night Parade of a Hundred Demons).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: area, hp",
+        "_______________________",
+        "Type: Two-Handed Spear"
+      ]
+    },
+    "750602": {
+      "name": "英雄・心破壞斧",
+      "slots": 0,
+      "icon": "items/1376.png",
+      "art": "items/1376_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Heart Breaker: Chapter 2 equipment.",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: crit, cd",
+        "_______________________",
+        "Type: Two-Handed Axe"
+      ]
+    },
+    "750603": {
+      "name": "英雄・海灘鞋",
+      "slots": 0,
+      "icon": "items/2441.png",
+      "art": "items/2441_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Beach Sandals: Chapter 3 equipment (Amatsu: Night Parade of a Hundred Demons).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: str",
+        "_______________________",
+        "Type: Shoes"
+      ]
+    },
+    "750604": {
+      "name": "英雄・樞機長槍",
+      "slots": 0,
+      "icon": "items/1484.png",
+      "art": "items/1484_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Cardo: Chapter 2 equipment (Abyss Lake).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: armor",
+        "_______________________",
+        "Type: Two-Handed Spear"
+      ]
+    },
+    "750605": {
+      "name": "英雄・勇士長矛",
+      "slots": 0,
+      "icon": "items/1426.png",
+      "art": "items/1426_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Glorious Spear: Chapter 3 equipment (Thor Volcano: New Year's Fireworks).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: boss, reach",
+        "_______________________",
+        "Type: One-Handed Spear"
+      ]
+    },
+    "750606": {
+      "name": "英雄・詛咒之星",
+      "slots": 0,
+      "icon": "items/2748.png",
+      "art": "items/2748_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Cursed Star: Chapter 3 equipment (Thor Volcano: New Year's Fireworks).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: dr",
+        "_______________________",
+        "Type: Accessory"
+      ]
+    },
+    "750700": {
+      "name": "英雄・孫子兵法",
+      "slots": 0,
+      "icon": "items/1574.png",
+      "art": "items/1574_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Brave Battle Strategy Book: Chapter 3 equipment (Gefenia: Infernal Masquerade).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: str",
+        "_______________________",
+        "Type: Book"
+      ]
+    },
+    "750701": {
+      "name": "英雄・祈禱者之書",
+      "slots": 0,
+      "icon": "items/1578.png",
+      "art": "items/1578_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Book Of Prayer: Chapter 3 equipment (Amatsu: Night Parade of a Hundred Demons).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: vit",
+        "_______________________",
+        "Type: Book"
+      ]
+    },
+    "750702": {
+      "name": "英雄・勇士日星錘",
+      "slots": 0,
+      "icon": "items/1546.png",
+      "art": "items/1546_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Glorious Morning Star: Chapter 3 equipment (Thor Volcano: New Year's Fireworks).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: boss, stun",
+        "_______________________",
+        "Type: Mace"
+      ]
+    },
+    "750703": {
+      "name": "英雄・傅里哥長靴",
+      "slots": 0,
+      "icon": "items/2417.png",
+      "art": "items/2417_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Fricco's Shoes: Chapter 2 equipment (Abyss Lake).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: agi",
+        "_______________________",
+        "Type: Shoes"
+      ]
+    },
+    "750704": {
+      "name": "英雄・豬籠草之精弓",
+      "slots": 0,
+      "icon": "items/1740.png",
+      "art": "items/1740_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Nepenthes Bow: Chapter 3 equipment (Gefenia: Infernal Masquerade).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: proj",
+        "_______________________",
+        "Type: Bow"
+      ]
+    },
+    "750705": {
+      "name": "英雄・高爾夫球桿",
+      "slots": 0,
+      "icon": "items/1529.png",
+      "art": "items/1529_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Iron Driver: Chapter 2 equipment (Niflheim Fields).",
+        "_______________________",
+        "Chapter 2 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・二章T6／T7／T8). Higher chapter-2 laps raise the quality (more rare / epic / legendary).",
+        "Signature ★: stun, hp",
+        "_______________________",
+        "Type: Mace"
+      ]
+    },
+    "750706": {
+      "name": "英雄・自爆器",
+      "slots": 0,
+      "icon": "items/2802.png",
+      "art": "items/2802_art.png",
+      "description": [
+        "英雄周目專屬裝備",
+        "英雄詞綴：對頭目與菁英傷害增加",
+        "Suicidal Device: Chapter 3 equipment (Thor Volcano: New Year's Fireworks).",
+        "_______________________",
+        "Chapter 3 lap 1 drops T6, lap 2 T7, lap 3+ T8 (name suffix ・三章T6／T7／T8). Higher laps raise the quality.",
+        "Signature ★: luk",
+        "_______________________",
+        "Type: Accessory"
       ]
     }
   },
@@ -18852,7 +19956,7 @@
       ]
     },
     "4043": {
-      "name": "Andre Card",
+      "name": "白蟻卡片",
       "image": "cards/4043.png",
       "description": [
         "Type: Card",
@@ -18916,7 +20020,7 @@
       ]
     },
     "4053": {
-      "name": "Vitata Card",
+      "name": "黑蟻卡片",
       "image": "cards/4053.png",
       "description": [
         "Type: Card",
@@ -18973,7 +20077,7 @@
       ]
     },
     "4065": {
-      "name": "Kaho Card",
+      "name": "卡浩卡片",
       "image": "cards/4065.png",
       "description": [
         "Type: Card",
@@ -18992,7 +20096,7 @@
       ]
     },
     "4069": {
-      "name": "Drainliar Card",
+      "name": "紅蝙蝠卡片",
       "image": "cards/4069.png",
       "description": [
         "Increases Physical Damage against enemies of Water elemental by 20%.",
@@ -19003,7 +20107,7 @@
       ]
     },
     "4072": {
-      "name": "Golem Card",
+      "name": "巨石怪卡片",
       "image": "cards/4072.png",
       "description": [
         "Type: Card",
@@ -19069,7 +20173,7 @@
       ]
     },
     "4082": {
-      "name": "Desert Wolf Card",
+      "name": "沙漠之狼卡片",
       "image": "cards/4082.png",
       "description": [
         "Type: Card",
@@ -19200,7 +20304,7 @@
       ]
     },
     "4099": {
-      "name": "Pasana Card",
+      "name": "帕莎納卡片",
       "image": "cards/4099.png",
       "description": [
         "Type: Card",
@@ -19220,7 +20324,7 @@
       ]
     },
     "4101": {
-      "name": "Sandman Card",
+      "name": "泥人卡片",
       "image": "cards/4101.png",
       "description": [
         "Type: Card",
@@ -19228,7 +20332,7 @@
       ]
     },
     "4102": {
-      "name": "Whisper Card",
+      "name": "白幽靈卡片",
       "image": "cards/4102.png",
       "description": [
         "FLEE +20",
@@ -19252,7 +20356,7 @@
       ]
     },
     "4109": {
-      "name": "Jakk Card",
+      "name": "南瓜先生卡片",
       "image": "cards/4109.png",
       "description": [
         "Type: Card",
@@ -19260,7 +20364,7 @@
       ]
     },
     "4110": {
-      "name": "Ghoul Card",
+      "name": "綠腐屍卡片",
       "image": "cards/4110.png",
       "description": [
         "Type: Card",
@@ -19279,7 +20383,7 @@
       ]
     },
     "4112": {
-      "name": "Marduk Card",
+      "name": "馬爾杜克卡片",
       "image": "cards/4112.png",
       "description": [
         "Type: Card",
@@ -19287,7 +20391,7 @@
       ]
     },
     "4113": {
-      "name": "Marionette Card",
+      "name": "傀儡娃娃卡片",
       "image": "cards/4113.png",
       "description": [
         "Type: Card",
@@ -19319,7 +20423,7 @@
       ]
     },
     "4119": {
-      "name": "Bathory Card",
+      "name": "巫婆卡片",
       "image": "cards/4119.png",
       "description": [
         "Type: Card",
@@ -19338,7 +20442,7 @@
       ]
     },
     "4121": {
-      "name": "Phreeoni Card",
+      "name": "皮里恩卡片",
       "image": "cards/4121.png",
       "description": [
         "Type: Card",
@@ -19346,7 +20450,7 @@
       ]
     },
     "4122": {
-      "name": "Deviruchi Card",
+      "name": "小惡魔卡片",
       "image": "cards/4122.png",
       "description": [
         "Type: Card",
@@ -19366,7 +20470,7 @@
       ]
     },
     "4124": {
-      "name": "Medusa Card",
+      "name": "米杜沙卡片",
       "image": "cards/4124.png",
       "description": [
         "Type: Card",
@@ -19385,7 +20489,7 @@
       ]
     },
     "4127": {
-      "name": "Nightmare Card",
+      "name": "夢魘卡片",
       "image": "cards/4127.png",
       "description": [
         "Type: Card",
@@ -19416,7 +20520,7 @@
       ]
     },
     "4133": {
-      "name": "Raydric Card",
+      "name": "幽靈劍士卡片",
       "image": "cards/4133.png",
       "description": [
         "Type: Card",
@@ -19424,7 +20528,7 @@
       ]
     },
     "4134": {
-      "name": "Dracula Card",
+      "name": "德古拉男爵卡片",
       "image": "cards/4134.png",
       "description": [
         "Type: Card",
@@ -19432,7 +20536,7 @@
       ]
     },
     "4136": {
-      "name": "Khalitzburg Card",
+      "name": "卡利斯格卡片",
       "image": "cards/4136.png",
       "description": [
         "Type: Card",
@@ -19451,7 +20555,7 @@
       ]
     },
     "4138": {
-      "name": "Anubis Card",
+      "name": "安畢斯卡片",
       "image": "cards/4138.png",
       "description": [
         "Type: Card",
@@ -19459,7 +20563,7 @@
       ]
     },
     "4139": {
-      "name": "Joker Card",
+      "name": "裘卡卡片",
       "image": "cards/4139.png",
       "description": [
         "Type: Card",
@@ -19467,7 +20571,7 @@
       ]
     },
     "4140": {
-      "name": "Abysmal Knight Card",
+      "name": "深淵騎士卡片",
       "image": "cards/4140.png",
       "description": [
         "Type: Card",
@@ -19475,7 +20579,7 @@
       ]
     },
     "4141": {
-      "name": "Evil Druid Card",
+      "name": "闇神官卡片",
       "image": "cards/4141.png",
       "description": [
         "Type: Card",
@@ -19483,7 +20587,7 @@
       ]
     },
     "4142": {
-      "name": "Doppelganger Card",
+      "name": "死靈卡片",
       "image": "cards/4142.png",
       "description": [
         "Type: Card",
@@ -19515,7 +20619,7 @@
       ]
     },
     "4146": {
-      "name": "Maya Card",
+      "name": "蟻后卡片",
       "image": "cards/4146.png",
       "description": [
         "Type: Card",
@@ -19536,7 +20640,7 @@
       ]
     },
     "4148": {
-      "name": "Pharaoh Card",
+      "name": "法老王卡片",
       "image": "cards/4148.png",
       "description": [
         "Type: Card",
@@ -19593,7 +20697,7 @@
       ]
     },
     "4160": {
-      "name": "Firelock Soldier Card",
+      "name": "武士火槍兵卡片",
       "image": "cards/4160.png",
       "description": [
         "Type: Card",
@@ -19601,7 +20705,7 @@
       ]
     },
     "4166": {
-      "name": "Nightmare Terror Card",
+      "name": "七彩夢魘卡片",
       "image": "cards/4166.png",
       "description": [
         "Type: Card",
@@ -19609,7 +20713,7 @@
       ]
     },
     "4168": {
-      "name": "Dark Lord Card",
+      "name": "黑暗之王卡片",
       "image": "cards/4168.png",
       "description": [
         "Type: Card",
@@ -19617,7 +20721,7 @@
       ]
     },
     "4169": {
-      "name": "Dark Illusion Card",
+      "name": "迷幻之王卡片",
       "image": "cards/4169.png",
       "description": [
         "Type: Card",
@@ -19625,7 +20729,7 @@
       ]
     },
     "4170": {
-      "name": "Dark Frame Card",
+      "name": "鏡妖卡片",
       "image": "cards/4170.png",
       "description": [
         "Type: Card",
@@ -19633,7 +20737,7 @@
       ]
     },
     "4171": {
-      "name": "Dark Priest Card",
+      "name": "暗黑祭司卡片",
       "image": "cards/4171.png",
       "description": [
         "Type: Card",
@@ -19676,7 +20780,7 @@
       ]
     },
     "4175": {
-      "name": "Poison Toad Card",
+      "name": "牛蛙卡片",
       "image": "cards/4175.png",
       "description": [
         "Type: Card",
@@ -19684,7 +20788,7 @@
       ]
     },
     "4176": {
-      "name": "Dullahan Card",
+      "name": "無顱武士卡片",
       "image": "cards/4176.png",
       "description": [
         "Type: Card",
@@ -19738,7 +20842,7 @@
       ]
     },
     "4181": {
-      "name": "Disguise Card",
+      "name": "假面鬼卡片",
       "image": "cards/4181.png",
       "description": [
         "Type: Card",
@@ -19746,7 +20850,7 @@
       ]
     },
     "4182": {
-      "name": "Diabolic Card",
+      "name": "赤焰小惡魔卡片",
       "image": "cards/4182.png",
       "description": [
         "Type: Card",
@@ -19768,7 +20872,7 @@
       ]
     },
     "4184": {
-      "name": "Lava Golem Card",
+      "name": "熔岩巨石卡片",
       "image": "cards/4184.png",
       "description": [
         "Type: Card",
@@ -19776,7 +20880,7 @@
       ]
     },
     "4185": {
-      "name": "Rideword Card",
+      "name": "飛行魔書卡片",
       "image": "cards/4185.png",
       "description": [
         "Type: Card",
@@ -19784,7 +20888,7 @@
       ]
     },
     "4187": {
-      "name": "Raydric Archer Card",
+      "name": "幽靈弓箭手卡片",
       "image": "cards/4187.png",
       "description": [
         "Type: Card",
@@ -19792,7 +20896,7 @@
       ]
     },
     "4190": {
-      "name": "Wraith Card",
+      "name": "惡靈卡片",
       "image": "cards/4190.png",
       "description": [
         "Type: Card",
@@ -19800,7 +20904,7 @@
       ]
     },
     "4191": {
-      "name": "Loli Ruri Card",
+      "name": "銀月魔女卡片",
       "image": "cards/4191.png",
       "description": [
         "Type: Card",
@@ -19808,7 +20912,7 @@
       ]
     },
     "4193": {
-      "name": "Lude Card",
+      "name": "南瓜魂卡片",
       "image": "cards/4193.png",
       "description": [
         "Type: Card",
@@ -19842,7 +20946,7 @@
       ]
     },
     "4198": {
-      "name": "Maya Purple Card",
+      "name": "狂暴蟻后卡片",
       "image": "cards/4198.png",
       "description": [
         "Type: Card",
@@ -19871,7 +20975,7 @@
       ]
     },
     "4202": {
-      "name": "Mao Guai Card",
+      "name": "狐仙卡片",
       "image": "cards/4202.png",
       "description": [
         "Type: Card",
@@ -19879,7 +20983,7 @@
       ]
     },
     "4203": {
-      "name": "Mutant Dragonoid Card",
+      "name": "半龍人卡片",
       "image": "cards/4203.png",
       "description": [
         "Type: Card",
@@ -19887,7 +20991,7 @@
       ]
     },
     "4204": {
-      "name": "Mini Demon Card",
+      "name": "狂暴小惡魔卡片",
       "image": "cards/4204.png",
       "description": [
         "Type: Card",
@@ -19895,7 +20999,7 @@
       ]
     },
     "4205": {
-      "name": "Mimic Card",
+      "name": "邪惡箱卡片",
       "image": "cards/4205.png",
       "description": [
         "Type: Card",
@@ -19903,7 +21007,7 @@
       ]
     },
     "4207": {
-      "name": "Mysteltainn Card",
+      "name": "弒神者卡片",
       "image": "cards/4207.png",
       "description": [
         "Type: Card",
@@ -19911,7 +21015,7 @@
       ]
     },
     "4208": {
-      "name": "Miyabi Doll Card",
+      "name": "米雅畢卡片",
       "image": "cards/4208.png",
       "description": [
         "Type: Card",
@@ -19919,7 +21023,7 @@
       ]
     },
     "4209": {
-      "name": "Violy Card",
+      "name": "薇歐莉卡片",
       "image": "cards/4209.png",
       "description": [
         "Type: Card",
@@ -19992,7 +21096,7 @@
       ]
     },
     "4214": {
-      "name": "Bloody Murderer Card",
+      "name": "嗜血怪人卡片",
       "image": "cards/4214.png",
       "description": [
         "Type: Card",
@@ -20021,7 +21125,7 @@
       ]
     },
     "4218": {
-      "name": "Succubus Card",
+      "name": "惡魔女僕卡片",
       "image": "cards/4218.png",
       "description": [
         "Type: Card",
@@ -20041,7 +21145,7 @@
       ]
     },
     "4222": {
-      "name": "Skeleton Prisoner Card",
+      "name": "邪骸戰俘卡片",
       "image": "cards/4222.png",
       "description": [
         "Type: Card",
@@ -20073,7 +21177,7 @@
       ]
     },
     "4229": {
-      "name": "Tower Keeper Card",
+      "name": "鐘塔守護者卡片",
       "image": "cards/4229.png",
       "description": [
         "Type: Card",
@@ -20081,7 +21185,7 @@
       ]
     },
     "4230": {
-      "name": "Shinobi Card",
+      "name": "火忍西怒畢卡片",
       "image": "cards/4230.png",
       "description": [
         "Type: Card",
@@ -20089,7 +21193,7 @@
       ]
     },
     "4236": {
-      "name": "Amon Ra Card",
+      "name": "古埃及王卡片",
       "image": "cards/4236.png",
       "description": [
         "Type: Card",
@@ -20097,7 +21201,7 @@
       ]
     },
     "4237": {
-      "name": "Owl Duke Card",
+      "name": "鴞裊首領卡片",
       "image": "cards/4237.png",
       "description": [
         "Type: Card",
@@ -20105,7 +21209,7 @@
       ]
     },
     "4238": {
-      "name": "Owl Baron Card",
+      "name": "鴞裊男爵卡片",
       "image": "cards/4238.png",
       "description": [
         "Type: Card",
@@ -20125,7 +21229,7 @@
       ]
     },
     "4240": {
-      "name": "Arclouze Card",
+      "name": "捲甲蟲卡片",
       "image": "cards/4240.png",
       "description": [
         "Type: Card",
@@ -20133,7 +21237,7 @@
       ]
     },
     "4244": {
-      "name": "Alarm Card",
+      "name": "鐘怪卡片",
       "image": "cards/4244.png",
       "description": [
         "Type: Card",
@@ -20141,7 +21245,7 @@
       ]
     },
     "4250": {
-      "name": "Executioner Card",
+      "name": "行刑者卡片",
       "image": "cards/4250.png",
       "description": [
         "Type: Card",
@@ -20149,7 +21253,7 @@
       ]
     },
     "4253": {
-      "name": "Alice Card",
+      "name": "愛麗絲女僕卡片",
       "image": "cards/4253.png",
       "description": [
         "Type: Card",
@@ -20157,7 +21261,7 @@
       ]
     },
     "4254": {
-      "name": "Ogretooth Card",
+      "name": "獸牙怪卡片",
       "image": "cards/4254.png",
       "description": [
         "Type: Card",
@@ -20165,7 +21269,7 @@
       ]
     },
     "4258": {
-      "name": "Evil Nymph Card",
+      "name": "妖仙女卡片",
       "image": "cards/4258.png",
       "description": [
         "Type: Card",
@@ -20186,7 +21290,7 @@
       ]
     },
     "4262": {
-      "name": "Taoist Hermit Card",
+      "name": "惡雲仙人卡片",
       "image": "cards/4262.png",
       "description": [
         "Type: Card",
@@ -20194,7 +21298,7 @@
       ]
     },
     "4263": {
-      "name": "Samurai Specter Card",
+      "name": "元靈武士卡片",
       "image": "cards/4263.png",
       "description": [
         "Type: Card",
@@ -20202,7 +21306,7 @@
       ]
     },
     "4265": {
-      "name": "Jing Guai Card",
+      "name": "豹皮怪卡片",
       "image": "cards/4265.png",
       "description": [
         "Type: Card",
@@ -20224,7 +21328,7 @@
       ]
     },
     "4267": {
-      "name": "Explosion Card",
+      "name": "爆炎蝙蝠卡片",
       "image": "cards/4267.png",
       "description": [
         "Type: Card",
@@ -20232,7 +21336,7 @@
       ]
     },
     "4269": {
-      "name": "Incubus Card",
+      "name": "惡魔侍者卡片",
       "image": "cards/4269.png",
       "description": [
         "Type: Card",
@@ -20240,7 +21344,7 @@
       ]
     },
     "4275": {
-      "name": "Zombie Prisoner Card",
+      "name": "腐屍戰俘卡片",
       "image": "cards/4275.png",
       "description": [
         "Type: Card",
@@ -20248,7 +21352,7 @@
       ]
     },
     "4276": {
-      "name": "Lord of The Dead Card",
+      "name": "死靈騎士卡片",
       "image": "cards/4276.png",
       "description": [
         "Type: Card",
@@ -20256,7 +21360,7 @@
       ]
     },
     "4278": {
-      "name": "Gibbet Card",
+      "name": "鬼娃樹卡片",
       "image": "cards/4278.png",
       "description": [
         "Type: Card",
@@ -20264,7 +21368,7 @@
       ]
     },
     "4279": {
-      "name": "Deleter Card",
+      "name": "七彩地龍卡片",
       "image": "cards/4279.png",
       "description": [
         "Type: Card",
@@ -20272,7 +21376,7 @@
       ]
     },
     "4282": {
-      "name": "Tengu Card",
+      "name": "天狗卡片",
       "image": "cards/4282.png",
       "description": [
         "Type: Card",
@@ -20294,7 +21398,7 @@
       ]
     },
     "4286": {
-      "name": "Karakasa Card",
+      "name": "傘妖卡片",
       "image": "cards/4286.png",
       "description": [
         "Type: Card",
@@ -20350,7 +21454,7 @@
       ]
     },
     "4294": {
-      "name": "Quve Card",
+      "name": "萬聖魔卡片",
       "image": "cards/4294.png",
       "description": [
         "Type: Card",
@@ -20372,7 +21476,7 @@
       ]
     },
     "4299": {
-      "name": "Clock Card",
+      "name": "古鐘魔卡片",
       "image": "cards/4299.png",
       "description": [
         "Type: Card",
@@ -20380,7 +21484,7 @@
       ]
     },
     "4300": {
-      "name": "Chimera Card",
+      "name": "凱美拉卡片",
       "image": "cards/4300.png",
       "description": [
         "Type: Card",
@@ -20388,7 +21492,7 @@
       ]
     },
     "4302": {
-      "name": "Tao Gunka Card",
+      "name": "塔奧群卡卡片",
       "image": "cards/4302.png",
       "description": [
         "Type: Card",
@@ -20396,7 +21500,7 @@
       ]
     },
     "4303": {
-      "name": "Giant Whisper Card",
+      "name": "巨大白幽靈卡片",
       "image": "cards/4303.png",
       "description": [
         "Type: Card",
@@ -20418,7 +21522,7 @@
       ]
     },
     "4313": {
-      "name": "Punk Card",
+      "name": "朽魔卡片",
       "image": "cards/4313.png",
       "description": [
         "Type: Card",
@@ -20437,7 +21541,7 @@
       ]
     },
     "4316": {
-      "name": "False Angel Card",
+      "name": "偽天使卡片",
       "image": "cards/4316.png",
       "description": [
         "Type: Card",
@@ -20445,7 +21549,7 @@
       ]
     },
     "4320": {
-      "name": "Bloody Knight Card",
+      "name": "血腥騎士卡片",
       "image": "cards/4320.png",
       "description": [
         "Type: Card",
@@ -20453,7 +21557,7 @@
       ]
     },
     "4321": {
-      "name": "Hylozoist Card",
+      "name": "兔斯拉卡片",
       "image": "cards/4321.png",
       "description": [
         "Type: Card",
@@ -20461,7 +21565,7 @@
       ]
     },
     "4327": {
-      "name": "Bloody Butterfly Card",
+      "name": "血蝴蝶卡片",
       "image": "cards/4327.png",
       "description": [
         "Type: Card",
@@ -20497,7 +21601,7 @@
       ]
     },
     "4357": {
-      "name": "Lord Knight Seyren Card",
+      "name": "闇●騎士領主 賽依連卡片",
       "image": "cards/4357.png",
       "description": [
         "Type: Card",
@@ -20505,7 +21609,7 @@
       ]
     },
     "4358": {
-      "name": "Seyren Windsor Card",
+      "name": "闇●騎士領主卡片",
       "image": "cards/4358.png",
       "description": [
         "Type: Card",
@@ -20513,7 +21617,7 @@
       ]
     },
     "4359": {
-      "name": "Assassin Cross Eremes Card",
+      "name": "闇●十字刺客 艾勒梅斯卡片",
       "image": "cards/4359.png",
       "description": [
         "Type: Card",
@@ -20521,7 +21625,7 @@
       ]
     },
     "4360": {
-      "name": "Eremes Guile Card",
+      "name": "闇●十字刺客卡片",
       "image": "cards/4360.png",
       "description": [
         "Type: Card",
@@ -20529,7 +21633,7 @@
       ]
     },
     "4361": {
-      "name": "Whitesmith Howard Card",
+      "name": "闇●神工匠 哈沃得卡片",
       "image": "cards/4361.png",
       "description": [
         "Type: Card",
@@ -20537,7 +21641,7 @@
       ]
     },
     "4362": {
-      "name": "Howard Alt-Eisen Card",
+      "name": "闇●神工匠卡片",
       "image": "cards/4362.png",
       "description": [
         "Type: Card",
@@ -20545,7 +21649,7 @@
       ]
     },
     "4363": {
-      "name": "High Priest Margaretha Card",
+      "name": "闇●神官 瑪嘉雷特卡片",
       "image": "cards/4363.png",
       "description": [
         "Type: Card",
@@ -20553,7 +21657,7 @@
       ]
     },
     "4364": {
-      "name": "Margaretha Sorin Card",
+      "name": "闇●神官卡片",
       "image": "cards/4364.png",
       "description": [
         "Type: Card",
@@ -20561,7 +21665,7 @@
       ]
     },
     "4365": {
-      "name": "High Wizard Kathryne Card",
+      "name": "闇●超魔導師 凱特莉娜卡片",
       "image": "cards/4365.png",
       "description": [
         "Type: Card",
@@ -20569,7 +21673,7 @@
       ]
     },
     "4366": {
-      "name": "Kathryne Keyron Card",
+      "name": "闇●超魔導師卡片",
       "image": "cards/4366.png",
       "description": [
         "Type: Card",
@@ -20577,7 +21681,7 @@
       ]
     },
     "4367": {
-      "name": "Sniper Cecil Card",
+      "name": "闇●神射手 迪文卡片",
       "image": "cards/4367.png",
       "description": [
         "Type: Card",
@@ -20585,7 +21689,7 @@
       ]
     },
     "4368": {
-      "name": "Cecil Damon Card",
+      "name": "闇●神射手卡片",
       "image": "cards/4368.png",
       "description": [
         "Type: Card",
@@ -20593,7 +21697,7 @@
       ]
     },
     "4369": {
-      "name": "Venatu Card",
+      "name": "維納圖卡片",
       "image": "cards/4369.png",
       "description": [
         "Type: Card",
@@ -20601,7 +21705,7 @@
       ]
     },
     "4370": {
-      "name": "Dimik Card",
+      "name": "迪米克卡片",
       "image": "cards/4370.png",
       "description": [
         "Type: Card",
@@ -20609,7 +21713,7 @@
       ]
     },
     "4371": {
-      "name": "Archdam Card",
+      "name": "阿克坦卡片",
       "image": "cards/4371.png",
       "description": [
         "Type: Card",
@@ -20629,7 +21733,7 @@
       ]
     },
     "4374": {
-      "name": "Vesper Card",
+      "name": "貝思波卡片",
       "image": "cards/4374.png",
       "description": [
         "Type: Card",
@@ -20637,7 +21741,7 @@
       ]
     },
     "4378": {
-      "name": "Gold Acidus Card",
+      "name": "黃俄希托斯卡片",
       "image": "cards/4378.png",
       "description": [
         "Type: Card",
@@ -20645,7 +21749,7 @@
       ]
     },
     "4379": {
-      "name": "Blue Acidus Card",
+      "name": "灰俄希托斯卡片",
       "image": "cards/4379.png",
       "description": [
         "Type: Card",
@@ -20653,7 +21757,7 @@
       ]
     },
     "4380": {
-      "name": "Red Ferus Card",
+      "name": "紅貝勒斯卡片",
       "image": "cards/4380.png",
       "description": [
         "Type: Card",
@@ -20661,7 +21765,7 @@
       ]
     },
     "4381": {
-      "name": "Green Ferus Card",
+      "name": "綠貝勒斯卡片",
       "image": "cards/4381.png",
       "description": [
         "Type: Card",
@@ -20669,7 +21773,7 @@
       ]
     },
     "4382": {
-      "name": "Yellow Novus Card",
+      "name": "黃諾博斯卡片",
       "image": "cards/4382.png",
       "description": [
         "Type: Card",
@@ -20677,7 +21781,7 @@
       ]
     },
     "4383": {
-      "name": "Red Novus Card",
+      "name": "諾博斯卡片",
       "image": "cards/4383.png",
       "description": [
         "Type: Card",
@@ -20685,7 +21789,7 @@
       ]
     },
     "4384": {
-      "name": "Hydrolancer Card",
+      "name": "三頭龍卡片",
       "image": "cards/4384.png",
       "description": [
         "Type: Card",
@@ -20693,7 +21797,7 @@
       ]
     },
     "4385": {
-      "name": "Dragon Egg Card",
+      "name": "龍蛋卡片",
       "image": "cards/4385.png",
       "description": [
         "Type: Card",
@@ -20701,7 +21805,7 @@
       ]
     },
     "4386": {
-      "name": "Detardeurus Card",
+      "name": "迪塔勒泰晤勒斯卡片",
       "image": "cards/4386.png",
       "description": [
         "Type: Card",
@@ -20709,7 +21813,7 @@
       ]
     },
     "4387": {
-      "name": "Ancient Mimic Card",
+      "name": "狂暴邪惡箱卡片",
       "image": "cards/4387.png",
       "description": [
         "Type: Card",
@@ -20717,7 +21821,7 @@
       ]
     },
     "4391": {
-      "name": "Baroness of Retribution Card",
+      "name": "代行刑者卡片",
       "image": "cards/4391.png",
       "description": [
         "Type: Card",
@@ -20725,7 +21829,7 @@
       ]
     },
     "4393": {
-      "name": "Mistress of Shelter Card",
+      "name": "安息者卡片",
       "image": "cards/4393.png",
       "description": [
         "Type: Card",
@@ -20733,7 +21837,7 @@
       ]
     },
     "4394": {
-      "name": "Lady Solace Card",
+      "name": "慰勞者卡片",
       "image": "cards/4394.png",
       "description": [
         "Type: Card",
@@ -20741,7 +21845,7 @@
       ]
     },
     "4395": {
-      "name": "Maero of Thanatos Card",
+      "name": "塔納托斯的悲哀卡片",
       "image": "cards/4395.png",
       "description": [
         "Type: Card",
@@ -20749,7 +21853,7 @@
       ]
     },
     "4396": {
-      "name": "Odium of Thanatos Card",
+      "name": "塔納托斯的憎恨卡片",
       "image": "cards/4396.png",
       "description": [
         "Type: Card",
@@ -20757,7 +21861,7 @@
       ]
     },
     "4397": {
-      "name": "Despero of Thanatos Card",
+      "name": "塔納托斯的絕望卡片",
       "image": "cards/4397.png",
       "description": [
         "Type: Card",
@@ -20765,7 +21869,7 @@
       ]
     },
     "4398": {
-      "name": "Dolor of Thanatos Card",
+      "name": "塔納托斯的苦惱卡片",
       "image": "cards/4398.png",
       "description": [
         "Type: Card",
@@ -20773,7 +21877,7 @@
       ]
     },
     "4399": {
-      "name": "Memory of Thanatos Card",
+      "name": "魔劍士 達納托斯的記憶卡片",
       "image": "cards/4399.png",
       "description": [
         "Type: Card",
@@ -20781,7 +21885,7 @@
       ]
     },
     "4403": {
-      "name": "Kiel D-01 Card",
+      "name": "齊爾-D-01卡片",
       "image": "cards/4403.png",
       "description": [
         "Type: Card",
@@ -20789,7 +21893,7 @@
       ]
     },
     "4407": {
-      "name": "Valkyrie Randgris Card",
+      "name": "巴基力 蘭特克力斯卡片",
       "image": "cards/4407.png",
       "description": [
         "Type: Card",
@@ -20797,7 +21901,7 @@
       ]
     },
     "4409": {
-      "name": "Agav Card",
+      "name": "阿加夫卡片",
       "image": "cards/4409.png",
       "description": [
         "Type: Card",
@@ -20805,7 +21909,7 @@
       ]
     },
     "4410": {
-      "name": "Echio Card",
+      "name": "艾奇歐卡片",
       "image": "cards/4410.png",
       "description": [
         "Type: Card",
@@ -20813,7 +21917,7 @@
       ]
     },
     "4411": {
-      "name": "Vanberk Card",
+      "name": "潘貝勒克卡片",
       "image": "cards/4411.png",
       "description": [
         "Type: Card",
@@ -20821,7 +21925,7 @@
       ]
     },
     "4412": {
-      "name": "Isilla Card",
+      "name": "伊西拉卡片",
       "image": "cards/4412.png",
       "description": [
         "Type: Card",
@@ -20829,7 +21933,7 @@
       ]
     },
     "4413": {
-      "name": "Hodremlin Card",
+      "name": "異型卡片",
       "image": "cards/4413.png",
       "description": [
         "Type: Card",
@@ -20837,7 +21941,7 @@
       ]
     },
     "4414": {
-      "name": "Seeker Card",
+      "name": "紅惡魔之眼卡片",
       "image": "cards/4414.png",
       "description": [
         "Type: Card",
@@ -20845,7 +21949,7 @@
       ]
     },
     "4419": {
-      "name": "Ktullanux Card",
+      "name": "水晶龍卡片",
       "image": "cards/4419.png",
       "description": [
         "Type: Card",
@@ -20853,7 +21957,7 @@
       ]
     },
     "4426": {
-      "name": "Byorgue Card",
+      "name": "漂流浪人卡片",
       "image": "cards/4426.png",
       "description": [
         "Type: Card",
@@ -20861,7 +21965,7 @@
       ]
     },
     "4429": {
-      "name": "Salamander Card",
+      "name": "火蜥蝪卡片",
       "image": "cards/4429.png",
       "description": [
         "Type: Card",
@@ -20869,7 +21973,7 @@
       ]
     },
     "4430": {
-      "name": "Ifrit Card",
+      "name": "伊夫利特卡片",
       "image": "cards/4430.png",
       "description": [
         "Type: Card",
@@ -20877,7 +21981,7 @@
       ]
     },
     "4431": {
-      "name": "Kasa Card",
+      "name": "火鳥卡片",
       "image": "cards/4431.png",
       "description": [
         "Type: Card",
@@ -20885,7 +21989,7 @@
       ]
     },
     "4432": {
-      "name": "Magmaring Card",
+      "name": "岩漿波利卡片",
       "image": "cards/4432.png",
       "description": [
         "Type: Card",
@@ -20893,7 +21997,7 @@
       ]
     },
     "4433": {
-      "name": "Fire Imp Card",
+      "name": "炙燄魔卡片",
       "image": "cards/4433.png",
       "description": [
         "Type: Card",
@@ -20901,7 +22005,7 @@
       ]
     },
     "4434": {
-      "name": "Knocker Card",
+      "name": "礦坑小精靈卡片",
       "image": "cards/4434.png",
       "description": [
         "Type: Card",
@@ -20909,7 +22013,7 @@
       ]
     },
     "4438": {
-      "name": "Banshee Card",
+      "name": "惡耗女妖卡片",
       "image": "cards/4438.png",
       "description": [
         "Type: Card",
@@ -20917,7 +22021,7 @@
       ]
     },
     "4440": {
-      "name": "Necromancer Card",
+      "name": "行妖術者卡片",
       "image": "cards/4440.png",
       "description": [
         "Type: Card",
@@ -20925,7 +22029,7 @@
       ]
     },
     "4441": {
-      "name": "Fallen Bishop Hibram Card",
+      "name": "墮落大神官 悉潘卡片",
       "image": "cards/4441.png",
       "description": [
         "Type: Card",
@@ -20933,7 +22037,7 @@
       ]
     },
     "4485": {
-      "name": "Sealed Gloom Under Night Card",
+      "name": "封印幽暗夢魘卡片",
       "image": "cards/4485.png",
       "description": [
         "Type: Card",
@@ -20941,7 +22045,7 @@
       ]
     },
     "4487": {
-      "name": "Sealed Ifrit Card",
+      "name": "封印伊夫利特卡片",
       "image": "cards/4487.png",
       "description": [
         "Type: Card",
@@ -20949,7 +22053,7 @@
       ]
     },
     "4488": {
-      "name": "Sealed Dark Lord Card",
+      "name": "封印黑暗之王卡片",
       "image": "cards/4488.png",
       "description": [
         "Type: Card",
@@ -20957,7 +22061,7 @@
       ]
     },
     "4490": {
-      "name": "Sealed Cat o' Nine Tails Card",
+      "name": "封印月夜貓卡片",
       "image": "cards/4490.png",
       "description": [
         "Type: Card",
@@ -20993,8 +22097,336 @@
         "Weight: 1"
       ]
     },
+    "4640": {
+      "name": "英雄・監視者卡片",
+      "image": "cards/4640.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4641": {
+      "name": "英雄・雙子星-S58卡片",
+      "image": "cards/4641.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4642": {
+      "name": "英雄・莫內慕斯卡片",
+      "image": "cards/4642.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4643": {
+      "name": "英雄・阿修羅機械戰士卡片",
+      "image": "cards/4643.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4644": {
+      "name": "英雄・RSX-0806卡片",
+      "image": "cards/4644.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4645": {
+      "name": "英雄・愛麗瑟原型機卡片",
+      "image": "cards/4645.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4646": {
+      "name": "英雄・愛麗俄守衛卡片",
+      "image": "cards/4646.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4647": {
+      "name": "英雄・愛麗莎女僕長卡片",
+      "image": "cards/4647.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4648": {
+      "name": "英雄・賽倫卡片",
+      "image": "cards/4648.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4649": {
+      "name": "英雄・艾勒梅斯卡片",
+      "image": "cards/4649.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4650": {
+      "name": "英雄・闇●神工匠 哈沃得卡片",
+      "image": "cards/4650.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4651": {
+      "name": "英雄・變異的闇●劍士卡片",
+      "image": "cards/4651.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4652": {
+      "name": "英雄・變異的闇●弓箭手卡片",
+      "image": "cards/4652.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4653": {
+      "name": "英雄・變異的闇●服事卡片",
+      "image": "cards/4653.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4654": {
+      "name": "英雄・沙漠之狼首領卡片",
+      "image": "cards/4654.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4655": {
+      "name": "英雄・傘蜥王卡片",
+      "image": "cards/4655.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4656": {
+      "name": "英雄・泥人巨像卡片",
+      "image": "cards/4656.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4657": {
+      "name": "英雄・狂暴蟻后卡片",
+      "image": "cards/4657.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4658": {
+      "name": "英雄・兵蟻隊長卡片",
+      "image": "cards/4658.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4659": {
+      "name": "英雄・巨卵巢卡片",
+      "image": "cards/4659.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4660": {
+      "name": "英雄・胡狼頭神卡片",
+      "image": "cards/4660.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4661": {
+      "name": "英雄・狂暴木乃伊卡片",
+      "image": "cards/4661.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4662": {
+      "name": "英雄・邪惡箱卡片",
+      "image": "cards/4662.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4663": {
+      "name": "英雄・半龍人卡片",
+      "image": "cards/4663.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4664": {
+      "name": "英雄・莫洛克化身・憤怒卡片",
+      "image": "cards/4664.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4665": {
+      "name": "英雄・莫洛克化身・暗影卡片",
+      "image": "cards/4665.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4666": {
+      "name": "英雄・莫洛克化身・不死卡片",
+      "image": "cards/4666.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4667": {
+      "name": "英雄精英・闇之研究所卡片",
+      "image": "cards/4667.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4668": {
+      "name": "英雄精英・沙之王朝卡片",
+      "image": "cards/4668.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4968": {
+      "name": "英雄・闇●十字刺客 艾勒梅斯卡片",
+      "image": "cards/4968.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4969": {
+      "name": "英雄・闇●神官 瑪嘉雷特卡片",
+      "image": "cards/4969.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4970": {
+      "name": "英雄・古埃及王卡片",
+      "image": "cards/4970.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4971": {
+      "name": "英雄・莫洛克化身・真卡片",
+      "image": "cards/4971.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4972": {
+      "name": "英雄・貝思波卡片",
+      "image": "cards/4972.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4973": {
+      "name": "英雄・齊爾-D-01卡片",
+      "image": "cards/4973.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4974": {
+      "name": "英雄・闇●騎士領主 賽依連卡片",
+      "image": "cards/4974.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4975": {
+      "name": "英雄・闇●超魔導師 凱特莉娜卡片",
+      "image": "cards/4975.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4976": {
+      "name": "英雄・皮里恩卡片",
+      "image": "cards/4976.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4977": {
+      "name": "英雄・蟻后卡片",
+      "image": "cards/4977.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4978": {
+      "name": "英雄・法老王卡片",
+      "image": "cards/4978.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
+    "4979": {
+      "name": "英雄・受傷的莫洛克卡片",
+      "image": "cards/4979.png",
+      "description": [
+        "Type: Card",
+        "Weight: 1"
+      ]
+    },
     "4989": {
-      "name": "Wounded Morocc Card",
+      "name": "受傷的莫洛克卡片",
       "image": "cards/4989.png",
       "description": [
         "Type: Card",
@@ -21002,7 +22434,7 @@
       ]
     },
     "4990": {
-      "name": "True Incarnation of Morocc Card",
+      "name": "莫洛克化身・真卡片",
       "image": "cards/4990.png",
       "description": [
         "Type: Card",
@@ -21010,7 +22442,7 @@
       ]
     },
     "4991": {
-      "name": "Satan Morocc Card",
+      "name": "魔王莫洛克卡片",
       "image": "cards/4991.png",
       "description": [
         "Type: Card",
