@@ -2302,7 +2302,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_punk",
-    "name": "Punk",
+    "name": "龐克",
     "level": 63,
     "hp": 12586,
     "speed": 80,
@@ -2312,7 +2312,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_clock",
-    "name": "Clock",
+    "name": "時鐘怪",
     "level": 63,
     "hp": 12586,
     "speed": 110,
@@ -2322,7 +2322,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_alarm",
-    "name": "Alarm",
+    "name": "鬧鐘怪",
     "level": 63,
     "hp": 12586,
     "speed": 80,
@@ -2332,7 +2332,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_rideword",
-    "name": "Rideword",
+    "name": "騎乘魔書",
     "level": 63,
     "hp": 12586,
     "speed": 125,
@@ -2342,7 +2342,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_bathory",
-    "name": "Bathory",
+    "name": "巴特利",
     "level": 63,
     "hp": 12586,
     "speed": 125,
@@ -2352,7 +2352,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_mimic",
-    "name": "Mimic",
+    "name": "擬態怪",
     "level": 63,
     "hp": 12586,
     "speed": 125,
@@ -2362,7 +2362,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_joker",
-    "name": "Joker",
+    "name": "小丑",
     "level": 63,
     "hp": 12586,
     "speed": 125,
@@ -2372,7 +2372,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_dark_frame",
-    "name": "Dark Frame",
+    "name": "黑暗畫框",
     "level": 63,
     "hp": 12586,
     "speed": 110,
@@ -2382,7 +2382,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_clock_tower_manager",
-    "name": "Clock Tower Manager",
+    "name": "鐘塔管理員",
     "level": 66,
     "hp": 314650,
     "speed": 110,
@@ -2394,7 +2394,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_owl_duke",
-    "name": "Owl Duke",
+    "name": "貓頭鷹公爵",
     "level": 66,
     "hp": 455700,
     "speed": 112,
@@ -2406,7 +2406,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_executioner",
-    "name": "Executioner",
+    "name": "劊子手",
     "level": 66,
     "hp": 596750,
     "speed": 110,
@@ -2418,7 +2418,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_mysteltainn",
-    "name": "Mysteltainn",
+    "name": "魔劍 米斯特丁",
     "level": 66,
     "hp": 737800,
     "speed": 95,
@@ -2442,7 +2442,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_novus",
-    "name": "Red Novus",
+    "name": "紅色諾瓦斯",
     "level": 65,
     "hp": 13656,
     "speed": 125,
@@ -2452,7 +2452,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_novus_novus",
-    "name": "Yellow Novus",
+    "name": "黃色諾瓦斯",
     "level": 65,
     "hp": 13656,
     "speed": 125,
@@ -2462,7 +2462,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_dragon_egg",
-    "name": "Dragon Egg",
+    "name": "龍蛋",
     "level": 65,
     "hp": 13656,
     "speed": 0,
@@ -2472,7 +2472,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_ferus_ferus",
-    "name": "Green Ferus",
+    "name": "綠色斐魯斯",
     "level": 65,
     "hp": 13656,
     "speed": 125,
@@ -2482,7 +2482,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_ancient_mimic",
-    "name": "Ancient Mimic",
+    "name": "古代擬態怪",
     "level": 65,
     "hp": 13656,
     "speed": 125,
@@ -2492,7 +2492,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_acidus_acidus",
-    "name": "Blue Acidus",
+    "name": "藍色亞席達斯",
     "level": 65,
     "hp": 13656,
     "speed": 116,
@@ -2502,7 +2502,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_ferus",
-    "name": "Red Ferus",
+    "name": "紅色斐魯斯",
     "level": 68,
     "hp": 341395,
     "speed": 125,
@@ -2514,7 +2514,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_acidus",
-    "name": "Gold Acidus",
+    "name": "金色亞席達斯",
     "level": 68,
     "hp": 494435,
     "speed": 119,
@@ -2526,7 +2526,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_ktullanux",
-    "name": "Ktullanux",
+    "name": "克圖拉努斯",
     "level": 68,
     "hp": 2943063,
     "speed": 60,
@@ -2538,7 +2538,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_hydrolancer",
-    "name": "Hydrolancer",
+    "name": "水槍兵",
     "level": 68,
     "hp": 800513,
     "speed": 122,
@@ -2562,7 +2562,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_zombie_prisoner",
-    "name": "Zombie Prisoner",
+    "name": "殭屍囚犯",
     "level": 67,
     "hp": 14817,
     "speed": 65,
@@ -2573,7 +2573,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_skeleton_prisoner",
-    "name": "Skeleton Prisoner",
+    "name": "骷髏囚犯",
     "level": 67,
     "hp": 14817,
     "speed": 65,
@@ -2584,7 +2584,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_raydric",
-    "name": "Raydric",
+    "name": "雷德里克",
     "level": 67,
     "hp": 14817,
     "speed": 125,
@@ -2594,7 +2594,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_raydric_archer",
-    "name": "Raydric Archer",
+    "name": "雷德里克弓箭手",
     "level": 67,
     "hp": 14817,
     "speed": 110,
@@ -2604,7 +2604,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_wraith",
-    "name": "Wraith",
+    "name": "怨靈",
     "level": 67,
     "hp": 14817,
     "speed": 80,
@@ -2615,7 +2615,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_evil_druid",
-    "name": "Evil Druid",
+    "name": "邪惡德魯伊",
     "level": 67,
     "hp": 14817,
     "speed": 80,
@@ -2626,7 +2626,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_khalitzburg",
-    "name": "Khalitzburg",
+    "name": "卡利茲堡騎士",
     "level": 67,
     "hp": 14817,
     "speed": 65,
@@ -2637,7 +2637,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_chimera",
-    "name": "Chimera",
+    "name": "奇美拉",
     "level": 70,
     "hp": 370414,
     "speed": 110,
@@ -2649,7 +2649,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_abysmal_knight",
-    "name": "Abysmal Knight",
+    "name": "深淵騎士",
     "level": 70,
     "hp": 536461,
     "speed": 80,
@@ -2661,7 +2661,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_bloody_knight",
-    "name": "Bloody Knight",
+    "name": "血腥騎士",
     "level": 70,
     "hp": 702509,
     "speed": 95,
@@ -2673,7 +2673,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_dark_illusion",
-    "name": "Dark Illusion",
+    "name": "黑暗幻影",
     "level": 70,
     "hp": 868557,
     "speed": 125,
@@ -2699,7 +2699,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_lude",
-    "name": "Lude",
+    "name": "魯德",
     "level": 69,
     "hp": 16076,
     "speed": 125,
@@ -2710,7 +2710,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_quve",
-    "name": "Quve",
+    "name": "庫比",
     "level": 69,
     "hp": 16076,
     "speed": 125,
@@ -2721,7 +2721,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_heirozoist",
-    "name": "Hylozoist",
+    "name": "希洛伊斯特",
     "level": 69,
     "hp": 16076,
     "speed": 124,
@@ -2731,7 +2731,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_gibbet",
-    "name": "Gibbet",
+    "name": "絞刑架",
     "level": 69,
     "hp": 16076,
     "speed": 116,
@@ -2741,7 +2741,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_disguise",
-    "name": "Disguise",
+    "name": "偽裝者",
     "level": 69,
     "hp": 16076,
     "speed": 125,
@@ -2751,7 +2751,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_bloody_murderer",
-    "name": "Bloody Murderer",
+    "name": "血腥殺人魔",
     "level": 72,
     "hp": 401899,
     "speed": 118,
@@ -2763,7 +2763,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_fallen_bishop_hibram",
-    "name": "Fallen Bishop Hibram",
+    "name": "墮落主教 希布蘭",
     "level": 72,
     "hp": 3464647,
     "speed": 125,
@@ -2775,7 +2775,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_loli_ruri",
-    "name": "Loli Ruri",
+    "name": "蘿莉 魯莉",
     "level": 72,
     "hp": 762222,
     "speed": 125,
@@ -2787,7 +2787,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_dullahan",
-    "name": "Dullahan",
+    "name": "無頭騎士",
     "level": 72,
     "hp": 942384,
     "speed": 124,
@@ -2812,7 +2812,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_miyabi_doll",
-    "name": "Miyabi Doll",
+    "name": "雅人偶",
     "level": 71,
     "hp": 17442,
     "speed": 95,
@@ -2822,7 +2822,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_poison_toad",
-    "name": "Poison Toad",
+    "name": "毒蟾蜍",
     "level": 71,
     "hp": 17442,
     "speed": 122,
@@ -2832,7 +2832,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_jing_guai",
-    "name": "Jing Guai",
+    "name": "精怪",
     "level": 71,
     "hp": 17442,
     "speed": 121,
@@ -2842,7 +2842,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_karakasa",
-    "name": "Karakasa",
+    "name": "唐傘怪",
     "level": 71,
     "hp": 17442,
     "speed": 124,
@@ -2852,7 +2852,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_firelock_soldier",
-    "name": "Firelock Soldier",
+    "name": "火繩槍兵",
     "level": 71,
     "hp": 17442,
     "speed": 119,
@@ -2862,7 +2862,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_bloody_butterfly",
-    "name": "Bloody Butterfly",
+    "name": "血腥蝴蝶",
     "level": 71,
     "hp": 17442,
     "speed": 125,
@@ -2872,7 +2872,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_shinobi",
-    "name": "Shinobi",
+    "name": "忍者",
     "level": 71,
     "hp": 17442,
     "speed": 125,
@@ -2882,7 +2882,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_mao_guai",
-    "name": "Mao Guai",
+    "name": "貓怪",
     "level": 71,
     "hp": 17442,
     "speed": 110,
@@ -2892,7 +2892,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_evil_nymph",
-    "name": "Evil Nymph",
+    "name": "邪惡精靈",
     "level": 71,
     "hp": 17442,
     "speed": 110,
@@ -2902,7 +2902,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_tengu",
-    "name": "Tengu",
+    "name": "天狗",
     "level": 74,
     "hp": 436060,
     "speed": 110,
@@ -2914,7 +2914,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_taoist_hermit",
-    "name": "Taoist Hermit",
+    "name": "道教隱士",
     "level": 74,
     "hp": 631536,
     "speed": 113,
@@ -2926,7 +2926,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_tao_gunka",
-    "name": "Tao Gunka",
+    "name": "陶貢卡",
     "level": 74,
     "hp": 827011,
     "speed": 125,
@@ -2938,7 +2938,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_sealed_cat_o_nine_tails",
-    "name": "Sealed Cat o' Nine Tails",
+    "name": "被封印的九尾貓",
     "level": 74,
     "hp": 3759142,
     "speed": 124,
@@ -2950,7 +2950,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_mao_guai_lord",
-    "name": "Mao Guai Lord",
+    "name": "貓怪領主",
     "level": 74,
     "hp": 1217962,
     "speed": 110,
@@ -2962,7 +2962,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_evil_nymph_queen",
-    "name": "Evil Nymph Queen",
+    "name": "邪惡精靈女王",
     "level": 74,
     "hp": 1413437,
     "speed": 110,
@@ -2986,7 +2986,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_false_angel",
-    "name": "False Angel",
+    "name": "偽天使",
     "level": 73,
     "hp": 18925,
     "speed": 122,
@@ -2996,7 +2996,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_diabolic",
-    "name": "Diabolic",
+    "name": "惡魔使者",
     "level": 73,
     "hp": 18925,
     "speed": 125,
@@ -3006,7 +3006,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_deleter",
-    "name": "Deleter",
+    "name": "刪除者",
     "level": 73,
     "hp": 18925,
     "speed": 118,
@@ -3016,7 +3016,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_alice",
-    "name": "Alice",
+    "name": "愛麗絲",
     "level": 73,
     "hp": 18925,
     "speed": 110,
@@ -3026,7 +3026,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_violy",
-    "name": "Violy",
+    "name": "維歐莉",
     "level": 73,
     "hp": 18925,
     "speed": 119,
@@ -3036,7 +3036,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_medusa",
-    "name": "Medusa",
+    "name": "梅杜莎",
     "level": 73,
     "hp": 18925,
     "speed": 116,
@@ -3046,7 +3046,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_incubus",
-    "name": "Incubus",
+    "name": "夢魔",
     "level": 73,
     "hp": 18925,
     "speed": 121,
@@ -3056,7 +3056,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_succubus",
-    "name": "Succubus",
+    "name": "女夢魔",
     "level": 73,
     "hp": 18925,
     "speed": 124,
@@ -3066,7 +3066,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_mini_demon",
-    "name": "Mini Demon",
+    "name": "小惡魔王",
     "level": 73,
     "hp": 18925,
     "speed": 125,
@@ -3076,7 +3076,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_nightmare_terror",
-    "name": "Nightmare Terror",
+    "name": "夢魘恐懼",
     "level": 73,
     "hp": 18925,
     "speed": 121,
@@ -3086,7 +3086,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_banshee",
-    "name": "Banshee",
+    "name": "報喪女妖",
     "level": 73,
     "hp": 18925,
     "speed": 125,
@@ -3097,7 +3097,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_dark_priest",
-    "name": "Dark Priest",
+    "name": "黑暗神官",
     "level": 76,
     "hp": 473126,
     "speed": 110,
@@ -3110,7 +3110,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_medusa_queen",
-    "name": "Medusa Queen",
+    "name": "梅杜莎女王",
     "level": 76,
     "hp": 685216,
     "speed": 116,
@@ -3122,7 +3122,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_necromancer",
-    "name": "Necromancer",
+    "name": "死靈法師",
     "level": 76,
     "hp": 897307,
     "speed": 125,
@@ -3135,7 +3135,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_sealed_gloom_under_night",
-    "name": "Sealed Gloom Under Night",
+    "name": "被封印的夜之幽暗",
     "level": 76,
     "hp": 4078669,
     "speed": 110,
@@ -3147,7 +3147,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_incubus_duke",
-    "name": "Incubus Duke",
+    "name": "夢魔公爵",
     "level": 76,
     "hp": 1321489,
     "speed": 121,
@@ -3159,7 +3159,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_succubus_duchess",
-    "name": "Succubus Duchess",
+    "name": "女夢魔公爵夫人",
     "level": 76,
     "hp": 1533579,
     "speed": 124,
@@ -3183,7 +3183,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_magmaring",
-    "name": "Magmaring",
+    "name": "熔岩環",
     "level": 75,
     "hp": 20534,
     "speed": 80,
@@ -3193,7 +3193,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_golem",
-    "name": "Golem",
+    "name": "魔像",
     "level": 75,
     "hp": 20534,
     "speed": 80,
@@ -3203,7 +3203,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_knocker",
-    "name": "Knocker",
+    "name": "敲擊者",
     "level": 75,
     "hp": 20534,
     "speed": 110,
@@ -3213,7 +3213,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_bomb_poring",
-    "name": "Bomb Poring",
+    "name": "炸彈波利",
     "level": 75,
     "hp": 20534,
     "speed": 80,
@@ -3223,7 +3223,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_explosion",
-    "name": "Explosion",
+    "name": "爆炸怪",
     "level": 75,
     "hp": 20534,
     "speed": 121,
@@ -3233,7 +3233,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_kaho",
-    "name": "Kaho",
+    "name": "卡霍",
     "level": 75,
     "hp": 20534,
     "speed": 125,
@@ -3243,7 +3243,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_fire_imp",
-    "name": "Fire Imp",
+    "name": "火小鬼",
     "level": 75,
     "hp": 20534,
     "speed": 125,
@@ -3253,7 +3253,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_lava_golem",
-    "name": "Lava Golem",
+    "name": "熔岩魔像",
     "level": 75,
     "hp": 20534,
     "speed": 60,
@@ -3263,7 +3263,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_byorgue",
-    "name": "Byorgue",
+    "name": "比奧古",
     "level": 78,
     "hp": 513341,
     "speed": 119,
@@ -3275,7 +3275,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_kasa",
-    "name": "Kasa",
+    "name": "卡薩",
     "level": 78,
     "hp": 743460,
     "speed": 125,
@@ -3287,7 +3287,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_salamander",
-    "name": "Salamander",
+    "name": "火蠑螈",
     "level": 78,
     "hp": 973578,
     "speed": 122,
@@ -3299,7 +3299,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_sealed_ifrit",
-    "name": "Sealed Ifrit",
+    "name": "被封印的伊弗利特",
     "level": 78,
     "hp": 4425356,
     "speed": 125,
@@ -3311,7 +3311,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_lava_golem_king",
-    "name": "Lava Golem King",
+    "name": "熔岩魔像王",
     "level": 78,
     "hp": 1433815,
     "speed": 60,
@@ -3323,7 +3323,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_golem_king",
-    "name": "Golem King",
+    "name": "魔像王",
     "level": 78,
     "hp": 1663934,
     "speed": 80,
@@ -3347,7 +3347,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_vanberk",
-    "name": "Vanberk",
+    "name": "凡伯克",
     "level": 77,
     "hp": 22279,
     "speed": 95,
@@ -3357,7 +3357,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_isilla",
-    "name": "Isilla",
+    "name": "伊西拉",
     "level": 77,
     "hp": 22279,
     "speed": 80,
@@ -3367,7 +3367,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_hodremlin",
-    "name": "Hodremlin",
+    "name": "霍德雷姆林",
     "level": 77,
     "hp": 22279,
     "speed": 125,
@@ -3377,7 +3377,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_seeker",
-    "name": "Seeker",
+    "name": "探求者",
     "level": 77,
     "hp": 22279,
     "speed": 113,
@@ -3387,7 +3387,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_agav",
-    "name": "Agav",
+    "name": "阿加夫",
     "level": 77,
     "hp": 22279,
     "speed": 80,
@@ -3397,7 +3397,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_echio",
-    "name": "Echio",
+    "name": "艾基歐",
     "level": 77,
     "hp": 22279,
     "speed": 95,
@@ -3407,7 +3407,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_baroness_of_retribution",
-    "name": "Baroness of Retribution",
+    "name": "報應女爵",
     "level": 77,
     "hp": 22279,
     "speed": 125,
@@ -3417,7 +3417,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_mistress_of_shelter",
-    "name": "Mistress of Shelter",
+    "name": "庇護女主",
     "level": 77,
     "hp": 22279,
     "speed": 122,
@@ -3427,7 +3427,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_lady_solace",
-    "name": "Lady Solace",
+    "name": "慰藉夫人",
     "level": 80,
     "hp": 556975,
     "speed": 116,
@@ -3439,7 +3439,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_maero_of_thanatos",
-    "name": "Maero of Thanatos",
+    "name": "死神的悲傷 梅羅",
     "level": 80,
     "hp": 806654,
     "speed": 125,
@@ -3452,7 +3452,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_dolor_of_thanatos",
-    "name": "Dolor of Thanatos",
+    "name": "死神的苦痛 多洛爾",
     "level": 80,
     "hp": 1056332,
     "speed": 125,
@@ -3465,7 +3465,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_sealed_dark_lord",
-    "name": "Sealed Dark Lord",
+    "name": "被封印的黑暗之王",
     "level": 80,
     "hp": 4801511,
     "speed": 125,
@@ -3477,7 +3477,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_odium_of_thanatos",
-    "name": "Odium of Thanatos",
+    "name": "死神的憎恨 歐迪安",
     "level": 80,
     "hp": 1555690,
     "speed": 125,
@@ -3490,7 +3490,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_despero_of_thanatos",
-    "name": "Despero of Thanatos",
+    "name": "死神的絕望 德斯佩羅",
     "level": 80,
     "hp": 1805368,
     "speed": 125,
@@ -3515,7 +3515,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_venatu",
-    "name": "Venatu",
+    "name": "維納特",
     "level": 79,
     "hp": 24173,
     "speed": 125,
@@ -3525,7 +3525,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_plasma",
-    "name": "Plasma",
+    "name": "電漿怪",
     "level": 79,
     "hp": 24173,
     "speed": 125,
@@ -3535,7 +3535,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_dimik",
-    "name": "Dimik",
+    "name": "迪米克",
     "level": 79,
     "hp": 24173,
     "speed": 125,
@@ -3545,7 +3545,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_remover",
-    "name": "Remover",
+    "name": "清除者",
     "level": 79,
     "hp": 24173,
     "speed": 95,
@@ -3555,7 +3555,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_archdam",
-    "name": "Archdam",
+    "name": "阿奇丹",
     "level": 79,
     "hp": 24173,
     "speed": 116,
@@ -3565,7 +3565,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_dame_of_sentinel",
-    "name": "Dame of Sentinel",
+    "name": "哨兵女士",
     "level": 82,
     "hp": 604318,
     "speed": 125,
@@ -3577,7 +3577,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_gemini_s58",
-    "name": "Gemini-S58",
+    "name": "雙子座 S58",
     "level": 82,
     "hp": 875219,
     "speed": 110,
@@ -3589,7 +3589,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_monemus",
-    "name": "Monemus",
+    "name": "莫尼姆斯",
     "level": 82,
     "hp": 1146121,
     "speed": 60,
@@ -3601,7 +3601,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_apocalipse",
-    "name": "Apocalipse",
+    "name": "啟示錄",
     "level": 82,
     "hp": 1417022,
     "speed": 60,
@@ -3625,7 +3625,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_constant",
-    "name": "Constant",
+    "name": "恆定者",
     "level": 81,
     "hp": 26227,
     "speed": 125,
@@ -3635,7 +3635,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_aliza",
-    "name": "Aliza",
+    "name": "艾莉莎",
     "level": 81,
     "hp": 26227,
     "speed": 104,
@@ -3645,7 +3645,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_photon_cannon",
-    "name": "Photon Cannon",
+    "name": "光子砲",
     "level": 81,
     "hp": 26227,
     "speed": 80,
@@ -3655,7 +3655,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_alicel",
-    "name": "Alicel",
+    "name": "艾莉瑟",
     "level": 81,
     "hp": 26227,
     "speed": 95,
@@ -3665,7 +3665,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_aliot",
-    "name": "Aliot",
+    "name": "艾利歐",
     "level": 81,
     "hp": 26227,
     "speed": 110,
@@ -3687,7 +3687,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_alicel_prototype",
-    "name": "Alicel Prototype",
+    "name": "艾莉瑟原型",
     "level": 84,
     "hp": 949613,
     "speed": 95,
@@ -3699,7 +3699,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_aliot_guardian",
-    "name": "Aliot Guardian",
+    "name": "艾利歐守護者",
     "level": 84,
     "hp": 1243541,
     "speed": 110,
@@ -3711,7 +3711,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_aliza_head_maid",
-    "name": "Aliza Head Maid",
+    "name": "艾莉莎女僕長",
     "level": 84,
     "hp": 1537469,
     "speed": 104,
@@ -3735,7 +3735,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_egnigem_cenia",
-    "name": "Egnigem Cenia",
+    "name": "艾格尼吉姆 賽尼亞",
     "level": 83,
     "hp": 28457,
     "speed": 125,
@@ -3745,7 +3745,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_wickebine_tres",
-    "name": "Wickebine Tres",
+    "name": "維克拜因 特雷斯",
     "level": 83,
     "hp": 28457,
     "speed": 125,
@@ -3755,7 +3755,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_armeyer_dinze",
-    "name": "Armeyer Dinze",
+    "name": "阿米爾 丁澤",
     "level": 83,
     "hp": 28457,
     "speed": 125,
@@ -3765,7 +3765,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_laurell_weinder",
-    "name": "Laurell Weinder",
+    "name": "勞瑞爾 溫德",
     "level": 83,
     "hp": 28457,
     "speed": 125,
@@ -3775,7 +3775,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_errende_ebecee",
-    "name": "Errende Ebecee",
+    "name": "艾倫德 艾比希",
     "level": 83,
     "hp": 28457,
     "speed": 125,
@@ -3785,7 +3785,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_kavach_icarus",
-    "name": "Kavach Icarus",
+    "name": "卡瓦奇 伊卡洛斯",
     "level": 83,
     "hp": 28457,
     "speed": 125,
@@ -3795,7 +3795,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_seyren_windsor",
-    "name": "Seyren Windsor",
+    "name": "賽倫 溫莎",
     "level": 86,
     "hp": 711418,
     "speed": 119,
@@ -3807,7 +3807,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_eremes_guile",
-    "name": "Eremes Guile",
+    "name": "艾瑞米斯 蓋爾",
     "level": 86,
     "hp": 1030330,
     "speed": 116,
@@ -3819,7 +3819,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_whitesmith_howard",
-    "name": "Whitesmith Howard",
+    "name": "白鐵匠 霍華德",
     "level": 86,
     "hp": 1349242,
     "speed": 125,
@@ -3831,7 +3831,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_lord_knight_seyren",
-    "name": "Lord Knight Seyren",
+    "name": "聖殿騎士 賽倫",
     "level": 86,
     "hp": 9812668,
     "speed": 125,
@@ -3843,7 +3843,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_assassin_cross_eremes",
-    "name": "Assassin Cross Eremes",
+    "name": "十字刺客 艾瑞米斯",
     "level": 86,
     "hp": 13247102,
     "speed": 125,
@@ -3855,7 +3855,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_howard_alt_eisen",
-    "name": "Howard Alt-Eisen",
+    "name": "霍華德 奧特艾森",
     "level": 85,
     "hp": 30876,
     "speed": 116,
@@ -3865,7 +3865,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_margaretha_sorin",
-    "name": "Margaretha Sorin",
+    "name": "瑪格麗塔 索林",
     "level": 85,
     "hp": 30876,
     "speed": 116,
@@ -3875,7 +3875,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_cecil_damon",
-    "name": "Cecil Damon",
+    "name": "希希爾 達蒙",
     "level": 85,
     "hp": 30876,
     "speed": 116,
@@ -3885,7 +3885,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_kathryne_keyron",
-    "name": "Kathryne Keyron",
+    "name": "凱薩琳 凱倫",
     "level": 85,
     "hp": 30876,
     "speed": 125,
@@ -3895,7 +3895,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_mutated_egnigem",
-    "name": "Mutated Egnigem",
+    "name": "變異艾格尼吉姆",
     "level": 88,
     "hp": 771889,
     "speed": 125,
@@ -3907,7 +3907,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_mutated_kavach",
-    "name": "Mutated Kavach",
+    "name": "變異卡瓦奇",
     "level": 88,
     "hp": 1117908,
     "speed": 125,
@@ -3919,7 +3919,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_sniper_cecil",
-    "name": "Sniper Cecil",
+    "name": "狙擊手 希希爾",
     "level": 88,
     "hp": 6654216,
     "speed": 125,
@@ -3931,7 +3931,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_mutated_errende",
-    "name": "Mutated Errende",
+    "name": "變異艾倫德",
     "level": 88,
     "hp": 1809947,
     "speed": 125,
@@ -3943,7 +3943,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_high_priest_margaretha",
-    "name": "High Priest Margaretha",
+    "name": "神官 瑪格麗塔",
     "level": 88,
     "hp": 10646745,
     "speed": 125,
@@ -3955,7 +3955,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_high_wizard_kathryne",
-    "name": "High Wizard Kathryne",
+    "name": "高階巫師 凱薩琳",
     "level": 88,
     "hp": 14373106,
     "speed": 125,
@@ -3967,7 +3967,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_scorpion",
-    "name": "Scorpion",
+    "name": "蠍子",
     "level": 87,
     "hp": 33500,
     "speed": 110,
@@ -3977,7 +3977,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_desert_wolf",
-    "name": "Desert Wolf",
+    "name": "沙漠之狼",
     "level": 87,
     "hp": 33500,
     "speed": 110,
@@ -3987,7 +3987,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_anacondaq",
-    "name": "Anacondaq",
+    "name": "大蟒蛇",
     "level": 87,
     "hp": 33500,
     "speed": 110,
@@ -3997,7 +3997,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_frilldora",
-    "name": "Frilldora",
+    "name": "蜥蜴王",
     "level": 87,
     "hp": 33500,
     "speed": 80,
@@ -4007,7 +4007,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_hode",
-    "name": "Hode",
+    "name": "荷德",
     "level": 87,
     "hp": 33500,
     "speed": 110,
@@ -4017,7 +4017,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_sandman",
-    "name": "Sandman",
+    "name": "沙人",
     "level": 87,
     "hp": 33500,
     "speed": 95,
@@ -4027,7 +4027,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_desert_wolf_alpha",
-    "name": "Desert Wolf Alpha",
+    "name": "沙漠之狼首領",
     "level": 90,
     "hp": 837500,
     "speed": 110,
@@ -4039,7 +4039,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_frilldora_king",
-    "name": "Frilldora King",
+    "name": "蜥蜴王之王",
     "level": 90,
     "hp": 1212930,
     "speed": 80,
@@ -4051,7 +4051,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_sandman_colossus",
-    "name": "Sandman Colossus",
+    "name": "巨大沙人",
     "level": 90,
     "hp": 1588361,
     "speed": 95,
@@ -4075,7 +4075,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_andre",
-    "name": "Andre",
+    "name": "安德烈",
     "level": 89,
     "hp": 36347,
     "speed": 80,
@@ -4085,7 +4085,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_deniro",
-    "name": "Deniro",
+    "name": "迪尼羅",
     "level": 89,
     "hp": 36347,
     "speed": 125,
@@ -4095,7 +4095,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_ant_egg",
-    "name": "Ant Egg",
+    "name": "螞蟻蛋",
     "level": 89,
     "hp": 36347,
     "speed": 60,
@@ -4105,7 +4105,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_vitata",
-    "name": "Vitata",
+    "name": "維塔塔",
     "level": 89,
     "hp": 36347,
     "speed": 80,
@@ -4115,7 +4115,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_giearth",
-    "name": "Giearth",
+    "name": "吉爾斯",
     "level": 89,
     "hp": 36347,
     "speed": 110,
@@ -4125,7 +4125,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_maya_purple",
-    "name": "Maya Purple",
+    "name": "紫色瑪雅",
     "level": 92,
     "hp": 908687,
     "speed": 125,
@@ -4137,7 +4137,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_soldier_ant_captain",
-    "name": "Soldier Ant Captain",
+    "name": "兵蟻隊長",
     "level": 92,
     "hp": 1316030,
     "speed": 125,
@@ -4149,7 +4149,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_ant_egg_nest",
-    "name": "Giant Egg Nest",
+    "name": "巨大蟻巢",
     "level": 92,
     "hp": 1723372,
     "speed": 60,
@@ -4173,7 +4173,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_zerom",
-    "name": "Zerom",
+    "name": "澤羅姆",
     "level": 91,
     "hp": 39437,
     "speed": 110,
@@ -4183,7 +4183,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_requiem",
-    "name": "Requiem",
+    "name": "安魂曲",
     "level": 91,
     "hp": 39437,
     "speed": 60,
@@ -4193,7 +4193,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_marduk",
-    "name": "Marduk",
+    "name": "馬爾杜克",
     "level": 91,
     "hp": 39437,
     "speed": 80,
@@ -4203,7 +4203,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_pasana",
-    "name": "Pasana",
+    "name": "帕薩納",
     "level": 91,
     "hp": 39437,
     "speed": 121,
@@ -4213,7 +4213,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_c5_isis",
-    "name": "Isis",
+    "name": "伊斯西絲",
     "level": 91,
     "hp": 39437,
     "speed": 110,
@@ -4223,7 +4223,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_c5_minorous",
-    "name": "Minorous",
+    "name": "米諾陶洛斯",
     "level": 91,
     "hp": 39437,
     "speed": 110,
@@ -4233,7 +4233,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_anubis",
-    "name": "Anubis",
+    "name": "阿努比斯",
     "level": 94,
     "hp": 985925,
     "speed": 125,
@@ -4245,7 +4245,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_c5_ancient_mummy",
-    "name": "Ancient Mummy",
+    "name": "古代木乃伊",
     "level": 94,
     "hp": 1427892,
     "speed": 118,
@@ -4257,7 +4257,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_c5_mimic",
-    "name": "Mimic",
+    "name": "擬態怪",
     "level": 94,
     "hp": 1869859,
     "speed": 125,
@@ -4293,7 +4293,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_c5_matyr",
-    "name": "Matyr",
+    "name": "馬特",
     "level": 93,
     "hp": 42789,
     "speed": 125,
@@ -4303,7 +4303,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_c5_mummy",
-    "name": "Mummy",
+    "name": "木乃伊",
     "level": 93,
     "hp": 42789,
     "speed": 80,
@@ -4313,7 +4313,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_c5_verit",
-    "name": "Verit",
+    "name": "維利特",
     "level": 93,
     "hp": 42789,
     "speed": 95,
@@ -4323,7 +4323,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_arclouze",
-    "name": "Arclouze",
+    "name": "阿庫魯茲",
     "level": 93,
     "hp": 42789,
     "speed": 125,
@@ -4333,7 +4333,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_mutant_dragonoid",
-    "name": "Mutant Dragonoid",
+    "name": "變異龍人",
     "level": 96,
     "hp": 1069729,
     "speed": 95,
@@ -4345,7 +4345,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_morocc_incarnation_1",
-    "name": "Incarnation of Morocc (Wrath)",
+    "name": "摩洛克的化身(憤怒)",
     "level": 96,
     "hp": 1549263,
     "speed": 125,
@@ -4369,7 +4369,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_morocc_incarnation_2",
-    "name": "Incarnation of Morocc (Shadow)",
+    "name": "摩洛克的化身(暗影)",
     "level": 96,
     "hp": 2508330,
     "speed": 125,
@@ -4381,7 +4381,7 @@ export const expeditionMonsters = [
   },
   {
     "id": "expedition_morocc_incarnation_3",
-    "name": "Incarnation of Morocc (Undeath)",
+    "name": "摩洛克的化身(不死)",
     "level": 96,
     "hp": 2987864,
     "speed": 125,
