@@ -320,7 +320,7 @@ export function makeHeroExpeditions(baseStages, baseMetadata, monsters) {
         mobHp:base.mobHp * (1.20 + rank * 0.16), mobDmg:base.mobDmg * (1.10 + rank * 0.12),
         waves:base.waves.map(wave => ({...wave, perSecond:wave.perSecond * (1 + rank * 0.12), maxAlive:wave.maxAlive + rank * 8}))};
       metadata.push({...stage,id, name:stage.name+'・英雄'+['',' I',' II',' III'][rank],
-        gsMin:stage.gsMin+100+rank*75, heroRequired:rank===1?stage.id:stage.id+'_hero'+(rank-1)});
+        gsMin:stage.gsMin+100+rank*75, heroRequired:rank===1?stage.id:stage.id+'_hero'+(rank-1),heroBase:stage.id,heroRank:rank});
     }
   }
   return {defs,metadata};

@@ -1,7 +1,7 @@
 import {bG as lootCardDefinitions,bg as lootEquipmentDefinitions} from './soul_linker-JI7_ZzFw-r140.js';
 import {dJ as nativeCardAnimation} from './soul_linker-JI7_ZzFw-r140.js';
 import {heroExpeditions} from './soul_linker-JI7_ZzFw-r140.js';
-import {heroKillRewards,heroEquipment,heroCardsByBoss} from './expedition-hero.js';
+import {heroKillRewards,heroEquipment,heroCardsByBoss} from './expedition-hero-r265.js';
 import {cardCombat} from './expedition-card-runtime.js';
 import {buildExpeditionBossSkills} from './expedition-bosses.js';
 import {expeditionMetadata} from './expedition-chapters.js';

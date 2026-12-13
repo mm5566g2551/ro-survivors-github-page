@@ -1,5 +1,5 @@
 import {expeditionCardEffect} from './expedition-card-runtime.js';
-import {makeHeroExpeditions, heroEquipment} from './expedition-hero.js';
+import {makeHeroExpeditions, heroEquipment} from './expedition-hero-r265.js';
 import {expeditionMetadata} from './expedition-chapters.js';
 import {expeditionLoot, expeditionCards} from './expedition-loot.js';
 import {expeditionMonsters, expeditionStages} from './expedition-chapters.js';
