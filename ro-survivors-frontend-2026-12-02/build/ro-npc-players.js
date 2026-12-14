@@ -20,7 +20,7 @@
     '格拉斯海姆', '尼芙菲姆', '天津', '吉芬尼亞', '雷神火山', '達納托斯之塔', '朱諾遺跡', '齊爾的機械工廠',
     '生體工學研究所', '研究所最深處', '索格拉特沙漠', '螞蟻地獄', '人面獅身像', '次元裂縫'];
 
-  var NPCS = [
+  var NPCS = window.__roNpcList = [
     { key: 'qing', name: '阿晴', seed: 11, pace: 21, start: 12, look: { job: 'mage', gender: 'f', hair: 3, hairColor: 2, cloth: 0, equip: { weapon: 1601 } },
       idle: ['今天運氣好像不錯～', '有人要一起打關卡嗎？', '魔力藥水快沒了，等等去補貨', '廣場的噴水池好好看喔', '我法師血很薄，拜託大家罩我一下 XD', '剛剛有人從我旁邊衝過去，嚇到'],
       prog: ['我現在在打{stage}，怪好多', '{stage}我還卡著，有人有推薦的配點嗎', '昨天終於過了{prev}，今天挑戰{stage}'],
@@ -198,7 +198,12 @@
     function maybeReply(msg) {
       if (stopped || !msg || String(msg.id).indexOf('npc:') === 0) return;
       var text = String(msg.text || ''), now = Date.now();
-      if (!text || now < replyCooldown) return;
+      if (!text) return;
+      try {
+        var ac = window.roAllyChat && window.roAllyChat(text);
+        if (ac) { timers.push(setTimeout(function () { say(ac.n, ac.text); }, 900 + Math.random() * 900)); replyCooldown = now + 3000; return; }
+      } catch (e) {}
+      if (now < replyCooldown) return;
       var seed = strHash(String(msg.id) + '|' + text) >>> 0;
       var named = NPCS.filter(function (n) { return text.indexOf(n.name) >= 0; })[0];
       var isAsk = /(機器人|AI|bot|真人|npc|假人)/i.test(text);
