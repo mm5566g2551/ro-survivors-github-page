@@ -26,6 +26,17 @@
     acolyte:   [{ unlock: 1, cd: 5,  n: 2, r: 100, m: 2.2, anim: 'cast' }, { unlock: 6, cd: 11, n: 5, r: 180, m: 3.5, anim: 'cast' }, { unlock: 14, cd: 20, n: 8, r: 240, m: 5.5, anim: 'cast' }],
     swordsman: [{ unlock: 1, cd: 4,  n: 1, r: 0,   m: 3.4, anim: 'attack' }, { unlock: 6, cd: 9, n: 6, r: 140, m: 3.8, anim: 'attack' }, { unlock: 14, cd: 16, n: 10, r: 200, m: 7, anim: 'attack' }]
   };
+  var FXK = {
+    mage: ['fire', 'blaze', 'thunder'], archer: ['wood', 'slash', 'gold'], thief: ['dark', 'venom', 'dark'],
+    acolyte: ['holy', 'holy', 'gold'], swordsman: ['slash', 'dust', 'blaze']
+  };
+  var RING = { mage: 0xff8040, archer: 0x80e060, thief: 0xb060ff, acolyte: 0xfff0a0, swordsman: 0xffd070 };
+  function fxAt(g, kind, x, y, r, quiet) {
+    try { var K = window.roAllyKit && window.roAllyKit(); if (K && K.fx) K.fx(g, kind, x, y, r, quiet); } catch (e) { window.__allyErr = e; }
+  }
+  function ringAt(g, x, y, r, color) {
+    try { var K = window.roAllyKit && window.roAllyKit(); if (K && K.ring) g.addFx(K.ring(x, y, r, color, 450)); } catch (e) { window.__allyErr = e; }
+  }
   var SLOT = [[-120, 40], [120, 40], [-70, -90], [70, -90]];
 
   function npcs() { return (window.__roNpc && window.__roNpc.npcs) || window.__roNpcList || []; }
@@ -145,7 +156,8 @@
         var H = a.hits[q]; H.t -= dt;
         if (H.t <= 0) {
           a.hits.splice(q, 1);
-          if (H.e && !H.e.dead) { try { g.damageEnemy(H.e, Math.max(1, Math.round(dmgFor(g, a, H.e) * H.m)), { src: 'ally', part: 'ally', power: 1, fromX: c.x, fromY: c.y }); } catch (er) { window.__allyErr = er; } }
+          if (H.fx && H.e) fxAt(g, H.fx.kind, H.e.x, H.e.y, H.fx.r, H.fx.q);
+          if (H.m > 0 && H.e && !H.e.dead) { try { g.damageEnemy(H.e, Math.max(1, Math.round(dmgFor(g, a, H.e) * H.m)), { src: 'ally', part: 'ally', power: 1, fromX: c.x, fromY: c.y }); } catch (er) { window.__allyErr = er; } }
         }
       }
       var used = false;
@@ -164,7 +176,11 @@
                 .sort(function (u, v) { return Math.hypot(u.x - best.x, u.y - best.y) - Math.hypot(v.x - best.x, v.y - best.y); })
                 .slice(0, sk.n - 1).forEach(function (e2) { tg.push(e2); });
             }
-            tg.forEach(function (e2, ti) { for (var hh = 0; hh < (sk.hits || 1); hh++) a.hits.push({ e: e2, t: 0.18 + ti * 0.05 + hh * 0.15, m: sk.m / (sk.hits || 1) }); });
+            var job = a.n.look.job, kind = (FXK[job] || FXK.swordsman)[k], fr = sk.r || 55;
+            ringAt(g, c.x, c.y, 50 + k * 25, RING[job] || 0xffffff);
+            if (sk.n > 1) a.hits.push({ e: best, t: 0.16, m: 0, fx: { kind: kind, r: fr, q: k === 0 } });
+            tg.forEach(function (e2, ti) {
+              if (sk.n <= 1 || ti > 0 && k === 0) a.hits.push({ e: e2, t: 0.16 + ti * 0.04, m: 0, fx: { kind: kind, r: fr > 80 ? 60 : fr, q: true } }); for (var hh = 0; hh < (sk.hits || 1); hh++) a.hits.push({ e: e2, t: 0.18 + ti * 0.05 + hh * 0.15, m: sk.m / (sk.hits || 1) }); });
             // 補師技能同時治療玩家
             if (R.heal) { try { var mhx = g.stats && g.stats.maxHp; if (mhx && g.hp > 0 && g.hp < mhx) g.hp = Math.min(mhx, g.hp + mhx * (0.05 + k * 0.04)); } catch (er) {} }
           }
@@ -174,7 +190,7 @@
         a.cd = R.cd;
         c.facingX = best.x - c.x; c.facingY = best.y - c.y;
         try { if (R.anim === 'cast') c.cast(); else c.attack(); } catch (er) {}
-        a.hits.push({ e: best, t: 0.18, m: 1 });
+        a.hits.push({ e: best, t: 0.18, m: 1, fx: { kind: (FXK[a.n.look.job] || FXK.swordsman)[0], r: 34, q: true } });
       }
       // 補師：偶爾幫玩家補血
       if (R.heal) {
