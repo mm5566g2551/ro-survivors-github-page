@@ -257,7 +257,58 @@
     }
     var iv = setInterval(function () { if (stopped) return clearInterval(iv); try { tick(); } catch (e) { console.warn('roNpc tick', e); } }, TICK);
     timers.push(iv);
-    window.__roNpc = { stop: stop, npcs: NPCS, plaza: plaza };
+    window.__roNpc = { stop: stop, npcs: NPCS, plaza: plaza, say: say, stage: function (n) { return stageIndex(n, Date.now()); }, stageName: stageName };
     tick();
+  };
+})();
+
+/* ---- 點 AI 玩家跳出的選單：查看／邀請組隊／其他 ---- */
+(function () {
+  'use strict';
+  function findNpc(peer) {
+    var R = window.__roNpc; if (!R) return null;
+    var k = String(peer.id).replace(/^npc:/, '');
+    return R.npcs.filter(function (n) { return n.key === k; })[0] || null;
+  }
+  function sys(plaza, t) { try { plaza.chat.system(t); } catch (e) {} }
+  window.roNpcMenuPost = function (el, peer, plaza) {
+    if (!el || !peer || String(peer.id).indexOf('npc:') !== 0) return;
+    var n = findNpc(peer), R = window.__roNpc;
+    if (!n) return;
+    var close = function () { try { plaza.closeMenu(); } catch (e) {} };
+    var speak = function (t) { setTimeout(function () { try { R.say(n, t); } catch (e) {} }, 900 + Math.random() * 900); };
+    var acts = {
+      '查看': function () {
+        close();
+        var st = R.stage(n), lv = Math.min(60, 8 + st * 2), L = n.look, eq = L.equip || {};
+        var gear = [];
+        if (eq.weapon) gear.push({ slot: 'weapon', itemId: eq.weapon, cards: [], quality: 0, refine: Math.min(10, Math.floor(st / 4)), affixes: [] });
+        if (eq.shield) gear.push({ slot: 'shield', itemId: eq.shield, cards: [], quality: 0, refine: 0, affixes: [] });
+        var data = { gear: gear, stats: {}, talents: {}, level: lv, jobLevel: Math.min(50, 5 + st), gs: 100 + lv * 12,
+          record: { stage: st, bestLevel: lv, wins: st * 3 + 5, runs: st * 4 + 9, totalKills: 400 + st * 650, mvps: Math.floor(st / 3), bestTime: 0, bestKills: 0 } };
+        try { window.roInspect(n.name, { job: L.job, gender: L.gender, hair: L.hair, hairColor: L.hairColor, cloth: L.cloth }, data); }
+        catch (e) { console.warn('roNpc inspect', e); sys(plaza, n.name + '：目前進度 ' + R.stageName(st)); }
+      },
+      '邀請組隊': function () {
+        close();
+        var inParty = (window.roAllyParty || []).indexOf(n.key) >= 0;
+        var r = window.roAllyChat && window.roAllyChat((inParty ? '離隊 ' : '邀請 ') + n.name);
+        if (r) { sys(plaza, inParty ? n.name + ' 已離開隊伍' : '已邀請 ' + n.name + ' 加入隊伍（AI 隊友會在關卡裡跟著你戰鬥）'); speak(r.text); }
+      },
+      '加為好友': function () { close(); sys(plaza, n.name + ' 是 AI 玩家，暫時不能加好友'); speak('好友功能我晚點再加你喔～'); },
+      '交易': function () { close(); sys(plaza, n.name + ' 是 AI 玩家，不能交易'); speak('交易我先不用了，謝謝～'); },
+      '檢舉': function () { close(); sys(plaza, n.name + ' 是 AI 玩家，不需要檢舉'); },
+      '密語': function () { close(); sys(plaza, n.name + ' 是 AI 玩家，直接在廣場頻道說話她就會回應'); speak('嗨～要聊的話直接在廣場說就好'); }
+    };
+    var SYN = { 'Inspect': '查看', 'Whisper': '密語', 'Add friend': '加為好友', 'Trade': '交易', 'Report': '檢舉', 'Invite to party': '邀請組隊' };
+    var ORDER = ['查看', '密語', '加為好友', '交易', '檢舉', '邀請組隊'];
+    var btns = el.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      (function (b, i) {
+        var t = (b.textContent || '').replace(/\s+/g, ' ').trim();
+        var key = acts[t] ? t : (SYN[t] || (btns.length === 6 ? ORDER[i] : null));
+        if (key && acts[key]) { b.disabled = false; b.onclick = acts[key]; }
+      })(btns[i], i);
+    }
   };
 })();
