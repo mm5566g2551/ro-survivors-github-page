@@ -125,24 +125,34 @@
     var P = g.player, enemies = g.enemies || [];
     st.list.forEach(function (a) {
       var c = a.c, R = a.role;
-      // 找目標：離自己（或玩家）最近的活怪
+      // 自主行動：自己找最近的怪衝過去打；沒怪時在玩家附近隨意逛，不貼著玩家
+      var dp = Math.hypot(P.x - c.x, P.y - c.y);
+      var seek = R.chase ? 800 : 650, leash = R.chase ? 1150 : 950;
       var best = null, bd = 1e9;
       for (var i = 0; i < enemies.length; i++) {
         var e = enemies[i]; if (!e || e.dead) continue;
         var d = Math.hypot(e.x - c.x, e.y - c.y);
-        if (d < bd && Math.hypot(e.x - P.x, e.y - P.y) < (R.chase || 520)) { bd = d; best = e; }
+        if (d < bd && d < seek && Math.hypot(e.x - P.x, e.y - P.y) < leash) { bd = d; best = e; }
       }
-      var s = SLOT[a.slot], hx = P.x + s[0], hy = P.y + s[1];
-      var tx = hx, ty = hy, stop = false;
-      var dp = Math.hypot(P.x - c.x, P.y - c.y);
-      if (dp > 900) { c.x = hx; c.y = hy; }
+      var rr = R.range + ((best && best.def && best.def.radius) || 14);
+      if (dp > 1700) { var s0 = SLOT[a.slot]; c.x = P.x + s0[0]; c.y = P.y + s0[1]; dp = Math.hypot(P.x - c.x, P.y - c.y); }
+      var tx = c.x, ty = c.y, stop = false, spd = 1;
       if (best) {
-        if (bd > R.range * 0.9) { tx = best.x; ty = best.y; }
-        else { stop = true; }
-      } else if (dp < R.keep * 0.8) stop = true;
+        if (bd > Math.max(R.range * 0.55, 24)) { tx = best.x; ty = best.y; } else stop = true;
+      } else if (dp > 1000) { tx = P.x; ty = P.y; spd = 1.6; }
+      else {
+        a.wt = (a.wt || 0) - dt;
+        if (!a.wp || a.wt <= 0 || Math.hypot(a.wp.x - c.x, a.wp.y - c.y) < 20) {
+          var ang = Math.random() * Math.PI * 2, rad = 160 + Math.random() * 260;
+          a.wp = { x: P.x + Math.cos(ang) * rad, y: P.y + Math.sin(ang) * rad * 0.8 };
+          a.wt = 3 + Math.random() * 3;
+        }
+        tx = a.wp.x; ty = a.wp.y; spd = 0.6;
+        if (Math.random() < 0.002) stop = true;
+      }
       var dx = tx - c.x, dy = ty - c.y, dl = Math.hypot(dx, dy) || 1, mx = 0, my = 0;
       if (!stop && dl > 12) {
-        var sp = R.speed * (dp > 380 ? 1.5 : 1) * dt;
+        var sp = R.speed * spd * dt;
         mx = dx / dl; my = dy / dl;
         var nx = c.x + mx * sp, ny = c.y + my * sp;
         if (walkable(g, nx, ny)) { c.x = nx; c.y = ny; }
@@ -161,12 +171,12 @@
         }
       }
       var used = false;
-      if (best && bd <= R.range * 1.15) {
+      if (best && bd <= rr * 1.15) {
         // 技能：由高階往低階檢查，冷卻好就放
         var SK = SKILLS[c.__job] || SKILLS[a.n.look.job] || [];
         for (var k = SK.length - 1; k >= 0 && !used; k--) {
           var sk = SK[k]; a.scd[k] = (a.scd[k] === undefined ? 0 : a.scd[k]) - dt;
-          if ((g.level || 1) >= sk.unlock && a.scd[k] <= 0 && bd <= Math.max(R.range, sk.r) * 1.15) {
+          if ((g.level || 1) >= sk.unlock && a.scd[k] <= 0 && bd <= Math.max(rr, sk.r) * 1.15) {
             a.scd[k] = sk.cd; used = true; a.cd = 0.5;
             c.facingX = best.x - c.x; c.facingY = best.y - c.y;
             try { if (sk.anim === 'cast') c.cast(); else if (sk.anim === 'rush' && c.rush) c.rush(); else c.attack(); } catch (er) {}
@@ -186,7 +196,7 @@
           }
         }
       }
-      if (!used && best && bd <= R.range && a.cd <= 0) {
+      if (!used && best && bd <= rr && a.cd <= 0) {
         a.cd = R.cd;
         c.facingX = best.x - c.x; c.facingY = best.y - c.y;
         try { if (R.anim === 'cast') c.cast(); else c.attack(); } catch (er) {}
