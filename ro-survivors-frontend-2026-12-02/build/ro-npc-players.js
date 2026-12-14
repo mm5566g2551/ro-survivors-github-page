@@ -1,0 +1,258 @@
+/* RO Survivors 私服：仿真人 AI 玩家（廣場版）
+ * 5 位常駐 AI 冒險者：在廣場走動、聊天、回應玩家、依時間推進關卡進度。
+ * 完全在每個玩家的瀏覽器內「依時間決定」：位置、台詞、進度都由 (時間, 角色種子) 的雜湊算出，
+ * 所以每台裝置看到的是同一個畫面，不需要伺服器、不花錢。
+ * 對外只有一個入口：window.roNpcAttach(plaza)（由主程式進廣場時呼叫）。
+ * 若有人直接問「你是不是 AI／機器人」，他們會老實回答。
+ */
+(function () {
+  'use strict';
+  if (window.roNpcAttach) return;
+
+  var EPOCH = Date.UTC(2026, 11, 14, 0, 0, 0);
+  var SEG = 40000;          // 每段行程 40 秒：走過去 + 停留
+  var SPEED = 62;           // 像素/秒
+  var TICK = 150;           // 位置更新間隔 (ms)
+  var AI_TAG = false;       // true 的話名字後面加 (AI)
+
+  var STAGES = ['普隆德拉原野', '普隆德拉下水道', '沉沒的船', '拜拉島', '波利森林', '波利洞窟', '普隆德拉城堡',
+    '吉芬原野', '哥布林營地', '哥布林王座', '摩洛克金字塔', '艾音貝赫礦山', '吉芬地下城', '時計塔', '深淵湖',
+    '格拉斯海姆', '尼芙菲姆', '天津', '吉芬尼亞', '雷神火山', '達納托斯之塔', '朱諾遺跡', '齊爾的機械工廠',
+    '生體工學研究所', '研究所最深處', '索格拉特沙漠', '螞蟻地獄', '人面獅身像', '次元裂縫'];
+
+  var NPCS = [
+    { key: 'qing', name: '阿晴', seed: 11, pace: 21, start: 12, look: { job: 'mage', gender: 'f', hair: 3, hairColor: 2, cloth: 0, equip: { weapon: 1601 } },
+      idle: ['今天運氣好像不錯～', '有人要一起打關卡嗎？', '魔力藥水快沒了，等等去補貨', '廣場的噴水池好好看喔', '我法師血很薄，拜託大家罩我一下 XD', '剛剛有人從我旁邊衝過去，嚇到'],
+      prog: ['我現在在打{stage}，怪好多', '{stage}我還卡著，有人有推薦的配點嗎', '昨天終於過了{prev}，今天挑戰{stage}'],
+      done: ['終於過了{stage}！！', '{stage}通關～好累但好開心'] },
+    { key: 'dong', name: '凜冬', seed: 23, pace: 26, start: 15, look: { job: 'archer', gender: 'm', hair: 5, hairColor: 1, cloth: 0, equip: { weapon: 1701 } },
+      idle: ['嗯', '看了一下攻略，還是自己摸索比較有趣', '箭要補了', '今天不想講話……騙你的', '誰有多的卡片可以換？', '站著發呆也是一種休息'],
+      prog: ['{stage}的王有點難，要走位', '我在推{stage}', '{prev}過了，{stage}還在試'],
+      done: ['{stage}過了。', '搞定{stage}，下一個'] },
+    { key: 'kuro', name: 'Kuro', seed: 37, pace: 19, start: 9, look: { job: 'thief', gender: 'm', hair: 2, hairColor: 0, cloth: 0, equip: { weapon: 1201 } },
+      idle: ['欸欸，有人看到我的錢包嗎（開玩笑）', '今天也是閒晃的一天', '誰要跟我賭一把', '我剛剛在想晚餐吃什麼', '這邊風景不錯，先蹲一下', '好無聊喔來個人聊天啦'],
+      prog: ['{stage}好玩欸，怪一直衝過來', '我剛進{stage}就被打趴 哈哈', '{prev}還行，{stage}有點硬'],
+      done: ['{stage}過關！！爽！', '耶 {stage} 拿下'] },
+    { key: 'seal', name: '小海豹', seed: 41, pace: 30, start: 6, look: { job: 'acolyte', gender: 'f', hair: 8, hairColor: 4, cloth: 0, equip: { weapon: 1501 } },
+      idle: ['大家要注意補血喔～', '我是新手，請多指教', '好想快點變強', '這裡人好多好熱鬧', '有人知道哪裡可以刷錢嗎？', '今天還沒吃東西……'],
+      prog: ['我在打{stage}，我好怕王', '{stage}終於有點起色了', '有人{stage}能帶我一起嗎？'],
+      done: ['嗚嗚終於過{stage}了！', '{stage}通過了！謝謝大家的建議'] },
+    { key: 'k', name: '老K', seed: 53, pace: 24, start: 18, look: { job: 'swordsman', gender: 'm', hair: 6, hairColor: 3, cloth: 0, equip: { weapon: 1101, shield: 2101 } },
+      idle: ['年輕人，打關卡要穩，不要貪', '我這把劍用很久了', '今天先逛逛，晚點再衝', '裝備不是越貴越好，要搭得對', '以前這裡可沒這麼多人', '各位晚安啊——現在是白天？'],
+      prog: ['{stage}我打過好幾輪了，有手感', '{prev}過了，{stage}慢慢磨', '在推{stage}，不急'],
+      done: ['{stage}穩穩過。', '又一關，{stage}收下'] }
+  ];
+
+  // ---------- 小工具 ----------
+  function hash(a, b, c) {         // 回傳 [0,1) 的確定性雜湊
+    var h = (a * 374761393 + (b | 0) * 668265263 + (c | 0) * 2147483647) | 0;
+    h = (h ^ (h >>> 13)) * 1274126177 | 0;
+    h = (h ^ (h >>> 16)) >>> 0;
+    return h / 4294967296;
+  }
+  function pick(arr, r) { return arr[Math.floor(r * arr.length) % arr.length]; }
+  function fill(s, v) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return v[k] != null ? v[k] : ''; }); }
+  function strHash(s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+
+  function stageIndex(n, t) {
+    var days = (t - EPOCH) / 86400000;
+    return Math.max(0, Math.min(STAGES.length - 1, n.start + Math.floor(days * 24 / n.pace)));
+  }
+  function stageName(i) { return STAGES[Math.max(0, Math.min(STAGES.length - 1, i))]; }
+
+  // ---------- 對話庫 ----------
+  var CONVOS = [
+    [['{a}：欸，{b}，你有看到剛剛那個超大隻的怪嗎', '{b}：有啊，我差點被踩到 哈哈'], ['{a}：今天要不要一起去打關卡？', '{b}：好啊等我補個藥', '{a}：OK 我在噴水池等你']],
+    [['{a}：你們覺得哪個職業最好玩？', '{b}：我偏心我自己的啦 XD', '{a}：笑死，每個人都這樣說']],
+    [['{a}：我剛剛撿到一張怪卡，不知道值不值錢', '{b}：拿去問問看商人們吧', '{a}：好主意']],
+    [['{a}：廣場今天人好多', '{b}：對啊，假日嘛', '{a}：我也想請假']]
+  ];
+  var GREET = ['嗨～', '哈囉！', '你好呀', '安安～', '午安', '來啦～'];
+  var PARTY_REPLY = ['等我打完這輪就可以～', '好啊，不過我手上這關還沒結束', '組隊啊……我想想，先讓我補個血', '晚點可以！你先去，我隨後跟上', '現在有點忙，等等找你'];
+  var STAGE_TALK = ['卡關的話可以換個配點試試', '王的話先觀察招式，再閃', '我也常被打趴，不要氣餒', '遇到卡關就先去打別關刷裝備吧'];
+  var THANKS = ['不客氣～', '小事啦', '互相幫忙嘛', '嘿嘿～'];
+  var AI_ANS = ['被你發現了～我是這座城的 AI 冒險者，不過我也有認真在打關卡喔', '對，我是 AI 冒險者，陪大家逛廣場、聊天用的', '是 AI 沒錯，不過聊天我是認真的'];
+  var FALLBACK = ['哈哈是喔', '真的假的', '原來如此～', '嗯嗯，我懂', '有道理欸', '哈哈哈'];
+
+  // ---------- 主體 ----------
+  window.roNpcAttach = function (plaza) {
+    try { if (window.__roNpc && window.__roNpc.stop) window.__roNpc.stop(); } catch (e) {}
+    var net = plaza && plaza.net, on = net && net.on;
+    if (!on || typeof on.join !== 'function' || !plaza.walk || typeof plaza.spot !== 'function') return;
+
+    var stopped = false, timers = [];
+    var state = {};     // key -> {x,y,f,joined}
+    var pathCache = {};
+    var lastSpoke = {}; // key -> 下一次要觸發的絕對時間點（避免補發）
+    var origChat = on.chat, origSend = net.send;
+    var replyCooldown = 0;
+
+    function id(n) { return 'npc:' + n.key; }
+    function dispName(n) { return n.name + (AI_TAG ? ' (AI)' : ''); }
+    function walkable(x, y) { try { return plaza.walk.walkable(x, y); } catch (e) { return false; } }
+
+    function segPoint(n, k) {
+      for (var t = 0; t < 10; t++) {
+        var dx = (hash(n.seed, k, t * 2) - 0.5) * 1300, dy = (hash(n.seed, k, t * 2 + 1) - 0.5) * 1000;
+        var p = plaza.spot(dx, dy);
+        if (p && walkable(p[0], p[1])) return [Math.round(p[0]), Math.round(p[1])];
+      }
+      var o = plaza.spot(0, 0); return [Math.round(o[0]), Math.round(o[1])];
+    }
+    function route(n, k) {
+      var key = n.key + ':' + k;
+      if (pathCache[key]) return pathCache[key];
+      var a = segPoint(n, k), b = segPoint(n, k + 1), pts = [a], p = null;
+      try { p = plaza.walk.pathTo(a[0], a[1], b[0], b[1]); } catch (e) {}
+      if (p && p.length) p.forEach(function (q) { pts.push([q.x, q.y]); }); else pts = [a];
+      var len = 0, legs = [];
+      for (var i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); legs.push(d); len += d; }
+      var r = { pts: pts, legs: legs, len: len };
+      var keys = Object.keys(pathCache); if (keys.length > 60) delete pathCache[keys[0]];
+      return (pathCache[key] = r);
+    }
+    function where(n, t) {
+      var k = Math.floor(t / SEG), el = (t - k * SEG) / 1000, r = route(n, k);
+      var d = Math.min(r.len, el * SPEED), x = r.pts[0][0], y = r.pts[0][1], leg = 0, acc = 0;
+      for (var i = 0; i < r.legs.length; i++) {
+        if (d <= acc + r.legs[i] || i === r.legs.length - 1) {
+          var u = r.legs[i] ? Math.min(1, (d - acc) / r.legs[i]) : 1;
+          x = r.pts[i][0] + (r.pts[i + 1][0] - r.pts[i][0]) * u; y = r.pts[i][1] + (r.pts[i + 1][1] - r.pts[i][1]) * u; leg = i; break;
+        }
+        acc += r.legs[i];
+      }
+      var f = 0;
+      if (r.pts.length > 1) { var a = r.pts[leg], b = r.pts[leg + 1]; f = Math.round(Math.atan2(b[1] - a[1], b[0] - a[0]) / (Math.PI * 2) * 256) & 0xff; }
+      return { x: Math.round(x), y: Math.round(y), f: f };
+    }
+
+    function ensureJoined(n, p) {
+      var present = plaza.others && plaza.others.has && plaza.others.has(id(n));
+      var st = state[n.key];
+      if (!present || !st || !st.joined) {
+        on.join({ id: id(n), name: dispName(n), look: n.look, x: p.x, y: p.y, f: p.f, guest: false, gm: false });
+        state[n.key] = { x: p.x, y: p.y, f: p.f, joined: true };
+        return true;
+      }
+      return false;
+    }
+
+    function say(n, text) {
+      if (stopped || !text) return;
+      try { on.chat({ id: id(n), name: dispName(n), text: String(text).slice(0, 80), ch: 'local', c: 0, gm: false }); } catch (e) {}
+    }
+
+    // ---- 台詞選擇 ----
+    function lineFor(n, t, slot, r1, r2) {
+      var si = stageIndex(n, t), kind = r1;
+      if (kind < 0.5) return pick(n.idle, r2);
+      if (kind < 0.88) return fill(pick(n.prog, r2), { stage: stageName(si), prev: stageName(si - 1) });
+      return pick(GREET, r2) + '有人要組隊打關卡嗎？';
+    }
+
+    function tick() {
+      if (stopped) return;
+      if (net.ended || (plaza.net !== net)) return stop();
+      var t = Date.now();
+      NPCS.forEach(function (n) {
+        var p = where(n, t);
+        ensureJoined(n, p);
+        var st = state[n.key];
+        if (p.x !== st.x || p.y !== st.y || p.f !== st.f) {
+          st.x = p.x; st.y = p.y; st.f = p.f;
+          try { on.moves([[id(n), p.x, p.y, p.f]]); } catch (e) {}
+        }
+        // 環境聊天：每 70~190 秒一個時段，雜湊決定這時段要不要說、說什麼、何時說
+        var slotLen = 70000 + Math.floor(hash(n.seed, 1, 99) * 120000), slot = Math.floor(t / slotLen);
+        var fire = slot * slotLen + Math.floor(hash(n.seed, slot, 3) * slotLen * 0.8);
+        if (hash(n.seed, slot, 5) < 0.65 && lastSpoke[n.key] !== slot && t >= fire && t - fire < 2000) {
+          lastSpoke[n.key] = slot;
+          say(n, lineFor(n, t, slot, hash(n.seed, slot, 7), hash(n.seed, slot, 11)));
+        } else if (t >= fire && lastSpoke[n.key] !== slot) lastSpoke[n.key] = slot;
+        // 通關播報：進度跨過整數的那一刻（只有當下在場的人看得到）
+        var si = stageIndex(n, t), ps = stageIndex(n, t - TICK - 5);
+        if (si > ps && lastSpoke[n.key + ':up'] !== si) {
+          lastSpoke[n.key + ':up'] = si;
+          say(n, fill(pick(n.done, hash(n.seed, si, 13)), { stage: stageName(si - 1) }));
+        }
+      });
+      // 兩人對話：約每 4~6 分鐘一次
+      var cl = 300000, cs = Math.floor(t / cl), cfire = cs * cl + Math.floor(hash(97, cs, 1) * cl * 0.7);
+      if (lastSpoke.convo !== cs && t >= cfire) {
+        lastSpoke.convo = cs;
+        if (t - cfire < 2000 && hash(97, cs, 2) < 0.8) {
+          var ai = Math.floor(hash(97, cs, 3) * NPCS.length), bi = (ai + 1 + Math.floor(hash(97, cs, 4) * (NPCS.length - 1))) % NPCS.length;
+          var tpl = pick(CONVOS, hash(97, cs, 5)), lines = pick(tpl, hash(97, cs, 6));
+          lines.forEach(function (ln, i) {
+            timers.push(setTimeout(function () {
+              var sp = (i % 2 === 0) ? NPCS[ai] : NPCS[bi];
+              var txt = fill(ln, { a: NPCS[ai].name, b: NPCS[bi].name }).replace(/^[^：]*：/, '');
+              say(sp, txt);
+            }, i * 4500));
+          });
+        }
+      }
+    }
+
+    // ---- 玩家說話 → AI 回話（每台裝置依同一個雜湊挑回覆，所以大家看到的一樣）----
+    function maybeReply(msg) {
+      if (stopped || !msg || String(msg.id).indexOf('npc:') === 0) return;
+      var text = String(msg.text || ''), now = Date.now();
+      if (!text || now < replyCooldown) return;
+      var seed = strHash(String(msg.id) + '|' + text) >>> 0;
+      var named = NPCS.filter(function (n) { return text.indexOf(n.name) >= 0; })[0];
+      var isAsk = /(機器人|AI|bot|真人|npc|假人)/i.test(text);
+      var hello = /(你好|哈囉|嗨|安安|hello|hi\b)/i.test(text);
+      var party = /(組隊|揪|有人.*(打|一起)|一起.*打|party)/i.test(text);
+      var stage = /(關|卡住|打不過|王|boss|mvp)/i.test(text);
+      var thanks = /(謝|感恩|thx|thanks)/i.test(text);
+      if (!named && !isAsk && !hello && !party && !stage && !thanks && hash(seed, 1, 1) > 0.18) return;
+      var n = named || NPCS[Math.floor(hash(seed, 2, 2) * NPCS.length)];
+      var out;
+      if (isAsk) out = pick(AI_ANS, hash(seed, 3, 3));
+      else if (party) out = pick(PARTY_REPLY, hash(seed, 3, 3));
+      else if (hello) out = pick(GREET, hash(seed, 3, 3));
+      else if (stage) out = pick(STAGE_TALK, hash(seed, 3, 3));
+      else if (thanks) out = pick(THANKS, hash(seed, 3, 3));
+      else out = pick(FALLBACK, hash(seed, 3, 3));
+      replyCooldown = now + 6000;
+      timers.push(setTimeout(function () { say(n, out); }, 1500 + Math.floor(hash(seed, 4, 4) * 2500)));
+    }
+    on.chat = function (m) { var r = origChat.apply(this, arguments); try { maybeReply(m); } catch (e) {} return r; };
+
+    // ---- 對 AI 的私訊／邀請 ----
+    net.send = function (msg) {
+      try {
+        var hit = null;
+        if (msg && typeof msg === 'object') {
+          Object.keys(msg).forEach(function (k) {
+            var v = msg[k];
+            NPCS.forEach(function (n) { if (v === id(n) || (typeof v === 'string' && v === n.name)) hit = n; });
+          });
+        }
+        if (hit) {
+          var t = msg.t, reply;
+          if (t === 'whisper') reply = pick(['嗨～我在廣場，要聊的話直接在這裡說就好', '收到～等等回你', '怎麼啦？'], Math.random());
+          else if (/party/i.test(String(t))) reply = '我現在手上有事，等等再說喔～';
+          else if (/trade/i.test(String(t))) reply = '交易我先不用了，謝謝～';
+          else if (/friend/i.test(String(t))) reply = '好友功能我晚點再加你喔～';
+          else reply = '我這邊先忙一下～';
+          timers.push(setTimeout(function () { say(hit, reply); }, 1200 + Math.random() * 1500));
+          return true;
+        }
+      } catch (e) {}
+      return origSend.apply(this, arguments);
+    };
+
+    function stop() {
+      if (stopped) return; stopped = true;
+      timers.forEach(clearTimeout);
+      try { on.chat = origChat; net.send = origSend; } catch (e) {}
+      NPCS.forEach(function (n) { try { if (plaza.others && plaza.others.has(id(n))) on.leave(id(n)); } catch (e) {} });
+    }
+    var iv = setInterval(function () { if (stopped) return clearInterval(iv); try { tick(); } catch (e) { console.warn('roNpc tick', e); } }, TICK);
+    timers.push(iv);
+    window.__roNpc = { stop: stop, npcs: NPCS, plaza: plaza };
+    tick();
+  };
+})();
