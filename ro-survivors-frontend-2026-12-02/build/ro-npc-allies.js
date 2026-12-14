@@ -1,6 +1,7 @@
 /* RO Survivors 私服：AI 隊友（關卡版）
  * 在廣場對話框打「邀請 阿晴」「阿晴 組隊」之類的話，就能把 AI 玩家加進隊伍（最多 4 位）；
  * 打「阿晴 離隊」「全部離隊」移除。進入任何關卡時，隊裡的 AI 會出現在你身邊，跟著你、自動攻擊附近的怪。
+ * 隊伍只維持一次關卡：進關卡時 AI 入場並解散名單，結束或退出後需重新邀請。
  * 純單機行為：AI 隊友不會受傷、不會搶掉落／經驗，也不會影響存檔或其他玩家。
  * 由主程式在每個關卡畫面更新時呼叫 window.roAllyFrame(game, dt, mode)。
  */
@@ -16,6 +17,14 @@
     thief:     { range: 62,  cd: 0.55, mult: 0.85, speed: 235, keep: 90,  anim: 'attack', chase: 420 },
     acolyte:   { range: 230, cd: 1.4,  mult: 0.6,  speed: 170, keep: 110, anim: 'cast', heal: true },
     swordsman: { range: 72,  cd: 0.8,  mult: 1.5,  speed: 200, keep: 100, anim: 'attack', chase: 380 }
+  };
+  // 技能：unlock=需要的玩家等級；cd 秒；n=最多打幾隻；r=範圍半徑；m=傷害倍率
+  var SKILLS = {
+    mage:      [{ unlock: 1, cd: 5,  n: 3, r: 110, m: 2.6, anim: 'cast' }, { unlock: 6, cd: 12, n: 6, r: 200, m: 4.5, anim: 'cast' }, { unlock: 14, cd: 20, n: 10, r: 280, m: 8, anim: 'cast' }],
+    archer:    [{ unlock: 1, cd: 3.5, n: 1, r: 0,   m: 2.8, anim: 'attack', hits: 2 }, { unlock: 6, cd: 10, n: 5, r: 160, m: 3.5, anim: 'attack' }, { unlock: 14, cd: 18, n: 8, r: 240, m: 6, anim: 'attack', hits: 2 }],
+    thief:     [{ unlock: 1, cd: 4,  n: 1, r: 0,   m: 3.2, anim: 'rush', hits: 2 }, { unlock: 6, cd: 9, n: 3, r: 110, m: 3.6, anim: 'rush' }, { unlock: 14, cd: 16, n: 6, r: 160, m: 6.5, anim: 'rush', hits: 2 }],
+    acolyte:   [{ unlock: 1, cd: 5,  n: 2, r: 100, m: 2.2, anim: 'cast' }, { unlock: 6, cd: 11, n: 5, r: 180, m: 3.5, anim: 'cast' }, { unlock: 14, cd: 20, n: 8, r: 240, m: 5.5, anim: 'cast' }],
+    swordsman: [{ unlock: 1, cd: 4,  n: 1, r: 0,   m: 3.4, anim: 'attack' }, { unlock: 6, cd: 9, n: 6, r: 140, m: 3.8, anim: 'attack' }, { unlock: 14, cd: 16, n: 10, r: 200, m: 7, anim: 'attack' }]
   };
   var SLOT = [[-120, 40], [120, 40], [-70, -90], [70, -90]];
 
@@ -56,6 +65,8 @@
     var K = window.roAllyKit && window.roAllyKit();
     if (!K) { st.dead = true; return; }
     var keys = window.roAllyParty.slice(0, MAX);
+    // 隊伍只管這一次關卡：開打後立刻解散名單，關卡結束／退出後要重新邀請
+    window.roAllyParty = []; save([]);
     keys.forEach(function (key, i) {
       var n = npcs().filter(function (x) { return x.key === key; })[0];
       if (!n) return;
@@ -67,7 +78,7 @@
         c.x = g.player.x + s[0]; c.y = g.player.y + s[1];
         c.view.x = c.x; c.view.y = c.y;
         g.entityLayer.addChild(c.view);
-        st.list.push({ c: c, n: n, role: ROLE[look.job] || ROLE.swordsman, slot: i % SLOT.length, cd: 0.5 + i * 0.2, pending: 0, hit: null, heal: 3 });
+        st.list.push({ c: c, n: n, role: ROLE[look.job] || ROLE.swordsman, slot: i % SLOT.length, cd: 0.5 + i * 0.2, pending: 0, hit: null, hits: [], scd: [2 + i, 5 + i, 9 + i], heal: 3 });
       }).catch(function (e) { window.__allyErr = e; });
     });
   }
@@ -79,7 +90,7 @@
 
   function dmgFor(g, a, e) {
     var lvl = g.level || 1;
-    var base = (5 + lvl * 2.2) * a.role.mult;
+    var base = (5 + lvl * 3.2) * a.role.mult * (1 + Math.min(lvl, 30) * 0.04);
     var mh = e.maxHp || 30;
     if (mh > 1500) base = Math.max(base, mh * 0.0025 * a.role.mult);
     return Math.max(1, Math.round(base));
@@ -130,12 +141,40 @@
       }
       // 攻擊
       a.cd -= dt;
-      if (a.hit) { a.hit.t -= dt; if (a.hit.t <= 0) { var h = a.hit; a.hit = null; if (h.e && !h.e.dead) { try { g.damageEnemy(h.e, dmgFor(g, a, h.e), { src: 'ally', part: 'ally', power: 1, fromX: c.x, fromY: c.y }); } catch (er) { window.__allyErr = er; } } } }
-      if (best && bd <= R.range && a.cd <= 0 && !a.hit) {
+      for (var q = a.hits.length - 1; q >= 0; q--) {
+        var H = a.hits[q]; H.t -= dt;
+        if (H.t <= 0) {
+          a.hits.splice(q, 1);
+          if (H.e && !H.e.dead) { try { g.damageEnemy(H.e, Math.max(1, Math.round(dmgFor(g, a, H.e) * H.m)), { src: 'ally', part: 'ally', power: 1, fromX: c.x, fromY: c.y }); } catch (er) { window.__allyErr = er; } }
+        }
+      }
+      var used = false;
+      if (best && bd <= R.range * 1.15) {
+        // 技能：由高階往低階檢查，冷卻好就放
+        var SK = SKILLS[c.__job] || SKILLS[a.n.look.job] || [];
+        for (var k = SK.length - 1; k >= 0 && !used; k--) {
+          var sk = SK[k]; a.scd[k] = (a.scd[k] === undefined ? 0 : a.scd[k]) - dt;
+          if ((g.level || 1) >= sk.unlock && a.scd[k] <= 0 && bd <= Math.max(R.range, sk.r) * 1.15) {
+            a.scd[k] = sk.cd; used = true; a.cd = 0.5;
+            c.facingX = best.x - c.x; c.facingY = best.y - c.y;
+            try { if (sk.anim === 'cast') c.cast(); else if (sk.anim === 'rush' && c.rush) c.rush(); else c.attack(); } catch (er) {}
+            var tg = [best];
+            if (sk.n > 1) {
+              enemies.slice().filter(function (e2) { return e2 && !e2.dead && e2 !== best && Math.hypot(e2.x - best.x, e2.y - best.y) <= sk.r; })
+                .sort(function (u, v) { return Math.hypot(u.x - best.x, u.y - best.y) - Math.hypot(v.x - best.x, v.y - best.y); })
+                .slice(0, sk.n - 1).forEach(function (e2) { tg.push(e2); });
+            }
+            tg.forEach(function (e2, ti) { for (var hh = 0; hh < (sk.hits || 1); hh++) a.hits.push({ e: e2, t: 0.18 + ti * 0.05 + hh * 0.15, m: sk.m / (sk.hits || 1) }); });
+            // 補師技能同時治療玩家
+            if (R.heal) { try { var mhx = g.stats && g.stats.maxHp; if (mhx && g.hp > 0 && g.hp < mhx) g.hp = Math.min(mhx, g.hp + mhx * (0.05 + k * 0.04)); } catch (er) {} }
+          }
+        }
+      }
+      if (!used && best && bd <= R.range && a.cd <= 0) {
         a.cd = R.cd;
         c.facingX = best.x - c.x; c.facingY = best.y - c.y;
         try { if (R.anim === 'cast') c.cast(); else c.attack(); } catch (er) {}
-        a.hit = { e: best, t: 0.18 };
+        a.hits.push({ e: best, t: 0.18, m: 1 });
       }
       // 補師：偶爾幫玩家補血
       if (R.heal) {
