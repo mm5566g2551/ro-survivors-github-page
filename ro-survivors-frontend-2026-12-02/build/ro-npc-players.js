@@ -139,7 +139,10 @@
 
     function say(n, text) {
       if (stopped || !text || window.roSouth) return;
-      try { on.chat({ id: id(n), name: dispName(n), text: String(text).slice(0, 80), ch: 'local', c: 0, gm: false }); } catch (e) {}
+      // 只顯示角色頭上的泡泡，不寫進頻道聊天紀錄：呼叫期間暫時把紀錄的 add 換成空函式
+      var ch = plaza.chat, own = ch && Object.prototype.hasOwnProperty.call(ch, 'add'), orig = ch && ch.add;
+      try { if (ch) ch.add = function () {}; on.chat({ id: id(n), name: dispName(n), text: String(text).slice(0, 80), ch: 'local', c: 0, gm: false }); } catch (e) {}
+      finally { if (ch) { if (own) ch.add = orig; else delete ch.add; } }
     }
 
     // ---- 台詞選擇 ----
