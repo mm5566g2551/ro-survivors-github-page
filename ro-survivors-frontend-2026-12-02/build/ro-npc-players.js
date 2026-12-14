@@ -138,7 +138,7 @@
     }
 
     function say(n, text) {
-      if (stopped || !text) return;
+      if (stopped || !text || window.roSouth) return;
       try { on.chat({ id: id(n), name: dispName(n), text: String(text).slice(0, 80), ch: 'local', c: 0, gm: false }); } catch (e) {}
     }
 
@@ -152,6 +152,7 @@
 
     function tick() {
       if (stopped) return;
+      if (window.roSouth) return;
       if (net.ended || (plaza.net !== net)) return stop();
       var t = Date.now();
       NPCS.forEach(function (n) {
