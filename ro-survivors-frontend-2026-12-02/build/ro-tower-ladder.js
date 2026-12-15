@@ -6,6 +6,7 @@ window.roTowerLadder=async(season,job)=>{
   if(error)throw error;
   return data;
 };
+window.roTowerStart=async(id)=>{try{const db=await cli();await db.rpc('ro_tower_start',{p_char_id:String(id)})}catch(err){console.warn('[tower start]',err&&err.message)}};
 window.roTowerSubmit=async(ch,e,job,wave)=>{
   try{
     const score=Math.floor(Number(e&&e.score)||0);
