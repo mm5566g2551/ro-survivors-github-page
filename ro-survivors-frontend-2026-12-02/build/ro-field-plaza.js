@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   window.roPlazaMobs = true;
-  var AGGRO = 260, ACTIVE = 1500, LEASH = 900, TA = 32;
+  var AGGRO = 260, ACTIVE = 2200, LEASH = 900, TA = 32, DESPAWN = 3400;
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
@@ -21,6 +21,65 @@
       '#pm-hud .x i{background:#60a5fa}#pm-dead{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:40;font:bold 22px sans-serif;color:#fff;text-shadow:0 0 6px #000;pointer-events:none}';
     document.head.appendChild(st);
   })();
+
+
+  // ---- 同圖連線：每張圖一個頻道；id 最小的玩家當「主機」負責模擬怪物，其他人收快照並回報攻擊 ----
+  function openNet(map) {
+    var net = { me: null, peers: {}, h: {}, ch: null, bc: null, closed: false };
+    net.on = function (ev, fn) { net.h[ev] = fn; };
+    net.send = function () {};
+    function dispatch(ev, p) { if (net.closed || !p) return; var f = net.h[ev]; if (f) { try { f(p); } catch (e) { window.__pmErr = e; } } }
+    net.close = function () {
+      net.closed = true;
+      try { if (net.bc) net.bc.close(); } catch (e) {}
+      try { if (net.ch && net.db) net.db.removeChannel(net.ch); } catch (e) {}
+    };
+    if (window.roPmTestBC) {
+      net.me = String(window.roPmTestBC);
+      net.bc = new BroadcastChannel('pm-' + map);
+      net.send = function (ev, p) { try { net.bc.postMessage({ ev: ev, p: p }); } catch (e) {} };
+      net.bc.onmessage = function (m) { if (m.data && m.data.p && m.data.p.id !== net.me) dispatch(m.data.ev, m.data.p); };
+      return net;
+    }
+    (async function () {
+      try {
+        var cli = window.roPlazaClient && await window.roPlazaClient();
+        if (net.closed || !cli || !cli.user) return;
+        net.db = cli.db;
+        var c = cli.db.channel('ro-fmob-v1-' + map, { config: { broadcast: { self: false } } });
+        ['p', 'mob', 'hit', 'die', 'hurt'].forEach(function (ev) {
+          c.on('broadcast', { event: ev }, function (m) { var d = m && m.payload; if (d && d.id !== net.me) dispatch(ev, d); });
+        });
+        net.ch = c; c.subscribe(function (st) {
+          if (st === 'SUBSCRIBED') {
+            net.me = cli.user.id;
+            net.send = function (ev, p) { try { c.send({ type: 'broadcast', event: ev, payload: p }); } catch (e) {} };
+          }
+        });
+      } catch (e) { console.warn('plaza-mob net', e); }
+    })();
+    return net;
+  }
+  function myId() { return S.net.me || 'local'; }
+  function freshPeers() {
+    var now = performance.now(), out = [];
+    Object.keys(S.net.peers).forEach(function (id) { var p = S.net.peers[id]; if (now - p.at < 3500) out.push(p); else delete S.net.peers[id]; });
+    return out;
+  }
+  function wireNet() {
+    var n = S.net;
+    n.on('p', function (d) { var p = n.peers[d.id] || (n.peers[d.id] = { id: d.id }); p.x = d.x; p.y = d.y; p.at = performance.now(); });
+    n.on('mob', function (d) { if (d.id !== S.hostId) return; S.lastSnap = performance.now(); applySnap(d.m); });
+    n.on('hit', function (d) {
+      if (S.hostId !== myId()) return;
+      for (var i = 0; i < S.mobs.length; i++) if (S.mobs[i].mid === d.mid && S.mobs[i].st !== 'dead') { dmgMob(S.mobs[i], d.dmg, false, d.id, true); break; }
+    });
+    n.on('hurt', function (d) { if (d.to === myId() && S.hp > 0) hurtPlayerD(d.d); });
+    n.on('die', function (d) {
+      var m = S.byId[d.mid]; if (m && m.st !== 'dead') killLocal(m);
+      if (d.by && d.by.indexOf(myId()) >= 0 && S.hostId !== myId()) award(window.roMobTbl[d.key] || (m && m.def), d.x, d.y);
+    });
+  }
 
   function getChar(pl) {
     try {
@@ -55,7 +114,7 @@
     hud.innerHTML = '<div class="n"></div><div class="b"><i></i></div><div class="b x"><i></i></div>';
     document.body.appendChild(hud);
     var maxHp = calcMaxHp(pl, c);
-    return { pl: pl, map: map, H: H, W: W, slots: slots, mobs: [], c: c, hud: hud, hp: maxHp, maxHp: maxHp, atkAt: 0, hurtAt: 0, deadAt: 0, pend: { b: 0, j: 0, k: 0 }, kills: 0, t: 0, regen: 0 };
+    return { pl: pl, map: map, H: H, W: W, slots: slots, mobs: [], c: c, hud: hud, hp: maxHp, maxHp: maxHp, atkAt: 0, hurtAt: 0, deadAt: 0, pend: { b: 0, j: 0, k: 0 }, kills: 0, t: 0, regen: 0, net: openNet(map), hostId: null, snapAt: 0, sendAt: 0, byId: {}, lastSnap: 0 };
   }
 
   function calcMaxHp(pl, c) {
@@ -68,6 +127,7 @@
     flush(true);
     S.mobs.forEach(function (m) { killView(m); });
     S.mobs = [];
+    try { S.net.close(); } catch (e) {}
     try { S.hud.remove(); } catch (e) {}
     var d = document.getElementById('pm-dead'); if (d) d.remove();
     S = null;
@@ -93,17 +153,17 @@
     return null;
   }
 
-  function spawn(slot) {
-    var L = window.roLib, def = window.roMobTbl[slot.key];
-    if (!def || !L.lib.sheetInfo(slot.key)) return null;
+  function spawn(key, x, y, mid) {
+    var L = window.roLib, def = window.roMobTbl[key];
+    if (!def || !L.lib.sheetInfo(key)) return null;
     var e;
-    try { e = new L.Enemy(def, slot.home.x, slot.home.y, 1, false); } catch (er) { window.__pmErr = er; return null; }
+    try { e = new L.Enemy(def, x, y, 1, false); } catch (er) { window.__pmErr = er; return null; }
     try { e.setState('move'); } catch (er) {}
     S.pl.entityLayer.addChild(e.view);
     var bar = document.createElement('div'); bar.className = 'pm-bar'; bar.innerHTML = '<i style="width:100%"></i>'; bar.style.display = 'none';
     document.getElementById('lobby-labels').appendChild(bar);
-    var m = { e: e, def: def, slot: slot, bar: bar, st: 'idle', cd: 0, atkT: 0, hitDone: true, deadT: 0, hx: slot.home.x, hy: slot.home.y, dmgAt: 0 };
-    S.mobs.push(m);
+    var m = { e: e, def: def, mid: mid, bar: bar, st: 'idle', cd: 0, atkT: 0, hitDone: true, deadT: 0, hx: x, hy: y, wt: 1 + Math.random() * 3, wx: 0, wy: 0, walking: false, by: {}, tx: x, ty: y, code: 0, seen: performance.now() };
+    S.mobs.push(m); S.byId[mid] = m;
     return m;
   }
 
@@ -137,39 +197,38 @@
     } catch (e) { window.__pmErr = e; }
   }
 
-  function playerMoving(pl) {
-    if (pl.movePath && pl.movePath.length) return true;
-    if (pl.touchMove && (pl.touchMove.x || pl.touchMove.y)) return true;
-    var k = pl.keys; if (k && k.size) { var a = ['a', 'd', 'w', 's', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown']; for (var i = 0; i < a.length; i++) if (k.has(a[i])) return true; }
-    return false;
+  function award(def, x, y) {
+    if (!def || !S) return;
+    var b = Math.max(1, def.exp * 3), j = Math.max(1, def.exp * 2);
+    S.pend.b += b; S.pend.j += j; S.pend.k++; S.kills++;
+    floatText(x, y, '+' + b + ' EXP', 'exp');
   }
 
-  function dist(a, b, c, d) { return Math.hypot(a - c, b - d); }
-
-  function dmgMob(m, dmg, crit) {
+  function dmgMob(m, dmg, crit, by, silent) {
     var e = m.e;
     e.hp = Math.max(0, e.hp - dmg);
     m.dmgAt = performance.now();
-    floatText(e.x, e.y, String(dmg), crit ? 'crit' : '');
-    if (m.st === 'idle') m.st = 'chase';
-    try { e.setState('flinch'); m.flinchT = 0.25; } catch (er) {}
-    if (e.hp <= 0) mobDie(m);
+    if (by) m.by[by] = 1;
+    if (!silent) floatText(e.x, e.y, String(dmg), crit ? 'crit' : '');
+    if (m.st === 'idle' || m.st === 'return') m.st = 'chase';
+    if (S.hostId === myId()) { try { e.setState('flinch'); m.flinchT = 0.25; } catch (er) {} if (e.hp <= 0) mobDie(m); }
   }
 
-  function mobDie(m) {
-    m.st = 'dead'; m.deadT = 0;
+  function killLocal(m) {
+    m.st = 'dead'; m.deadT = 0; m.e.hp = 0;
     try { m.e.setState('dead'); } catch (er) {}
-    var def = m.def, c = S.c;
-    var lv = (c && c.level) || 1;
-    var b = Math.max(1, def.exp * 3), j = Math.max(1, def.exp * 2);
-    S.pend.b += b; S.pend.j += j; S.pend.k++; S.kills++;
-    floatText(m.e.x, m.e.y, '+' + b + ' EXP', 'exp');
-    m.slot.m = null; m.slot.at = S.t + m.slot.rs;
     if (m.bar) m.bar.style.display = 'none';
   }
 
-  function hurtPlayer(m) {
-    var d = Math.max(1, Math.round(m.def.damage * (0.85 + Math.random() * 0.3)));
+  function mobDie(m) {
+    killLocal(m);
+    var by = Object.keys(m.by); if (!by.length) by = [myId()];
+    var sl = S.slots[m.mid]; if (sl) { sl.m = null; sl.at = S.t + sl.rs; }
+    if (by.indexOf(myId()) >= 0) award(m.def, m.e.x, m.e.y);
+    S.net.send('die', { id: myId(), mid: m.mid, by: by, key: m.def.id, x: Math.round(m.e.x), y: Math.round(m.e.y) });
+  }
+
+  function hurtPlayerD(d) {
     S.hp -= d; S.hurtAt = S.t;
     floatText(S.pl.player.x, S.pl.player.y, String(d), 'me');
     if (S.hp <= 0) playerDie();
@@ -188,6 +247,33 @@
     }, 2600);
   }
 
+  // 客戶端：套用主機送來的怪物快照 [mid,x,y,hp,maxHp,code,fx,fy]
+  function applySnap(list) {
+    var now = performance.now(), L = window.roLib;
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i], m = S.byId[r[0]];
+      if (!m) {
+        var sl = S.slots[r[0]]; if (!sl || !L.lib.sheetInfo(sl.key)) continue;
+        m = spawn(sl.key, r[1], r[2], r[0]); if (!m) continue;
+        m.e.x = r[1]; m.e.y = r[2];
+      }
+      if (m.st === 'dead') continue;
+      m.tx = r[1]; m.ty = r[2]; m.e.hp = r[3]; m.e.maxHp = r[4]; m.seen = now; m.fx = r[6]; m.fy = r[7];
+      if (r[5] === 2 && m.code !== 2) { try { m.e.setState('attack'); } catch (er) {} }
+      else if (r[5] !== 2 && m.code === 2) { try { m.e.setState('move'); } catch (er) {} }
+      m.code = r[5];
+    }
+  }
+
+  function dist(a, b, c, d) { return Math.hypot(a - c, b - d); }
+
+  function playerMoving(pl) {
+    if (pl.movePath && pl.movePath.length) return true;
+    if (pl.touchMove && (pl.touchMove.x || pl.touchMove.y)) return true;
+    var k = pl.keys; if (k && k.size) { var a = ['a', 'd', 'w', 's', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown']; for (var i = 0; i < a.length; i++) if (k.has(a[i])) return true; }
+    return false;
+  }
+
   function frame() {
     requestAnimationFrame(frame);
     var now = performance.now(), dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
@@ -195,103 +281,162 @@
     var map = window.roFieldMap || 'prt_fild08';
     var ok = !!(window.roSouth && pl && pl.player && pl.walk && pl.walk.w > 200 && !(window.roGame && window.roGame()) && window.roFieldSP && window.roFieldSP[map] && window.roFieldSP[map].length);
     if (!ok || (S && (S.pl !== pl || S.map !== map))) { if (S) teardown(); if (!ok) return; }
-    if (!S) { S = setup(pl, map); if (!S) return; }
+    if (!S) { S = setup(pl, map); if (!S) return; wireNet(); }
     try { step(dt); } catch (e) { window.__pmErr = e; }
   }
 
-  function step(dt) {
-    var s = S, pl = s.pl, P = pl.player, L = window.roLib;
-    if (!s.c) s.c = getChar(pl);
-    s.t += dt;
-    var c = s.c, lv = (c && c.level) || 1;
-    var dead = s.hp <= 0;
+  function moveMob(mo, tx, ty, sp, dt) {
+    var e = mo.e, d = dist(e.x, e.y, tx, ty); if (d < 1) return 0;
+    var k = Math.min(d, sp * dt), r = S.pl.walk.resolve(e.x, e.y, e.x + (tx - e.x) / d * k, e.y + (ty - e.y) / d * k);
+    var moved = dist(e.x, e.y, r[0], r[1]); e.x = r[0]; e.y = r[1];
+    e.face(tx - e.x, ty - e.y);
+    return moved;
+  }
 
-    // --- 玩家 HUD ---
-    var n = s.hud.firstChild; n.textContent = (pl.nameLabel ? pl.nameLabel.textContent : '') + '  Lv.' + lv + '  HP ' + Math.max(0, Math.ceil(s.hp)) + '/' + s.maxHp;
-    s.hud.children[1].firstChild.style.width = Math.max(0, s.hp / s.maxHp * 100) + '%';
-    s.hud.children[2].style.display = 'none';
-
-    // --- 回血（脫戰 5 秒後） ---
-    if (!dead && s.t - s.hurtAt > 5 && s.hp < s.maxHp) s.hp = Math.min(s.maxHp, s.hp + s.maxHp * 0.02 * dt);
-
-    // --- 重生/生成 ---
+  function hostSim(dt, targets) {
+    var s = S, pl = s.pl, L = window.roLib, P = pl.player, dead = s.hp <= 0;
+    // 生成：任何玩家附近
     var spawned = 0;
     for (var i = 0; i < s.slots.length; i++) {
       var sl = s.slots[i];
       if (sl.m) {
-        if (!sl.m.e.removed && sl.m.st !== 'dead' && sl.m.st === 'idle' && dist(sl.m.e.x, sl.m.e.y, P.x, P.y) > ACTIVE * 1.5) { killView(sl.m); s.mobs.splice(s.mobs.indexOf(sl.m), 1); sl.m = null; sl.at = s.t; }
+        if (sl.m.st === 'idle') {
+          var near = false; for (var t = 0; t < targets.length; t++) if (dist(sl.m.e.x, sl.m.e.y, targets[t].x, targets[t].y) < DESPAWN) near = true;
+          if (!near) { killView(sl.m); s.mobs.splice(s.mobs.indexOf(sl.m), 1); delete s.byId[i]; sl.m = null; sl.at = s.t; }
+        }
         continue;
       }
-      if (s.t < sl.at || spawned >= 4) continue;
+      if (s.t < sl.at || spawned >= 6) continue;
       if (!sl.home) { if (sl.tries > 6) continue; sl.tries++; sl.home = home(s, sl); if (!sl.home) continue; }
-      if (dist(sl.home.x, sl.home.y, P.x, P.y) > ACTIVE) continue;
-      if (!L.lib.sheetInfo(sl.key)) continue;
-      var m = spawn(sl);
+      var inr = false; for (var t2 = 0; t2 < targets.length; t2++) if (dist(sl.home.x, sl.home.y, targets[t2].x, targets[t2].y) < ACTIVE) inr = true;
+      if (!inr || !L.lib.sheetInfo(sl.key)) continue;
+      var m = spawn(sl.key, sl.home.x, sl.home.y, i);
       if (m) { sl.m = m; spawned++; } else sl.at = s.t + 3;
     }
-
-    // --- 怪物 AI ---
-    var alive = [];
+    // AI
     for (var j = s.mobs.length - 1; j >= 0; j--) {
       var mo = s.mobs[j], e = mo.e, def = mo.def;
+      if (mo.st === 'dead') continue;
+      var tg = null, td = 1e9;
+      for (var q = 0; q < targets.length; q++) { var dd = dist(e.x, e.y, targets[q].x, targets[q].y); if (dd < td) { td = dd; tg = targets[q]; } }
+      if (mo.st === 'idle' && tg && td < AGGRO) mo.st = 'chase';
+      var reach = def.ranged ? 240 : (def.radius || 14) + 34;
+      var walking = false;
+      if (mo.flinchT > 0) { mo.flinchT -= dt; if (mo.flinchT <= 0) { try { e.setState('move'); } catch (er) {} } }
+      else if (mo.st === 'chase') {
+        if (!tg || td > LEASH) { mo.st = 'return'; }
+        else {
+          if (mo.cd > 0) mo.cd -= dt;
+          if (td <= reach) {
+            e.face(tg.x - e.x, tg.y - e.y);
+            if (mo.cd <= 0 && mo.atkT <= 0) { mo.atkT = 0.7; mo.hitDone = false; mo.cd = 1.5; try { e.setState('attack'); } catch (er) {} }
+          } else if (mo.atkT <= 0) { walking = moveMob(mo, tg.x, tg.y, (def.speed || 70), dt) > 0.01; }
+          if (mo.atkT > 0) {
+            mo.atkT -= dt;
+            if (!mo.hitDone && mo.atkT <= 0.35) {
+              mo.hitDone = true;
+              if (dist(e.x, e.y, tg.x, tg.y) <= reach * 1.5) {
+                var dm = Math.max(1, Math.round(def.damage * (0.85 + Math.random() * 0.3)));
+                if (tg.self) { if (!dead) hurtPlayerD(dm); } else s.net.send('hurt', { id: myId(), to: tg.id, d: dm });
+              }
+            }
+            if (mo.atkT <= 0) { try { e.setState('move'); } catch (er) {} }
+          }
+        }
+      }
+      if (mo.st === 'return') {
+        var hd = dist(e.x, e.y, mo.hx, mo.hy);
+        if (hd < 8) { mo.st = 'idle'; e.hp = e.maxHp; } else walking = moveMob(mo, mo.hx, mo.hy, (def.speed || 70) * 1.6, dt) > 0.01;
+        if (tg && td < AGGRO * 0.7) mo.st = 'chase';
+      } else if (mo.st === 'idle') {
+        // 自己閒逛
+        if (mo.walking && mo.wx !== undefined) {
+          var w = moveMob(mo, mo.wx, mo.wy, (def.speed || 70) * 0.5, dt);
+          walking = w > 0.01;
+          if (!walking || dist(e.x, e.y, mo.wx, mo.wy) < 6) { mo.walking = false; mo.wt = 2 + Math.random() * 5; }
+        } else {
+          mo.wt -= dt;
+          if (mo.wt <= 0) { var a = Math.random() * 6.283, rr = 40 + Math.random() * 120; mo.wx = mo.hx + Math.cos(a) * rr; mo.wy = mo.hy + Math.sin(a) * rr; mo.walking = true; }
+        }
+      }
+      mo.moving = walking || mo.atkT > 0 || mo.flinchT > 0;
+      mo.code = mo.atkT > 0 ? 2 : (walking ? 1 : 0);
+    }
+  }
+
+  function step(dt) {
+    var s = S, pl = s.pl, P = pl.player, L = window.roLib, net = s.net;
+    if (!s.c) s.c = getChar(pl);
+    s.t += dt;
+    var c = s.c, lv = (c && c.level) || 1, dead = s.hp <= 0, now = performance.now();
+
+    // HUD
+    var n = s.hud.firstChild; n.textContent = (pl.nameLabel ? pl.nameLabel.textContent : '') + '  Lv.' + lv + '  HP ' + Math.max(0, Math.ceil(s.hp)) + '/' + s.maxHp;
+    s.hud.children[1].firstChild.style.width = Math.max(0, s.hp / s.maxHp * 100) + '%';
+    s.hud.children[2].style.display = 'none';
+    if (!dead && s.t - s.hurtAt > 5 && s.hp < s.maxHp) s.hp = Math.min(s.maxHp, s.hp + s.maxHp * 0.02 * dt);
+
+    // 連線：廣播自己位置；決定主機（id 最小者）
+    var peers = freshPeers(), me = myId(), host = me;
+    peers.forEach(function (p) { if (p.id < host) host = p.id; });
+    if (host !== s.hostId) {
+      // 換主機：清掉現有怪物，改由新主機快照重建（或自己重新模擬）
+      s.mobs.forEach(killView); s.mobs = []; s.byId = {};
+      s.slots.forEach(function (x) { x.m = null; x.at = s.t + 1; });
+      s.hostId = host;
+    }
+    var isHost = host === me;
+    if (net.me && now - s.sendAt > 200) { s.sendAt = now; net.send('p', { id: me, x: Math.round(P.x), y: Math.round(P.y) }); }
+    var targets = [{ id: me, x: P.x, y: P.y, self: true }];
+    if (dead) targets = [];
+    peers.forEach(function (p) { targets.push({ id: p.id, x: p.x, y: p.y, self: false }); });
+
+    if (isHost) {
+      hostSim(dt, targets);
+      if (net.me && now - s.snapAt > 200 && peers.length) {
+        s.snapAt = now;
+        var snap = [];
+        s.mobs.forEach(function (m) { if (m.st !== 'dead') snap.push([m.mid, Math.round(m.e.x), Math.round(m.e.y), m.e.hp, m.e.maxHp, m.code, +(m.e.faceX || 0).toFixed(2), +(m.e.faceY || 0).toFixed(2)]); });
+        net.send('mob', { id: me, m: snap });
+      }
+    } else {
+      // 客戶端：往快照位置靠；太久沒更新的怪移除
+      for (var k = s.mobs.length - 1; k >= 0; k--) {
+        var mm = s.mobs[k];
+        if (mm.st === 'dead') continue;
+        if (now - mm.seen > 1500) { killView(mm); s.mobs.splice(k, 1); delete s.byId[mm.mid]; continue; }
+        var dx = mm.tx - mm.e.x, dy = mm.ty - mm.e.y, dl = Math.hypot(dx, dy);
+        if (dl > 400) { mm.e.x = mm.tx; mm.e.y = mm.ty; } else if (dl > 1) { var stp = Math.min(dl, Math.max(60, dl * 6) * dt); mm.e.x += dx / dl * stp; mm.e.y += dy / dl * stp; }
+        if (mm.fx || mm.fy) { try { mm.e.face(mm.fx, mm.fy); } catch (er) {} }
+        mm.moving = dl > 2 || mm.code === 2;
+      }
+    }
+
+    // 共同：動畫、位置、血條、死亡清除
+    for (var j = s.mobs.length - 1; j >= 0; j--) {
+      var mo = s.mobs[j], e = mo.e;
       if (mo.st === 'dead') {
         mo.deadT += dt;
         try { e.sprite.update(dt * 1000); } catch (er) {}
-        if (mo.deadT > 1.0) { killView(mo); s.mobs.splice(j, 1); }
-        continue;
-      }
-      var d = dist(e.x, e.y, P.x, P.y);
-      if (mo.st === 'idle' && !dead && d < AGGRO) mo.st = 'chase';
-      var reach = def.ranged ? 240 : (def.radius || 14) + 34;
-      if (mo.flinchT > 0) { mo.flinchT -= dt; if (mo.flinchT <= 0) { try { e.setState('move'); } catch (er) {} } try { e.sprite.update(dt * 1000); } catch (er) {} }
-      else if (mo.st === 'chase') {
-        if (dead || d > LEASH) { mo.st = 'return'; try { e.setState('move'); } catch (er) {} }
-        else if (d <= reach) {
-          if (mo.cd > 0) mo.cd -= dt;
-          e.face(P.x - e.x, P.y - e.y);
-          if (mo.cd <= 0 && mo.atkT <= 0) { mo.atkT = 0.7; mo.hitDone = false; mo.cd = 1.5; try { e.setState('attack'); } catch (er) {} }
-        } else {
-          if (mo.atkT <= 0) {
-            var sp = (def.speed || 70) * (e.speedMult === undefined ? 1 : e.speedMult) * 1.0;
-            var nx = e.x + (P.x - e.x) / d * sp * dt, ny = e.y + (P.y - e.y) / d * sp * dt;
-            var r = pl.walk.resolve(e.x, e.y, nx, ny); e.x = r[0]; e.y = r[1];
-            e.face(P.x - e.x, P.y - e.y);
-          }
-          if (mo.cd > 0) mo.cd -= dt;
-        }
-        if (mo.atkT > 0) {
-          mo.atkT -= dt;
-          if (!mo.hitDone && mo.atkT <= 0.35) { mo.hitDone = true; if (!dead && dist(e.x, e.y, P.x, P.y) <= reach * 1.5) hurtPlayer(mo); }
-          if (mo.atkT <= 0) { try { e.setState('move'); } catch (er) {} }
-        }
-        try { e.sprite.update(dt * 1000); } catch (er) {}
-      } else if (mo.st === 'return') {
-        var hd = dist(e.x, e.y, mo.hx, mo.hy);
-        if (hd < 8) { mo.st = 'idle'; e.hp = e.maxHp; }
-        else {
-          var sp2 = (def.speed || 70) * 1.6, r2 = pl.walk.resolve(e.x, e.y, e.x + (mo.hx - e.x) / hd * sp2 * dt, e.y + (mo.hy - e.y) / hd * sp2 * dt); e.x = r2[0]; e.y = r2[1];
-          e.face(mo.hx - e.x, mo.hy - e.y); try { e.sprite.update(dt * 1000); } catch (er) {}
-        }
-        if (!dead && d < AGGRO * 0.7) mo.st = 'chase';
-      }
+        if (mo.deadT > 1.0) { killView(mo); s.mobs.splice(j, 1); if (s.byId[mo.mid] === mo) delete s.byId[mo.mid]; continue; }
+      } else if (mo.moving) { try { e.sprite.update(dt * 1000); } catch (er) {} }
       try { e.view.position.set(e.x, e.y); e.view.zIndex = e.y; } catch (er) {}
-      // 血條（只在受傷或很近時顯示）
-      var show = e.hp < e.maxHp || d < 420;
-      if (show && mo.st !== 'idle' || e.hp < e.maxHp) {
+      var d = dist(e.x, e.y, P.x, P.y);
+      if (mo.st !== 'dead' && (e.hp < e.maxHp || (mo.st === 'chase' && d < 500))) {
         mo.bar.style.display = '';
         mo.bar.firstChild.style.width = Math.max(0, e.hp / e.maxHp * 100) + '%';
         try { pl.placeAbove(mo.bar, e.x, e.y, 46); } catch (er) {}
       } else mo.bar.style.display = 'none';
     }
 
-    // --- 玩家自動攻擊 ---
-    if (!dead && P && !playerMoving(pl)) {
+    // 玩家自動攻擊
+    if (!dead && P) {
       var melee = !pl.classDef || pl.classDef.scaling === 'melee' || !pl.classDef.scaling;
       var range = melee ? 85 : 300;
       var agi = statOf(c, 'agi'), cdT = Math.max(0.45, 0.95 - agi * 0.004);
       if (s.t >= s.atkAt) {
         var best = null, bd = 1e9;
-        for (var q = 0; q < s.mobs.length; q++) { var mm = s.mobs[q]; if (mm.st === 'dead') continue; var dd = dist(mm.e.x, mm.e.y, P.x, P.y) - (mm.def.radius || 14); if (dd < range && dd < bd) { bd = dd; best = mm; } }
+        for (var q = 0; q < s.mobs.length; q++) { var mq = s.mobs[q]; if (mq.st === 'dead') continue; var d2 = dist(mq.e.x, mq.e.y, P.x, P.y) - (mq.def.radius || 14); if (d2 < range && d2 < bd) { bd = d2; best = mq; } }
         if (best) {
           s.atkAt = s.t + cdT;
           P.facingX = best.e.x - P.x; P.facingY = best.e.y - P.y;
@@ -299,7 +444,11 @@
           var main = melee ? statOf(c, 'str') : Math.max(statOf(c, 'int'), statOf(c, 'dex'));
           var base = 5 + lv * 1.7 + main * 1.3, crit = Math.random() < 0.08;
           var dmg = Math.max(1, Math.round(base * (0.85 + Math.random() * 0.3) * (crit ? 1.7 : 1)));
-          setTimeout(function (t, d2, cr) { if (S && t.st !== 'dead' && !t.e.removed) dmgMob(t, d2, cr); }, 220, best, dmg, crit);
+          setTimeout(function (t, d3, cr) {
+            if (!S || t.st === 'dead' || t.e.removed) return;
+            if (S.hostId === myId()) dmgMob(t, d3, cr, myId());
+            else { floatText(t.e.x, t.e.y, String(d3), cr ? 'crit' : ''); t.e.hp = Math.max(1, t.e.hp - d3); S.net.send('hit', { id: myId(), mid: t.mid, dmg: d3 }); }
+          }, 220, best, dmg, crit);
         }
       }
     }
