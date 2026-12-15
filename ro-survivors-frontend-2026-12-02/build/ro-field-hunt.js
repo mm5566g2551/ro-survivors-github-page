@@ -59,6 +59,7 @@ setInterval(function () {
       var F = window.roFieldWarps;
       if (!G) {
         // 在廣場模式的野外圖（例如南門）→ 自動進入戰鬥
+        if (window.roPlazaMobs) return;
         var N = window.__roNpc, pl = N && N.plaza, map = window.roFieldMap || 'prt_fild08';
         if (!(window.roSouth && pl && pl.player && pl.walk && pl.walk.w > 200)) seen = 0;
         else if (!seen) seen = now;
@@ -98,6 +99,7 @@ setInterval(function () {
   // ---- 官方出沒點：怪物事先站在地圖上，靠近才追，打死後原地重生 ----
   var SP = {"prt_fild08":[["poring",0,0,0,0,20,5],["lunatic",0,0,0,0,20,5],["fabre",0,0,0,0,10,5],["poring",305,233,10,10,2,15],["lunatic",305,233,10,10,2,15],["fabre",305,233,10,10,2,15],["poring",271,249,20,20,5,15],["lunatic",271,249,20,20,5,15],["fabre",271,249,20,20,5,15],["poring",94,335,50,50,20,10],["poring",166,334,50,50,20,10],["poring",253,337,50,50,20,10],["lunatic",228,230,30,30,10,10],["lunatic",246,263,50,50,10,10],["lunatic",190,237,50,50,10,10],["lunatic",100,256,50,50,10,10],["fabre",70,164,70,70,20,10],["fabre",144,147,70,70,20,10],["fabre",263,79,90,90,20,10],["pupa",336,113,40,40,20,10],["poring",330,269,40,40,20,10]],"prt_fild07":[["rocker",0,0,0,0,203,5],["savage_babe",0,0,0,0,67,5],["spore",225,110,5,5,3,360]],"prt_fild05":[["hornet",0,0,0,0,199,5],["thief_bug_egg",0,0,0,0,42,5],["thief_bug",0,0,0,0,42,5]],"prt_fild06":[["fabre",0,0,0,0,149,5],["poring",0,0,0,0,32,5],["lunatic",0,0,0,0,32,5]],"prt_fild09":[["mandragora",0,0,0,0,212,5],["thief_bug",0,0,0,0,91,5]],"moc_fild01":[["condor",0,0,0,0,93,5],["mandragora",0,0,0,0,202,5],["peco_egg",0,0,0,0,31,5]]};
   var HH = { prt_fild06: 340 };
+  window.roFieldSP = SP; window.roFieldHH = HH;
   var AGGRO = 330, ACTIVE = 1700, DESPAWN = 2300;
   function rnd(seed) { var t = seed + 0x6D2B79F5; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }
   function mkSlots(g, map) {
