@@ -86,6 +86,18 @@
     }
   }
 
+  // 讀取畫面文字：前往野外時顯示目的地名稱，不要一直顯示「前往普隆德拉」
+  setInterval(function () {
+    try {
+      var el = document.querySelector('#loading .loading-text'); if (!el) return;
+      var F = window.roFieldWarps, map = window.roFieldMap || 'prt_fild08';
+      if (window.roSouth) {
+        var nm = window.roFieldName || (F && F.N[map]) || '野外';
+        var t = '前往' + nm + '…';
+        if (el.textContent !== t) el.textContent = t;
+      } else if (window.__roLoadingBack) { var t2 = '前往普隆德拉…'; if (el.textContent !== t2) el.textContent = t2; }
+    } catch (e) {}
+  }, 60);
   setInterval(function () {
     try {
       var N = window.__roNpc, pl = N && N.plaza, ingame = window.roGame && window.roGame();

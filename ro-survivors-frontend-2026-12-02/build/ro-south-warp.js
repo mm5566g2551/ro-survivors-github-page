@@ -31,12 +31,12 @@
       if (window.roSouth) {
         var map = window.roFieldMap || 'prt_fild08', TA = 32, H = (pl.walk && pl.walk.h) || 400;
         var list = FIELD_WARPS[map] || [], inside = false;
-        if (window.__roWarpMap !== map) { window.__roWarpMap = map; armed = false; }
+        if (window.__roWarpMap !== map || window.__roWarpPl !== pl) { window.__roWarpMap = map; window.__roWarpPl = pl; armed = false; window.__roArr = { x: pl.player.x, y: pl.player.y }; }
         for (var wi = 0; wi < list.length; wi++) {
           var w = list[wi], cx = (w.x + 0.5) * TA, cy = (H - w.y - 0.5) * TA;
           var ddx = Math.abs(pl.player.x - cx), ddy = Math.abs(pl.player.y - cy);
           if (ddx < 900 && ddy < 900 && now - fxAt > 1300) { fxAt = now; glow(pl, Math.max(Math.min(pl.player.x, cx + (w.sx + 1) * TA), cx - (w.sx + 1) * TA), Math.max(Math.min(pl.player.y, cy + (w.sy + 1) * TA), cy - (w.sy + 1) * TA)); }
-          var hit = ddx <= (w.sx + 0.5) * TA && ddy <= (w.sy + 0.5) * TA;
+          var hit = ddx <= (w.sx + 1) * TA && ddy <= (w.sy + 1) * TA;
           if (hit) inside = true;
           if (hit && armed && now - last > 1500) {
             last = now; armed = false;
@@ -46,6 +46,7 @@
           }
         }
         if (!inside) armed = true;
+        else if (!armed && window.__roArr && Math.hypot(pl.player.x - window.__roArr.x, pl.player.y - window.__roArr.y) > 96) armed = true;
         return;
       }
       if (window.__roPlazaSpawn && pl.walk.w < 200) { var sp = window.__roPlazaSpawn; window.__roPlazaSpawn = null; pl.player.x = sp.x; pl.player.y = sp.y; last = now; }

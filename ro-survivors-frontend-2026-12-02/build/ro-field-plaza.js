@@ -162,7 +162,7 @@
     S.pl.entityLayer.addChild(e.view);
     var bar = document.createElement('div'); bar.className = 'pm-bar'; bar.innerHTML = '<i style="width:100%"></i>'; bar.style.display = 'none';
     document.getElementById('lobby-labels').appendChild(bar);
-    var m = { e: e, def: def, mid: mid, bar: bar, st: 'idle', cd: 0, atkT: 0, hitDone: true, deadT: 0, hx: x, hy: y, wt: 1 + Math.random() * 3, wx: 0, wy: 0, walking: false, by: {}, tx: x, ty: y, code: 0, seen: performance.now() };
+    var m = { e: e, def: def, mid: mid, bar: bar, st: 'idle', cd: 0, atkT: 0, hitDone: true, deadT: 0, hx: x, hy: y, wt: Math.random() * 2, wx: 0, wy: 0, walking: false, by: {}, tx: x, ty: y, code: 0, seen: performance.now() };
     S.mobs.push(m); S.byId[mid] = m;
     return m;
   }
@@ -287,10 +287,17 @@
 
   function moveMob(mo, tx, ty, sp, dt) {
     var e = mo.e, d = dist(e.x, e.y, tx, ty); if (d < 1) return 0;
-    var k = Math.min(d, sp * dt), r = S.pl.walk.resolve(e.x, e.y, e.x + (tx - e.x) / d * k, e.y + (ty - e.y) / d * k);
-    var moved = dist(e.x, e.y, r[0], r[1]); e.x = r[0]; e.y = r[1];
+    var k = Math.min(d, sp * dt), base = Math.atan2(ty - e.y, tx - e.x), best = 0, bx = e.x, by = e.y;
+    var offs = mo.slide ? [mo.slide, 0, -mo.slide, 1.2, -1.2, 2.2, -2.2] : [0, 0.8, -0.8, 1.5, -1.5, 2.3, -2.3];
+    for (var i = 0; i < offs.length; i++) {
+      var a = base + offs[i], r = S.pl.walk.resolve(e.x, e.y, e.x + Math.cos(a) * k, e.y + Math.sin(a) * k);
+      var mv = dist(e.x, e.y, r[0], r[1]);
+      if (mv > k * 0.6) { best = mv; bx = r[0]; by = r[1]; mo.slide = offs[i] === 0 ? 0 : offs[i]; break; }
+      if (mv > best) { best = mv; bx = r[0]; by = r[1]; }
+    }
+    e.x = bx; e.y = by;
     e.face(tx - e.x, ty - e.y);
-    return moved;
+    return best;
   }
 
   function hostSim(dt, targets) {
@@ -351,12 +358,12 @@
       } else if (mo.st === 'idle') {
         // 自己閒逛
         if (mo.walking && mo.wx !== undefined) {
-          var w = moveMob(mo, mo.wx, mo.wy, (def.speed || 70) * 0.5, dt);
+          var w = moveMob(mo, mo.wx, mo.wy, (def.speed || 70) * 0.75, dt);
           walking = w > 0.01;
-          if (!walking || dist(e.x, e.y, mo.wx, mo.wy) < 6) { mo.walking = false; mo.wt = 2 + Math.random() * 5; }
+          if (!walking || dist(e.x, e.y, mo.wx, mo.wy) < 6) { mo.walking = false; mo.wt = 0.6 + Math.random() * 2.2; }
         } else {
           mo.wt -= dt;
-          if (mo.wt <= 0) { var a = Math.random() * 6.283, rr = 40 + Math.random() * 120; mo.wx = mo.hx + Math.cos(a) * rr; mo.wy = mo.hy + Math.sin(a) * rr; mo.walking = true; }
+          if (mo.wt <= 0) { var a = Math.random() * 6.283, rr = 70 + Math.random() * 170; mo.wx = mo.hx + Math.cos(a) * rr; mo.wy = mo.hy + Math.sin(a) * rr; mo.walking = true; }
         }
       }
       mo.moving = walking || mo.atkT > 0 || mo.flinchT > 0;
