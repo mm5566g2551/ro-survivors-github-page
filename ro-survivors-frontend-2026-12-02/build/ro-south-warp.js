@@ -4,7 +4,9 @@
   if (window.__roSouthWarp) return;
   var WARP = { x: 2048, y: 3800 };   // 往南延伸的道路盡頭（地圖可走格到 y≈4060）
   var YMAX = 3900, XMIN = 1720, XMAX = 2380;
-  var R = 72, last = 0, fxAt = 0;
+  var R = 72, last = 0, fxAt = 0, armed = false;
+  var FIELD_NAMES = { prt_fild08: '南門', prt_fild07: '普隆德拉野外 07' };
+  var FIELD_WARPS = {"prt_fild08": [{"x": 16, "y": 187, "sx": 3, "sy": 17, "to": "prt_fild07", "tx": 380, "ty": 186}, {"x": 16, "y": 239, "sx": 3, "sy": 15, "to": "prt_fild07", "tx": 379, "ty": 239}, {"x": 170, "y": 378, "sx": 3, "sy": 2, "to": "prontera", "tx": 156, "ty": 26}], "prt_fild07": [{"x": 383, "y": 239, "sx": 3, "sy": 20, "to": "prt_fild08", "tx": 20, "ty": 239}, {"x": 385, "y": 186, "sx": 3, "sy": 20, "to": "prt_fild08", "tx": 20, "ty": 186}]};
   var BACK = { x: 5450, y: 860 };    // 南門城門口前的草地，走進去回普隆德拉廣場
   // 光圈特效每次都會連帶播傳送音效；這裡呼叫期間把音效暫時靜音，只留畫面
   function glow(pl, x, y) {
@@ -23,9 +25,23 @@
       if (!pl || !pl.player || !pl.walk) return;
       var now = Date.now();
       if (window.roSouth) {
-        var bd = Math.hypot(pl.player.x - BACK.x, pl.player.y - BACK.y);
-        if (bd < 900 && now - fxAt > 1300) { fxAt = now; glow(pl, BACK.x, BACK.y); }
-        if (bd < 56 && now - last > 6000) { var b2 = btn('返回廣場'); if (b2 && !b2.disabled) { last = now; b2.click(); } }
+        var map = window.roFieldMap || 'prt_fild08', TA = 32, H = (pl.walk && pl.walk.h) || 400;
+        var list = FIELD_WARPS[map] || [], inside = false;
+        if (window.__roWarpMap !== map) { window.__roWarpMap = map; armed = false; }
+        for (var wi = 0; wi < list.length; wi++) {
+          var w = list[wi], cx = (w.x + 0.5) * TA, cy = (H - w.y - 0.5) * TA;
+          var ddx = Math.abs(pl.player.x - cx), ddy = Math.abs(pl.player.y - cy);
+          if (ddx < 900 && ddy < 900 && now - fxAt > 1300) { fxAt = now; glow(pl, Math.max(Math.min(pl.player.x, cx + (w.sx + 1) * TA), cx - (w.sx + 1) * TA), Math.max(Math.min(pl.player.y, cy + (w.sy + 1) * TA), cy - (w.sy + 1) * TA)); }
+          var hit = ddx <= (w.sx + 0.5) * TA && ddy <= (w.sy + 0.5) * TA;
+          if (hit) inside = true;
+          if (hit && armed && now - last > 1500) {
+            last = now; armed = false;
+            if (w.to === 'prontera') { var b2 = btn('返回廣場'); if (b2 && !b2.disabled) b2.click(); }
+            else if (window.roGoField) window.roGoField(w.to, { sx: w.tx, sy: H - 1 - w.ty }, FIELD_NAMES[w.to]);
+            return;
+          }
+        }
+        if (!inside) armed = true;
         return;
       }
       if (!pl.__roExt) {
