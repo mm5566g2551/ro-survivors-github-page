@@ -5,8 +5,8 @@
   var WARP = { x: 2048, y: 3800 };   // 往南延伸的道路盡頭（地圖可走格到 y≈4060）
   var YMAX = 3900, XMIN = 1720, XMAX = 2380;
   var R = 72, last = 0, fxAt = 0, armed = false;
-  var FIELD_NAMES = { prt_fild08: '南門', prt_fild07: '普隆德拉野外 07' };
-  var FIELD_WARPS = {"prt_fild08": [{"x": 16, "y": 187, "sx": 3, "sy": 17, "to": "prt_fild07", "tx": 380, "ty": 186}, {"x": 16, "y": 239, "sx": 3, "sy": 15, "to": "prt_fild07", "tx": 379, "ty": 239}, {"x": 170, "y": 378, "sx": 3, "sy": 2, "to": "prontera", "tx": 156, "ty": 26}], "prt_fild07": [{"x": 383, "y": 239, "sx": 3, "sy": 20, "to": "prt_fild08", "tx": 20, "ty": 239}, {"x": 385, "y": 186, "sx": 3, "sy": 20, "to": "prt_fild08", "tx": 20, "ty": 186}]};
+  var FIELD_NAMES = { prt_fild08: '南門', prt_fild07: '普隆德拉野外 07', prt_fild05: '普隆德拉野外 05' };
+  var FIELD_WARPS = {"prt_fild08": [{"x": 16, "y": 187, "sx": 3, "sy": 17, "to": "prt_fild07", "tx": 380, "ty": 186}, {"x": 16, "y": 239, "sx": 3, "sy": 15, "to": "prt_fild07", "tx": 379, "ty": 239}, {"x": 170, "y": 378, "sx": 3, "sy": 2, "to": "prontera", "tx": 156, "ty": 26}], "prt_fild07": [{"x": 383, "y": 239, "sx": 3, "sy": 20, "to": "prt_fild08", "tx": 20, "ty": 239}, {"x": 385, "y": 186, "sx": 3, "sy": 20, "to": "prt_fild08", "tx": 20, "ty": 186}, {"x": 132, "y": 381, "sx": 9, "sy": 3, "to": "prt_fild05", "tx": 142, "ty": 18}, {"x": 248, "y": 376, "sx": 8, "sy": 2, "to": "prt_fild05", "tx": 257, "ty": 18}], "prt_fild05": [{"x": 134, "y": 14, "sx": 14, "sy": 3, "to": "prt_fild07", "tx": 129, "ty": 374}, {"x": 255, "y": 14, "sx": 12, "sy": 2, "to": "prt_fild07", "tx": 248, "ty": 369}, {"x": 373, "y": 205, "sx": 3, "sy": 3, "to": "prontera", "tx": 26, "ty": 203}]};
   var BACK = { x: 5450, y: 860 };    // 南門城門口前的草地，走進去回普隆德拉廣場
   // 光圈特效每次都會連帶播傳送音效；這裡呼叫期間把音效暫時靜音，只留畫面
   function glow(pl, x, y) {
