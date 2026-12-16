@@ -7,7 +7,7 @@
   // 野外擊殺掉「該怪物的卡片」：官方掉率 0.01%（1/10000）。要調整就改這個數字。MVP 卡不掉（避免被拿來刷點數）。
   var CARD_RATE = 0.0001;
   var MOBCARD = null;
-  try { fetch('assets/mobcard.json?v=R317').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
+  try { fetch('assets/mobcard.json?v=R318').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
@@ -106,6 +106,21 @@
 
   function statOf(c, k) { return (c && c.stats && c.stats[k]) || 1; }
 
+  // 戰鬥數值：用遊戲本身「角色→戰鬥數值」的算法（含等級、配點、裝備、卡片），和進關卡時一致。
+  // 取不到（舊版或出錯）就回 null，戰鬥退回原本只看等級+基礎屬性的算法。
+  var cmCache = null, cmAt = -99;
+  function combatOf(c) {
+    try {
+      if (!window.roCombat || !c) return null;
+      var now = performance.now();
+      if (cmCache && cmCache.id === c.id && now - cmAt < 1500) return cmCache.st;
+      var live = (window.roCharById && window.roCharById(c.id)) || c;
+      var st = window.roCombat(live);
+      cmCache = { id: c.id, st: st }; cmAt = now;
+      return st;
+    } catch (e) { window.__pmErr = e; return null; }
+  }
+
   function setup(pl, map) {
     var L = window.roLib, SP = spOf(map);
     if (!L || !SP || !SP.length) return null;
@@ -127,7 +142,9 @@
 
   function calcMaxHp(pl, c) {
     var lv = (c && c.level) || 1, base = (pl.classDef && pl.classDef.hp) || 100;
-    return Math.round(base * (1 + (lv - 1) * 0.08) + statOf(c, 'vit') * 6);
+    var hp = Math.round(base * (1 + (lv - 1) * 0.08) + statOf(c, 'vit') * 6);
+    var cm = combatOf(c); if (cm && cm.maxHp > hp) hp = Math.round(cm.maxHp); // 裝備加血
+    return hp;
   }
 
   function teardown() {
@@ -258,6 +275,8 @@
   }
 
   function hurtPlayerD(d) {
+    var cmh = combatOf(S && S.c);
+    if (cmh) d = Math.max(1, Math.round(d * (1 - Math.min(0.8, cmh.damageReduction || 0)) * (1 - Math.min(0.5, (cmh.def || 0) * 0.01))));
     S.hp -= d; S.hurtAt = S.t;
     floatText(S.pl.player.x, S.pl.player.y, String(d), 'me');
     if (S.hp <= 0) playerDie();
@@ -469,7 +488,9 @@
     if (!dead && P) {
       var melee = !pl.classDef || pl.classDef.scaling === 'melee' || !pl.classDef.scaling;
       var range = melee ? 85 : 300;
+      var cm = combatOf(c);
       var agi = statOf(c, 'agi'), cdT = Math.max(0.45, 0.95 - agi * 0.004);
+      if (cm) cdT = Math.max(0.4, 0.95 / (1 + (cm.haste || 0)));
       if (s.t >= s.atkAt) {
         var best = null, bd = 1e9;
         for (var q = 0; q < s.mobs.length; q++) { var mq = s.mobs[q]; if (mq.st === 'dead') continue; var d2 = dist(mq.e.x, mq.e.y, P.x, P.y) - (mq.def.radius || 14); if (d2 < range && d2 < bd) { bd = d2; best = mq; } }
@@ -478,8 +499,18 @@
           P.facingX = best.e.x - P.x; P.facingY = best.e.y - P.y;
           try { if (!melee && pl.classDef.castAction) P.cast(); else P.attack(); } catch (er) {}
           var main = melee ? statOf(c, 'str') : Math.max(statOf(c, 'int'), statOf(c, 'dex'));
-          var base = 5 + lv * 1.7 + main * 1.3, crit = Math.random() < 0.08;
-          var dmg = Math.max(1, Math.round(base * (0.85 + Math.random() * 0.3) * (crit ? 1.7 : 1)));
+          var base = 5 + lv * 1.7 + main * 1.3, crit = Math.random() < 0.08, cmul = 1.7;
+          if (cm) {
+            // 依職業取對應的攻擊力 × 威力倍率（裝備/卡片/配點/等級都已算在裡面）
+            var scl = pl.classDef && pl.classDef.scaling, A;
+            if (scl === 'magic') A = (cm.matk || 0) * (cm.powerMagic || 1);
+            else if (scl === 'ranged') A = (cm.atkRanged || 0) * (cm.powerRanged || 1);
+            else if (scl === 'hybrid') A = Math.max(cm.atk || 0, cm.matk || 0) * (cm.powerHybrid || 1);
+            else A = (cm.atk || 0) * (cm.powerMelee || 1);
+            base = (5 + lv * 1.7 + A * 0.9) * (cm.damageMult || 1);
+            crit = Math.random() < Math.max(0.05, cm.critChance || 0); cmul = cm.critMult || 1.6;
+          }
+          var dmg = Math.max(1, Math.round(base * (0.85 + Math.random() * 0.3) * (crit ? cmul : 1)));
           setTimeout(function (t, d3, cr) {
             if (!S || t.st === 'dead' || t.e.removed) return;
             if (S.hostId === myId()) dmgMob(t, d3, cr, myId());
