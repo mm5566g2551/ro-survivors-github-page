@@ -16,7 +16,14 @@
       if (!d) return; window.roFieldData = d;
       Object.keys(d.H || {}).forEach(function (m) { if (!(m in FIELD_H)) FIELD_H[m] = d.H[m]; });
       Object.keys(d.N || {}).forEach(function (m) { if (!(m in FIELD_NAMES)) FIELD_NAMES[m] = d.N[m]; });
-      Object.keys(d.warps || {}).forEach(function (m) { if (!(m in FIELD_WARPS)) FIELD_WARPS[m] = d.warps[m]; });
+      Object.keys(d.warps || {}).forEach(function (m) {
+        if (!(m in FIELD_WARPS)) { FIELD_WARPS[m] = d.warps[m]; return; }
+        // 已有手工傳點的地圖：補上「去向相同且位置相近」以外的官方傳點
+        d.warps[m].forEach(function (w) {
+          var dup = FIELD_WARPS[m].some(function (o) { return o.to === w.to && Math.abs(o.x - w.x) < 30 && Math.abs(o.y - w.y) < 30; });
+          if (!dup) FIELD_WARPS[m].push(w);
+        });
+      });
     }).catch(function () {});
   } catch (e) {}
   // 普隆德拉廣場的西門→野外05、東門→野外06（官方傳點：22,203→prt_fild05；289,203→prt_fild06）
