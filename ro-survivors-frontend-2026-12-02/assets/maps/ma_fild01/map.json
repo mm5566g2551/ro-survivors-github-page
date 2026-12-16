@@ -1,1 +1,44 @@
-{"name":"ma_fild01","collision":{"file":"walk.bin","w":400,"h":400},"altitude":{"file":"altitude.bin","w":400,"h":400},"width":200,"height":200,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["black.bmp","malaya\\ma_fild01.bmp","malaya\\ma_fild15.bmp","malaya\\ma_fild26.bmp","malaya\\ma_fild14.bmp","malaya\\ma_fild12.bmp","malaya\\ma_fild13.bmp","malaya\\ma_fild10.bmp","malaya\\ma_fild09.bmp","malaya\\ma_fild08.bmp","malaya\\ma_fild11.bmp","malaya\\ma_fild07.bmp","malaya\\ma_fild05.bmp","malaya\\ma_fild03.bmp","malaya\\ma_fild04.bmp","malaya\\ma_fild06.bmp","water"]}
+{
+ "name": "ma_fild01",
+ "collision": {
+  "file": "walk.bin",
+  "w": 400,
+  "h": 400
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 400,
+  "h": 400
+ },
+ "width": 200,
+ "height": 200,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "black.bmp",
+  "malaya\\ma_fild01.bmp",
+  "malaya\\ma_fild15.bmp",
+  "malaya\\ma_fild26.bmp",
+  "malaya\\ma_fild14.bmp",
+  "malaya\\ma_fild12.bmp",
+  "malaya\\ma_fild13.bmp",
+  "malaya\\ma_fild10.bmp",
+  "malaya\\ma_fild09.bmp",
+  "malaya\\ma_fild08.bmp",
+  "malaya\\ma_fild11.bmp",
+  "malaya\\ma_fild07.bmp",
+  "malaya\\ma_fild05.bmp",
+  "malaya\\ma_fild03.bmp",
+  "malaya\\ma_fild04.bmp",
+  "malaya\\ma_fild06.bmp",
+  "water"
+ ],
+ "models": "models.json"
+}

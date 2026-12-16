@@ -1,1 +1,51 @@
-{"name":"lhz_fild03","collision":{"file":"walk.bin","w":400,"h":400},"altitude":{"file":"altitude.bin","w":400,"h":400},"width":200,"height":200,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["backside.bmp","필드바닥\\기업도시필드04.bmp","필드바닥\\기업도시필드11.bmp","필드바닥\\기업도시필드13.bmp","필드바닥\\기업도시필드10.bmp","필드바닥\\i_fild10.bmp","필드바닥\\i_fild04.bmp","필드바닥\\기업도시필드12.bmp","필드바닥\\i_fild06.bmp","필드바닥\\i_fild08.bmp","필드바닥\\기업도시필드09.bmp","필드바닥\\기업도시필드08.bmp","필드바닥\\기업도시필드06.bmp","필드바닥\\기업도시필드07.bmp","필드바닥\\기업도시필드03.bmp","필드바닥\\i_fild02.bmp","필드바닥\\i_fild03.bmp","필드바닥\\i_fild07.bmp","필드바닥\\기업도시필드01.bmp","필드바닥\\i_fild09.bmp","필드바닥\\기업도시필드02.bmp","필드바닥\\i_fild05.bmp","필드바닥\\i_fild01.bmp","water"]}
+{
+ "name": "lhz_fild03",
+ "collision": {
+  "file": "walk.bin",
+  "w": 400,
+  "h": 400
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 400,
+  "h": 400
+ },
+ "width": 200,
+ "height": 200,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "backside.bmp",
+  "필드바닥\\기업도시필드04.bmp",
+  "필드바닥\\기업도시필드11.bmp",
+  "필드바닥\\기업도시필드13.bmp",
+  "필드바닥\\기업도시필드10.bmp",
+  "필드바닥\\i_fild10.bmp",
+  "필드바닥\\i_fild04.bmp",
+  "필드바닥\\기업도시필드12.bmp",
+  "필드바닥\\i_fild06.bmp",
+  "필드바닥\\i_fild08.bmp",
+  "필드바닥\\기업도시필드09.bmp",
+  "필드바닥\\기업도시필드08.bmp",
+  "필드바닥\\기업도시필드06.bmp",
+  "필드바닥\\기업도시필드07.bmp",
+  "필드바닥\\기업도시필드03.bmp",
+  "필드바닥\\i_fild02.bmp",
+  "필드바닥\\i_fild03.bmp",
+  "필드바닥\\i_fild07.bmp",
+  "필드바닥\\기업도시필드01.bmp",
+  "필드바닥\\i_fild09.bmp",
+  "필드바닥\\기업도시필드02.bmp",
+  "필드바닥\\i_fild05.bmp",
+  "필드바닥\\i_fild01.bmp",
+  "water"
+ ],
+ "models": "models.json"
+}

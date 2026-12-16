@@ -1,1 +1,30 @@
-{"name":"mosk_fild01","collision":{"file":"walk.bin","w":200,"h":200},"altitude":{"file":"altitude.bin","w":200,"h":200},"width":100,"height":100,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["black.bmp","필드바닥\\russia_field25.bmp","water"]}
+{
+ "name": "mosk_fild01",
+ "collision": {
+  "file": "walk.bin",
+  "w": 200,
+  "h": 200
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 200,
+  "h": 200
+ },
+ "width": 100,
+ "height": 100,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "black.bmp",
+  "필드바닥\\russia_field25.bmp",
+  "water"
+ ],
+ "models": "models.json"
+}

@@ -1,1 +1,44 @@
-{"name":"man_fild01","collision":{"file":"walk.bin","w":400,"h":400},"altitude":{"file":"altitude.bin","w":400,"h":400},"width":200,"height":200,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["backside.bmp","fild02\\jt_campf_004.bmp","fild02\\jt_maf002.bmp","fild02\\jt_maf001.bmp","fild02\\jt_maf003.bmp","fild02\\jt_maf005.bmp","fild02\\jt_maf004.bmp","fild02\\jt_maf006.bmp","fild02\\jt_maf008.bmp","fild02\\jt_maf007.bmp","fild02\\jt_campf_010.bmp","fild02\\jt_campf_016.bmp","fild02\\jt_campf_023.bmp","fild02\\jt_campf_003.bmp","fild02\\jt_campf_015.bmp","fild02\\jt_campf_009.bmp","water"]}
+{
+ "name": "man_fild01",
+ "collision": {
+  "file": "walk.bin",
+  "w": 400,
+  "h": 400
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 400,
+  "h": 400
+ },
+ "width": 200,
+ "height": 200,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "backside.bmp",
+  "fild02\\jt_campf_004.bmp",
+  "fild02\\jt_maf002.bmp",
+  "fild02\\jt_maf001.bmp",
+  "fild02\\jt_maf003.bmp",
+  "fild02\\jt_maf005.bmp",
+  "fild02\\jt_maf004.bmp",
+  "fild02\\jt_maf006.bmp",
+  "fild02\\jt_maf008.bmp",
+  "fild02\\jt_maf007.bmp",
+  "fild02\\jt_campf_010.bmp",
+  "fild02\\jt_campf_016.bmp",
+  "fild02\\jt_campf_023.bmp",
+  "fild02\\jt_campf_003.bmp",
+  "fild02\\jt_campf_015.bmp",
+  "fild02\\jt_campf_009.bmp",
+  "water"
+ ],
+ "models": "models.json"
+}
