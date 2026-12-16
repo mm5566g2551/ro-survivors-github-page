@@ -7,7 +7,7 @@
   // 野外擊殺掉「該怪物的卡片」：官方掉率 0.01%（1/10000）。要調整就改這個數字。MVP 卡不掉（避免被拿來刷點數）。
   var CARD_RATE = 0.0001;
   var MOBCARD = null;
-  try { fetch('assets/mobcard.json?v=R323').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
+  try { fetch('assets/mobcard.json?v=R324').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
@@ -301,7 +301,9 @@
     if (!silent) floatText(e.x, e.y, String(dmg), crit ? 'crit' : '');
     if (silent) hitSnd(m, 'melee', false);
     if (m.st === 'idle' || m.st === 'return') m.st = 'chase';
-    if (S.hostId === myId()) { try { e.setState('flinch'); m.flinchT = 0.25; } catch (er) {} if (e.hp <= 0) mobDie(m); }
+    // 不再僵直：受擊只閃一下，不打斷移動與攻擊
+    try { e.view.tint = 0xff9a9a; m.flashT = 0.1; } catch (er) {}
+    if (S.hostId === myId() && e.hp <= 0) mobDie(m);
   }
 
   function killLocal(m) {
@@ -656,6 +658,8 @@
       if (mv > k * 0.6) { best = mv; bx = r[0]; by = r[1]; mo.slide = offs[i] === 0 ? 0 : offs[i]; break; }
       if (mv > best) { best = mv; bx = r[0]; by = r[1]; }
     }
+    if (best < k * 0.3) { mo.stuck = (mo.stuck || 0) + dt; if (mo.stuck > 0.3) { mo.stuck = 0; mo.slide = (Math.random() < 0.5 ? 1 : -1) * (0.7 + Math.random() * 0.9); } }
+    else mo.stuck = 0;
     e.x = bx; e.y = by;
     e.face(tx - e.x, ty - e.y);
     return best;
@@ -699,6 +703,12 @@
             e.face(tg.x - e.x, tg.y - e.y);
             if (mo.cd <= 0 && mo.atkT <= 0) { mo.atkT = 0.7; mo.hitDone = false; mo.cd = 1.5; try { e.setState('attack'); } catch (er) {} { var asn = mobSnd(def, 'attack'); if (asn) sfx(asn, e.x, e.y, 0.7, 3); } }
           } else if (mo.atkT <= 0) { walking = moveMob(mo, tg.x, tg.y, (def.speed || 70), dt) > 0.01; }
+          if (td <= reach && mo.atkT <= 0 && mo.cd > 0 && !def.ranged) {   // 等攻擊冷卻時不要呆站：繞著目標慢慢走
+            mo.orb = mo.orb || (Math.random() < 0.5 ? 1 : -1);
+            var oa = Math.atan2(e.y - tg.y, e.x - tg.x) + mo.orb * 0.5, orr = Math.max(reach * 0.8, 30);
+            walking = moveMob(mo, tg.x + Math.cos(oa) * orr, tg.y + Math.sin(oa) * orr, (def.speed || 70) * 0.5, dt) > 0.01;
+            e.face(tg.x - e.x, tg.y - e.y);
+          }
           if (mo.atkT > 0) {
             mo.atkT -= dt;
             if (!mo.hitDone && mo.atkT <= 0.35) {
@@ -719,12 +729,12 @@
       } else if (mo.st === 'idle') {
         // 自己閒逛
         if (mo.walking && mo.wx !== undefined) {
-          var w = moveMob(mo, mo.wx, mo.wy, (def.speed || 70) * 0.75, dt);
+          var w = moveMob(mo, mo.wx, mo.wy, (def.speed || 70) * 0.85, dt);
           walking = w > 0.01;
-          if (!walking || dist(e.x, e.y, mo.wx, mo.wy) < 6) { mo.walking = false; mo.wt = 0.6 + Math.random() * 2.2; }
+          if (!walking || dist(e.x, e.y, mo.wx, mo.wy) < 6) { mo.walking = false; mo.wt = 0.1 + Math.random() * 0.9; }
         } else {
           mo.wt -= dt;
-          if (mo.wt <= 0) { var a = Math.random() * 6.283, rr = 70 + Math.random() * 170; mo.wx = mo.hx + Math.cos(a) * rr; mo.wy = mo.hy + Math.sin(a) * rr; mo.walking = true; }
+          if (mo.wt <= 0) { var a = Math.random() * 6.283, rr = 60 + Math.random() * 220; mo.wx = mo.hx + Math.cos(a) * rr; mo.wy = mo.hy + Math.sin(a) * rr; mo.walking = true; }
         }
       }
       mo.moving = walking || mo.atkT > 0 || mo.flinchT > 0;
@@ -788,6 +798,7 @@
         try { e.sprite.update(dt * 1000); } catch (er) {}
         if (mo.deadT > 1.0) { killView(mo); s.mobs.splice(j, 1); if (s.byId[mo.mid] === mo) delete s.byId[mo.mid]; continue; }
       } else if (mo.moving) { try { e.sprite.update(dt * 1000); } catch (er) {} }
+      if (mo.flashT > 0) { mo.flashT -= dt; if (mo.flashT <= 0) { try { e.view.tint = 0xffffff; } catch (er) {} } }
       try { e.view.position.set(e.x, e.y); e.view.zIndex = e.y; } catch (er) {}
       var d = dist(e.x, e.y, P.x, P.y);
       if (mo.st !== 'dead' && (e.hp < e.maxHp || (mo.st === 'chase' && d < 500))) {
