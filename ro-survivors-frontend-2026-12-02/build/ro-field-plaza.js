@@ -7,7 +7,7 @@
   // 野外擊殺掉「該怪物的卡片」：官方掉率 0.01%（1/10000）。要調整就改這個數字。MVP 卡不掉（避免被拿來刷點數）。
   var CARD_RATE = 0.0001;
   var MOBCARD = null;
-  try { fetch('assets/mobcard.json?v=R327').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
+  try { fetch('assets/mobcard.json?v=R328').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
@@ -179,11 +179,33 @@
     return null;
   }
 
+  // 野外怪血量：至少要被打 HITS 下才會死（依目前角色單發傷害算，裝備/等級變強怪也跟著變厚），
+  // 最少 ×2；倍率上限 MAXMUL 避免小怪血量離譜。
+  var HITS = 7, MINMUL = 2, MAXMUL = 60;
+  function avgHit() {
+    var c = S && S.c; if (!c) return 10;
+    var lv = c.level || 1, cm = combatOf(c);
+    if (!cm) return 5 + lv * 1.7 + 10;
+    var scl = S.pl.classDef && S.pl.classDef.scaling, A;
+    if (scl === 'magic') A = (cm.matk || 0) * (cm.powerMagic || 1);
+    else if (scl === 'ranged') A = (cm.atkRanged || 0) * (cm.powerRanged || 1);
+    else if (scl === 'hybrid') A = Math.max(cm.atk || 0, cm.matk || 0) * (cm.powerHybrid || 1);
+    else A = (cm.atk || 0) * (cm.powerMelee || 1);
+    return (5 + lv * 1.7 + A * 0.9) * (cm.damageMult || 1);
+  }
+  function scaledHp(hp0) {
+    hp0 = hp0 || 1;
+    var want = avgHit() * HITS;
+    var hp = Math.max(hp0 * MINMUL, Math.min(want, hp0 * MAXMUL));
+    return Math.max(hp0, Math.round(hp));
+  }
+
   function spawn(key, x, y, mid) {
     var L = window.roLib, def = window.roMobTbl[key];
     if (!def || !L.lib.sheetInfo(key)) return null;
     var e;
     try { e = new L.Enemy(def, x, y, 1, false); } catch (er) { window.__pmErr = er; return null; }
+    try { var nh = scaledHp(e.maxHp); e.maxHp = nh; e.hp = nh; } catch (er) {}
     try { e.setState('move'); } catch (er) {}
     S.pl.entityLayer.addChild(e.view);
     var bar = document.createElement('div'); bar.className = 'pm-bar'; bar.innerHTML = '<i style="width:100%"></i>'; bar.style.display = 'none';
