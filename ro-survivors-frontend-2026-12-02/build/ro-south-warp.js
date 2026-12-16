@@ -15,7 +15,7 @@
     fetch('./assets/field-data.json?v=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return; window.roFieldData = d;
       Object.keys(d.H || {}).forEach(function (m) { if (!(m in FIELD_H)) FIELD_H[m] = d.H[m]; });
-      Object.keys(d.N || {}).forEach(function (m) { if (!(m in FIELD_NAMES)) FIELD_NAMES[m] = d.N[m]; });
+      Object.keys(d.N || {}).forEach(function (m) { FIELD_NAMES[m] = d.N[m]; });
       Object.keys(d.warps || {}).forEach(function (m) {
         if (!(m in FIELD_WARPS)) { FIELD_WARPS[m] = d.warps[m]; return; }
         // 已有手工傳點的地圖：補上「去向相同且位置相近」以外的官方傳點
