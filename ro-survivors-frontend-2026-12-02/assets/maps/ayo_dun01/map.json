@@ -1,1 +1,41 @@
-{"name":"ayo_dun01","collision":{"file":"walk.bin","w":300,"h":300},"altitude":{"file":"altitude.bin","w":300,"h":300},"width":150,"height":150,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["black.bmp","필드바닥\\태국던전13.bmp","필드바닥\\태국던전12.bmp","필드바닥\\태국던전09.bmp","필드바닥\\태국던전11.bmp","필드바닥\\태국던전08.bmp","필드바닥\\태국던전15.bmp","필드바닥\\태국던전03.bmp","필드바닥\\태국던전02.bmp","필드바닥\\태국던전01.bmp","필드바닥\\태국던전04.bmp","필드바닥\\태국던전06.bmp","필드바닥\\태국던전14.bmp","water"]}
+{
+ "name": "ayo_dun01",
+ "collision": {
+  "file": "walk.bin",
+  "w": 300,
+  "h": 300
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 300,
+  "h": 300
+ },
+ "width": 150,
+ "height": 150,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "black.bmp",
+  "필드바닥\\태국던전13.bmp",
+  "필드바닥\\태국던전12.bmp",
+  "필드바닥\\태국던전09.bmp",
+  "필드바닥\\태국던전11.bmp",
+  "필드바닥\\태국던전08.bmp",
+  "필드바닥\\태국던전15.bmp",
+  "필드바닥\\태국던전03.bmp",
+  "필드바닥\\태국던전02.bmp",
+  "필드바닥\\태국던전01.bmp",
+  "필드바닥\\태국던전04.bmp",
+  "필드바닥\\태국던전06.bmp",
+  "필드바닥\\태국던전14.bmp",
+  "water"
+ ],
+ "models": "models.json"
+}

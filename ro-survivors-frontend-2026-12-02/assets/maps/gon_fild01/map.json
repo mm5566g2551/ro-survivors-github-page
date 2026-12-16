@@ -1,1 +1,48 @@
-{"name":"gon_fild01","collision":{"file":"walk.bin","w":400,"h":400},"altitude":{"file":"altitude.bin","w":400,"h":400},"width":200,"height":200,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["backside.bmp","필드바닥\\일본바닥11.bmp","필드바닥\\일본바닥07.bmp","필드바닥\\일본바닥06.bmp","필드바닥\\일본바닥08.bmp","필드바닥\\일본바닥17.bmp","필드바닥\\일본바닥16.bmp","필드바닥\\일본바닥18.bmp","기타마을\\alb-a-w5.bmp","기타마을\\알_바닥.bmp","필드바닥\\알베르타마을바닥-00.bmp","필드바닥\\알베르타마을바닥-1.bmp","필드바닥\\일본바닥10.bmp","필드바닥\\일본바닥14.bmp","필드바닥\\알베르타마을바닥-2.bmp","필드바닥\\일본바닥09.bmp","필드바닥\\일본바닥12.bmp","필드바닥\\prt_도시02.bmp","필드바닥\\prt_도시01.bmp","필드바닥\\일본바닥04.bmp","water"]}
+{
+ "name": "gon_fild01",
+ "collision": {
+  "file": "walk.bin",
+  "w": 400,
+  "h": 400
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 400,
+  "h": 400
+ },
+ "width": 200,
+ "height": 200,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "backside.bmp",
+  "필드바닥\\일본바닥11.bmp",
+  "필드바닥\\일본바닥07.bmp",
+  "필드바닥\\일본바닥06.bmp",
+  "필드바닥\\일본바닥08.bmp",
+  "필드바닥\\일본바닥17.bmp",
+  "필드바닥\\일본바닥16.bmp",
+  "필드바닥\\일본바닥18.bmp",
+  "기타마을\\alb-a-w5.bmp",
+  "기타마을\\알_바닥.bmp",
+  "필드바닥\\알베르타마을바닥-00.bmp",
+  "필드바닥\\알베르타마을바닥-1.bmp",
+  "필드바닥\\일본바닥10.bmp",
+  "필드바닥\\일본바닥14.bmp",
+  "필드바닥\\알베르타마을바닥-2.bmp",
+  "필드바닥\\일본바닥09.bmp",
+  "필드바닥\\일본바닥12.bmp",
+  "필드바닥\\prt_도시02.bmp",
+  "필드바닥\\prt_도시01.bmp",
+  "필드바닥\\일본바닥04.bmp",
+  "water"
+ ],
+ "models": "models.json"
+}

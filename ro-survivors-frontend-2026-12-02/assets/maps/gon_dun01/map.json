@@ -1,1 +1,40 @@
-{"name":"gon_dun01","collision":{"file":"walk.bin","w":300,"h":300},"altitude":{"file":"altitude.bin","w":300,"h":300},"width":150,"height":150,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["black.bmp","필드바닥\\시계탑던전03.bmp","필드바닥\\시계탑던전01.bmp","필드바닥\\대만던전01.bmp","필드바닥\\시계탑던전02.bmp","필드바닥\\시계탑던전바닥01.bmp","필드바닥\\대만던전04.bmp","필드바닥\\prt_도시02.bmp","기타마을내부\\ingla_cat07.bmp","필드바닥\\대만던전02.bmp","기타마을내부\\ingla_wall00.bmp","필드바닥\\대만던전03.bmp","water"]}
+{
+ "name": "gon_dun01",
+ "collision": {
+  "file": "walk.bin",
+  "w": 300,
+  "h": 300
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 300,
+  "h": 300
+ },
+ "width": 150,
+ "height": 150,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "black.bmp",
+  "필드바닥\\시계탑던전03.bmp",
+  "필드바닥\\시계탑던전01.bmp",
+  "필드바닥\\대만던전01.bmp",
+  "필드바닥\\시계탑던전02.bmp",
+  "필드바닥\\시계탑던전바닥01.bmp",
+  "필드바닥\\대만던전04.bmp",
+  "필드바닥\\prt_도시02.bmp",
+  "기타마을내부\\ingla_cat07.bmp",
+  "필드바닥\\대만던전02.bmp",
+  "기타마을내부\\ingla_wall00.bmp",
+  "필드바닥\\대만던전03.bmp",
+  "water"
+ ],
+ "models": "models.json"
+}

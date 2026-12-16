@@ -1,1 +1,42 @@
-{"name":"abyss_01","collision":{"file":"walk.bin","w":300,"h":300},"altitude":{"file":"altitude.bin","w":300,"h":300},"width":150,"height":150,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["black.bmp","필드바닥\\어비스동굴01.bmp","필드바닥\\어비스동굴02.bmp","필드바닥\\어비스바닥1.bmp","필드바닥\\어비스동굴03.bmp","필드바닥\\어비스바닥8.bmp","필드바닥\\어비스바닥9.bmp","필드바닥\\어비스바닥10.bmp","필드바닥\\어비스바닥5.bmp","필드바닥\\어비스바닥6.bmp","필드바닥\\어비스바닥7.bmp","필드바닥\\어비스바닥2.bmp","필드바닥\\어비스바닥3.bmp","필드바닥\\어비스바닥4.bmp","water"]}
+{
+ "name": "abyss_01",
+ "collision": {
+  "file": "walk.bin",
+  "w": 300,
+  "h": 300
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 300,
+  "h": 300
+ },
+ "width": 150,
+ "height": 150,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "black.bmp",
+  "필드바닥\\어비스동굴01.bmp",
+  "필드바닥\\어비스동굴02.bmp",
+  "필드바닥\\어비스바닥1.bmp",
+  "필드바닥\\어비스동굴03.bmp",
+  "필드바닥\\어비스바닥8.bmp",
+  "필드바닥\\어비스바닥9.bmp",
+  "필드바닥\\어비스바닥10.bmp",
+  "필드바닥\\어비스바닥5.bmp",
+  "필드바닥\\어비스바닥6.bmp",
+  "필드바닥\\어비스바닥7.bmp",
+  "필드바닥\\어비스바닥2.bmp",
+  "필드바닥\\어비스바닥3.bmp",
+  "필드바닥\\어비스바닥4.bmp",
+  "water"
+ ],
+ "models": "models.json"
+}

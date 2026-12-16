@@ -1,1 +1,39 @@
-{"name":"beach_dun3","collision":{"file":"walk.bin","w":300,"h":300},"altitude":{"file":"altitude.bin","w":300,"h":300},"width":150,"height":150,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["필드바닥\\hot-3.bmp","필드바닥\\hot-9.bmp","필드바닥\\hot-7.bmp","필드바닥\\hot-8.bmp","필드바닥\\hot-1.bmp","필드바닥\\hot-2.bmp","필드바닥\\hot-10.bmp","필드바닥\\hot-5.bmp","필드바닥\\hot-6.bmp","backside.bmp","필드바닥\\hot-4.bmp","water"]}
+{
+ "name": "beach_dun3",
+ "collision": {
+  "file": "walk.bin",
+  "w": 300,
+  "h": 300
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 300,
+  "h": 300
+ },
+ "width": 150,
+ "height": 150,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "필드바닥\\hot-3.bmp",
+  "필드바닥\\hot-9.bmp",
+  "필드바닥\\hot-7.bmp",
+  "필드바닥\\hot-8.bmp",
+  "필드바닥\\hot-1.bmp",
+  "필드바닥\\hot-2.bmp",
+  "필드바닥\\hot-10.bmp",
+  "필드바닥\\hot-5.bmp",
+  "필드바닥\\hot-6.bmp",
+  "backside.bmp",
+  "필드바닥\\hot-4.bmp",
+  "water"
+ ],
+ "models": "models.json"
+}

@@ -1,1 +1,35 @@
-{"name":"gef_dun02","collision":{"file":"walk.bin","w":260,"h":260},"altitude":{"file":"altitude.bin","w":260,"h":260},"width":130,"height":130,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["필드바닥\\수도원언덕3.bmp","필드바닥\\수도원언덕1.bmp","필드바닥\\수도원언덕2.bmp","필드바닥\\수도원바닥5.bmp","필드바닥\\수도원바닥2.bmp","필드바닥\\수도원바닥4.bmp","필드바닥\\수도원바닥1.bmp","필드바닥\\수도원바닥6.bmp"]}
+{
+ "name": "gef_dun02",
+ "collision": {
+  "file": "walk.bin",
+  "w": 260,
+  "h": 260
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 260,
+  "h": 260
+ },
+ "width": 130,
+ "height": 130,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "필드바닥\\수도원언덕3.bmp",
+  "필드바닥\\수도원언덕1.bmp",
+  "필드바닥\\수도원언덕2.bmp",
+  "필드바닥\\수도원바닥5.bmp",
+  "필드바닥\\수도원바닥2.bmp",
+  "필드바닥\\수도원바닥4.bmp",
+  "필드바닥\\수도원바닥1.bmp",
+  "필드바닥\\수도원바닥6.bmp"
+ ],
+ "models": "models.json"
+}

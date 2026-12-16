@@ -1,1 +1,48 @@
-{"name":"ein_fild10","collision":{"file":"walk.bin","w":400,"h":400},"altitude":{"file":"altitude.bin","w":400,"h":400},"width":200,"height":200,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["필드바닥\\묘르닐풀바닥-00.bmp","필드바닥\\묘르닐바닥-00.bmp","필드바닥\\묘르닐절벽-01.bmp","필드바닥\\묘르닐물바닥-00.bmp","필드바닥\\묘르닐풀바닥-04.bmp","필드바닥\\묘르닐풀바닥-01.bmp","필드바닥\\묘르닐바닥-03.bmp","필드바닥\\묘르닐바닥-01.bmp","필드바닥\\묘르닐절벽-06.bmp","필드바닥\\묘르닐절벽-05.bmp","필드바닥\\묘르닐풀바닥-03.bmp","필드바닥\\i_fild10.bmp","필드바닥\\i_fild06.bmp","필드바닥\\i_fild04.bmp","필드바닥\\i_fild08.bmp","필드바닥\\i_fild03.bmp","필드바닥\\i_fild07.bmp","필드바닥\\i_fild09.bmp","필드바닥\\i_fild02.bmp","필드바닥\\i_fild01.bmp","water"]}
+{
+ "name": "ein_fild10",
+ "collision": {
+  "file": "walk.bin",
+  "w": 400,
+  "h": 400
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 400,
+  "h": 400
+ },
+ "width": 200,
+ "height": 200,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "필드바닥\\묘르닐풀바닥-00.bmp",
+  "필드바닥\\묘르닐바닥-00.bmp",
+  "필드바닥\\묘르닐절벽-01.bmp",
+  "필드바닥\\묘르닐물바닥-00.bmp",
+  "필드바닥\\묘르닐풀바닥-04.bmp",
+  "필드바닥\\묘르닐풀바닥-01.bmp",
+  "필드바닥\\묘르닐바닥-03.bmp",
+  "필드바닥\\묘르닐바닥-01.bmp",
+  "필드바닥\\묘르닐절벽-06.bmp",
+  "필드바닥\\묘르닐절벽-05.bmp",
+  "필드바닥\\묘르닐풀바닥-03.bmp",
+  "필드바닥\\i_fild10.bmp",
+  "필드바닥\\i_fild06.bmp",
+  "필드바닥\\i_fild04.bmp",
+  "필드바닥\\i_fild08.bmp",
+  "필드바닥\\i_fild03.bmp",
+  "필드바닥\\i_fild07.bmp",
+  "필드바닥\\i_fild09.bmp",
+  "필드바닥\\i_fild02.bmp",
+  "필드바닥\\i_fild01.bmp",
+  "water"
+ ],
+ "models": "models.json"
+}
