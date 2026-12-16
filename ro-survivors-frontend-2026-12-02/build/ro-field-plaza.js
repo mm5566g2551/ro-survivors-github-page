@@ -81,6 +81,10 @@
     });
   }
 
+  function spOf(map) {
+    return (window.roFieldSP && window.roFieldSP[map]) || (window.roFieldData && window.roFieldData.sp && window.roFieldData.sp[map]) || null;
+  }
+
   function getChar(pl) {
     try {
       var name = pl.nameLabel && pl.nameLabel.textContent, job = pl.classDef && pl.classDef.id;
@@ -99,9 +103,9 @@
   function statOf(c, k) { return (c && c.stats && c.stats[k]) || 1; }
 
   function setup(pl, map) {
-    var L = window.roLib, SP = window.roFieldSP && window.roFieldSP[map];
+    var L = window.roLib, SP = spOf(map);
     if (!L || !SP || !SP.length) return null;
-    var H = (window.roFieldHH && window.roFieldHH[map]) || 400, W = pl.walk.w;
+    var H = pl.walk.h || (window.roFieldHH && window.roFieldHH[map]) || 400, W = pl.walk.w;
     var slots = [], n = 0, keys = {};
     SP.forEach(function (r) {
       keys[r[0]] = 1;
@@ -279,7 +283,7 @@
     var now = performance.now(), dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
     var N = window.__roNpc, pl = N && N.plaza;
     var map = window.roFieldMap || 'prt_fild08';
-    var ok = !!(window.roSouth && pl && pl.player && pl.walk && pl.walk.w > 200 && !(window.roGame && window.roGame()) && window.roFieldSP && window.roFieldSP[map] && window.roFieldSP[map].length);
+    var ok = !!(window.roSouth && pl && pl.player && pl.walk && pl.walk.w > 200 && !(window.roGame && window.roGame()) && (spOf(map) || []).length);
     if (!ok || (S && (S.pl !== pl || S.map !== map))) { if (S) teardown(); if (!ok) return; }
     if (!S) { S = setup(pl, map); if (!S) return; wireNet(); }
     try { step(dt); } catch (e) { window.__pmErr = e; }
