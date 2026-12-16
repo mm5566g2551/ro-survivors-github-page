@@ -7,7 +7,7 @@
   // 野外擊殺掉「該怪物的卡片」：官方掉率 0.01%（1/10000）。要調整就改這個數字。MVP 卡不掉（避免被拿來刷點數）。
   var CARD_RATE = 0.0001;
   var MOBCARD = null;
-  try { fetch('assets/mobcard.json?v=R324').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
+  try { fetch('assets/mobcard.json?v=R325').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
@@ -603,7 +603,7 @@
     else if (m.type === 'multi') { victims = list.filter(function (x) { return x.d <= reach; }).slice(0, 3).map(function (x) { return x.q; }); mul *= 0.8; }
     else { victims = S.mobs.filter(function (q) { return q.st !== 'dead' && !q.e.removed && dist(q.e.x, q.e.y, cx, cy) <= radius + (q.def.radius || 14); }).sort(function (a, b) { return dist(a.e.x, a.e.y, cx, cy) - dist(b.e.x, b.e.y, cx, cy); }).slice(0, 8); mul *= m.type === 'zone' ? 0.45 : m.type === 'orbit' ? 0.5 : 0.75; if (m.type === 'zone') ticks = 3; if (m.type === 'orbit') ticks = 2; }
     P.facingX = tgt.e.x - P.x; P.facingY = tgt.e.y - P.y;
-    try { if (m.kind === 'magic' && S.pl.classDef.castAction) P.cast(); else P.attack(); } catch (er) {}
+    try { if (!P.moving) { if (m.kind === 'magic' && S.pl.classDef.castAction) P.cast(); else P.attack(); } } catch (er) {}
     skSound(m, P.x, P.y);
     setTimeout(function () { if (S) skEffect(m, cx, cy, radius); }, 120);
     victims.forEach(function (v, vi) {
@@ -754,6 +754,8 @@
     s.hud.children[2].style.display = 'none';
     if (!dead && s.t - s.hurtAt > 5 && s.hp < s.maxHp) s.hp = Math.min(s.maxHp, s.hp + s.maxHp * 0.02 * dt);
 
+    // 走動時立刻解除出招動作鎖，腳步動畫不被卡住
+    if (P && P.moving && P.castLock > 0) P.castLock = 0;
     // 連線：廣播自己位置；決定主機（id 最小者）
     var peers = freshPeers(), me = myId(), host = me;
     peers.forEach(function (p) { if (p.id < host) host = p.id; });
@@ -821,7 +823,7 @@
         if (best) {
           s.atkAt = s.t + cdT;
           P.facingX = best.e.x - P.x; P.facingY = best.e.y - P.y;
-          try { if (!melee && pl.classDef.castAction) P.cast(); else P.attack(); } catch (er) {}
+          try { if (!P.moving) { if (!melee && pl.classDef.castAction) P.cast(); else P.attack(); } } catch (er) {}   // 走動中邊走邊打，不播固定的出招動作（否則會像卡住）
           var main = melee ? statOf(c, 'str') : Math.max(statOf(c, 'int'), statOf(c, 'dex'));
           var base = 5 + lv * 1.7 + main * 1.3, crit = Math.random() < 0.08, cmul = 1.7;
           if (cm) {
