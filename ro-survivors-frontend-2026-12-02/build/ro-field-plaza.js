@@ -7,7 +7,7 @@
   // 野外擊殺掉「該怪物的卡片」：官方掉率 0.01%（1/10000）。要調整就改這個數字。MVP 卡不掉（避免被拿來刷點數）。
   var CARD_RATE = 0.0001;
   var MOBCARD = null;
-  try { fetch('assets/mobcard.json?v=R321').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
+  try { fetch('assets/mobcard.json?v=R322').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
@@ -154,6 +154,7 @@
     S.mobs = [];
     try { S.net.close(); } catch (e) {}
     try { S.hud.remove(); } catch (e) {}
+    skTeardown();
     var d = document.getElementById('pm-dead'); if (d) d.remove();
     S = null;
   }
@@ -366,6 +367,243 @@
     return false;
   }
 
+  // ===== 野外技能欄：技能清單／冷卻／音效／特效沿用關卡（window.RO_K、roSkillXT/Dp），傷害用野外的戰鬥公式 =====
+  var SK_BASE = { knight: 'swordsman', crusader: 'swordsman', wizard: 'mage', sage: 'mage', hunter: 'archer', bard: 'archer', dancer: 'archer', priest: 'acolyte', monk: 'acolyte', assassin: 'thief', rogue: 'thief', blacksmith: 'merchant', alchemist: 'merchant', star_gladiator: 'taekwon', soul_linker: 'taekwon', kagerou: 'ninja', oboro: 'ninja', rebellion: 'gunslinger' };
+  var SK_TYPES = { single: 1, multi: 1, projectile: 1, aoe: 1, zone: 1, orbit: 1 };
+  var skMeta = {}, skFx = [], skUI = null, skSel = 0, skKeyBound = false;
+  function skJobChain(job) {
+    var out = [], seen = {}, j = job, guard = 0;
+    var base = {}; (window.RO_J3_JOBS || []).concat(window.RO_J4_JOBS || []).forEach(function (x) { if (x && x.id && x.base) base[x.id] = x.base; });
+    while (j && !seen[j] && guard++ < 8) { seen[j] = 1; out.push(j); j = base[j] || SK_BASE[j]; }
+    return out;
+  }
+  function skInfo(id) {
+    if (skMeta[id]) return skMeta[id];
+    var K = window.RO_K, def = K && K.yt && K.yt[id]; if (!def) return null;
+    var tags = []; try { tags = Object.keys(def.tags || {}).map(function (k) { return def.tags[k]; }); } catch (e) {}
+    var cdBase = 6, element = 'neutral';
+    try { var inst = def.create(); cdBase = inst.cdBase || 6; element = inst.element || 'neutral'; } catch (e) {}
+    var isMagic = tags.indexOf('magic') >= 0, ranged = !isMagic && (tags.indexOf('ranged_strike') >= 0 || tags.indexOf('projectile') >= 0);
+    var m = { id: id, def: def, type: def.type, tags: tags, icon: def.icon, element: element,
+      kind: isMagic ? 'magic' : ranged ? 'ranged' : 'melee', aura: tags.indexOf('aura') >= 0,
+      cd: Math.max(3, Math.min(12, cdBase * 0.7)) };
+    m.mult = 1.6 + m.cd * 0.35;
+    skMeta[id] = m; return m;
+  }
+  function skName(id) { try { return window.RO_K.skillName(id); } catch (e) { return id; } }
+  function skPool(job) {
+    var XT = window.roSkillXT || {}, Dp = window.roSkillDp || {}, seen = {}, out = [];
+    skJobChain(job).reverse().forEach(function (j) {
+      (XT[j] || []).concat(Dp[j] || []).forEach(function (id) {
+        if (seen[id]) return; seen[id] = 1;
+        var m = skInfo(id); if (m && m.def.kind === 'weapon' && SK_TYPES[m.type]) out.push(id);
+      });
+    });
+    return out;
+  }
+  function skLoad(c) {
+    var pool = skPool(c && c.job), key = 'ro-field-skills.v1.' + (c && c.id), ls = null;
+    try { ls = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+    var set = {}; pool.forEach(function (i) { set[i] = 1; });
+    var sl = [];
+    for (var i = 0; i < 4; i++) sl[i] = (ls && ls[i] && set[ls[i]]) ? ls[i] : null;
+    if (!ls) { pool.slice(0, 4).forEach(function (id, k) { sl[k] = id; }); }
+    return { pool: pool, slots: sl, key: key };
+  }
+  function skSave() { try { localStorage.setItem(S.sk.key, JSON.stringify(S.sk.slots)); } catch (e) {} }
+  function iconUrl(icon) {
+    try { var p = window.roLib.lib.manifest.icons[icon]; if (p) return 'assets/' + p; } catch (e) {}
+    return 'assets/icons/' + icon + '.png';
+  }
+  function skStyle() {
+    if (document.getElementById('pm-sk-style')) return;
+    var st = document.createElement('style'); st.id = 'pm-sk-style';
+    st.textContent = '#pm-sk{position:fixed;right:14px;bottom:20px;z-index:31;display:flex;gap:8px;align-items:flex-end;user-select:none;-webkit-user-select:none;touch-action:manipulation}' +
+      '#pm-sk .s{position:relative;width:54px;height:54px;border-radius:12px;background:rgba(20,24,40,.82);border:2px solid #c9b27a;box-shadow:0 2px 6px rgba(0,0,0,.5);overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center}' +
+      '#pm-sk .s img{width:40px;height:40px;image-rendering:pixelated;pointer-events:none}' +
+      '#pm-sk .s .k{position:absolute;left:4px;top:1px;font:bold 11px sans-serif;color:#fff;text-shadow:0 0 3px #000}' +
+      '#pm-sk .s .cd{position:absolute;left:0;bottom:0;width:100%;background:rgba(0,0,0,.65);height:0;pointer-events:none}' +
+      '#pm-sk .s .ct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 16px sans-serif;color:#fff;text-shadow:0 0 4px #000;pointer-events:none}' +
+      '#pm-sk .s.e{border-style:dashed;opacity:.6}#pm-sk .s:active{transform:scale(.94)}' +
+      '#pm-sk .g{width:34px;height:34px;border-radius:50%;background:rgba(20,24,40,.82);border:2px solid #c9b27a;color:#ffe9a8;font:bold 16px sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
+      '#pm-skp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;width:min(92vw,420px);max-height:80vh;background:#f6efdc;border:3px solid #7a5c2e;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.6);display:flex;flex-direction:column;font:14px sans-serif;color:#3a2c14}' +
+      '#pm-skp h4{margin:0;padding:10px 12px;background:#7a5c2e;color:#fff;font-size:15px;display:flex;justify-content:space-between}#pm-skp h4 b{cursor:pointer;padding:0 6px}' +
+      '#pm-skp .sl{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid #d8c9a6}' +
+      '#pm-skp .sl div{width:50px;height:50px;border:2px solid #b89c64;border-radius:10px;background:#fff8e6;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}' +
+      '#pm-skp .sl div.on{border-color:#d8451c;box-shadow:0 0 0 2px #ffb9a3}#pm-skp .sl img{width:38px;height:38px}#pm-skp .sl i{position:absolute;left:3px;top:0;font:bold 11px sans-serif;font-style:normal;color:#7a5c2e}' +
+      '#pm-skp .ls{overflow:auto;padding:6px 8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}' +
+      '#pm-skp .ls button{display:flex;gap:6px;align-items:center;text-align:left;background:#fffdf5;border:1px solid #d8c9a6;border-radius:8px;padding:5px 6px;font:13px sans-serif;color:#3a2c14;cursor:pointer}' +
+      '#pm-skp .ls button.u{background:#ffeab8;border-color:#b8863a}#pm-skp .ls img{width:30px;height:30px}#pm-skp .ls small{display:block;color:#8a7a58;font-size:11px}' +
+      '#pm-skp .f{padding:6px 12px;font-size:12px;color:#8a7a58;border-top:1px solid #d8c9a6}' +
+      '.pm-ring{position:absolute;left:0;top:0;pointer-events:none;border-radius:50%;z-index:3;border:3px solid #fff;box-shadow:0 0 12px currentColor}' +
+      '@media (max-width:600px){#pm-sk{right:8px;bottom:102px;gap:6px}#pm-sk .s{width:50px;height:50px}}';
+    document.head.appendChild(st);
+  }
+  function skBuild() {
+    skStyle();
+    var el = document.createElement('div'); el.id = 'pm-sk'; document.body.appendChild(el); skUI = el;
+    skRender();
+    if (!skKeyBound) {
+      skKeyBound = true;
+      window.addEventListener('keydown', function (e) {
+        if (!S || !S.sk) return;
+        var t = e.target, tn = t && t.tagName; if (tn === 'INPUT' || tn === 'TEXTAREA' || (t && t.isContentEditable)) return;
+        var k = e.key; if (k >= '1' && k <= '4' && !e.ctrlKey && !e.metaKey && !e.altKey) { skCast(+k - 1); }
+      });
+    }
+  }
+  function skRender() {
+    if (!skUI || !S || !S.sk) return;
+    var h = '';
+    for (var i = 0; i < 4; i++) {
+      var id = S.sk.slots[i], m = id && skInfo(id);
+      h += '<div class="s' + (m ? '' : ' e') + '" data-i="' + i + '"' + (m ? ' title="' + skName(id) + '"' : '') + '>' + (m ? '<img src="' + iconUrl(m.icon) + '" alt="">' : '') + '<span class="k">' + (i + 1) + '</span><div class="cd"></div><div class="ct"></div></div>';
+    }
+    h += '<div class="g" data-g="1" title="換技能">⚙</div>';
+    skUI.innerHTML = h;
+    skUI.onclick = function (ev) {
+      var t = ev.target.closest('[data-i],[data-g]'); if (!t) return;
+      if (t.getAttribute('data-g')) skPicker(); else skCast(+t.getAttribute('data-i'));
+    };
+  }
+  function skPicker() {
+    var old = document.getElementById('pm-skp'); if (old) { old.remove(); return; }
+    var box = document.createElement('div'); box.id = 'pm-skp'; document.body.appendChild(box);
+    function draw() {
+      var s = S && S.sk; if (!s) { box.remove(); return; }
+      var h = '<h4><span>技能設定（點格子再點技能）</span><b data-x="1">✕</b></h4><div class="sl">';
+      for (var i = 0; i < 4; i++) { var id = s.slots[i], m = id && skInfo(id); h += '<div class="' + (i === skSel ? 'on' : '') + '" data-s="' + i + '"><i>' + (i + 1) + '</i>' + (m ? '<img src="' + iconUrl(m.icon) + '" alt="">' : '') + '</div>'; }
+      h += '</div><div class="ls">';
+      s.pool.forEach(function (id) {
+        var m = skInfo(id), used = s.slots.indexOf(id) >= 0;
+        h += '<button data-k="' + id + '" class="' + (used ? 'u' : '') + '"><img src="' + iconUrl(m.icon) + '" alt=""><span>' + skName(id) + '<small>冷卻 ' + m.cd.toFixed(1) + ' 秒</small></span></button>';
+      });
+      h += '</div><div class="f">技能沿用關卡的職業技能；傷害依角色裝備／等級計算。電腦按 1–4 也可施放。</div>';
+      box.innerHTML = h;
+    }
+    box.onclick = function (ev) {
+      var t = ev.target.closest('[data-x],[data-s],[data-k]'); if (!t) return;
+      if (t.hasAttribute('data-x')) { box.remove(); return; }
+      if (t.hasAttribute('data-s')) { skSel = +t.getAttribute('data-s'); draw(); return; }
+      var id = t.getAttribute('data-k'), s = S.sk, at = s.slots.indexOf(id);
+      if (at >= 0) s.slots[at] = s.slots[skSel];
+      s.slots[skSel] = id; skSave(); skRender(); skSel = (skSel + 1) % 4; draw();
+    };
+    draw();
+  }
+  function skRing(x, y, r, color) {
+    try {
+      var el = document.createElement('div'); el.className = 'pm-ring'; el.style.color = color; el.style.borderColor = color;
+      document.getElementById('lobby-labels').appendChild(el);
+      var pl = S.pl, t0 = performance.now(), k0 = Math.max(40, r);
+      (function st() {
+        var k = (performance.now() - t0) / 450;
+        if (k >= 1 || !S || S.pl !== pl) { el.remove(); return; }
+        var w = k0 * (0.5 + k) * 0.9; el.style.width = el.style.height = w + 'px'; el.style.opacity = 1 - k;
+        try { pl.placeAbove(el, x, y, 0); } catch (e) {}
+        el.style.marginLeft = el.style.marginTop = (-w / 2) + 'px';
+        requestAnimationFrame(st);
+      })();
+    } catch (e) {}
+  }
+  var EL_COLOR = { fire: '#ff7a3a', water: '#5ab8ff', wind: '#8affb0', earth: '#c9a066', holy: '#fff2a0', ghost: '#c8a0ff', shadow: '#b090e0', poison: '#9be04a', neutral: '#ffffff' };
+  function skHostFx(e, x, y) {
+    try { var v = e && e.view; if (!v) return false; v.x = x; v.y = y; S.pl.entityLayer.addChild(v); skFx.push({ e: e, v: v, t: 0 }); return true; } catch (er) { return false; }
+  }
+  function skEffect(m, x, y, r) {
+    var ok = false;
+    try {
+      var K = window.RO_K, cfg = K.cfg(m.id), pl = S.pl;
+      if (cfg && typeof cfg.fx === 'function') {
+        var world = new Proxy({}, { get: function (t, k) {
+          if (k === 'world3d') return pl.world3d; if (k === 'player') return pl.player;
+          if (k === 'addFx') return function (e) { skHostFx(e, x, y); };
+          if (k === 'cylinder') return function (a, b, o) { try { return pl.world3d.addCylinder(a, b, o); } catch (er) {} };
+          return function () {}; } });
+        var e = cfg.fx(world, x, y, r); ok = !!e && !e.upright && skHostFx(e, x, y); // 直立型特效在野外視角會變成一條灰柱，改用光圈
+      }
+    } catch (er) { ok = false; }
+    if (!ok) skRing(x, y, r, EL_COLOR[m.element] || '#fff');
+  }
+  function skSound(m, x, y) {
+    var n = null; try { var cfg = window.RO_K.cfg(m.id); n = cfg && cfg.sound; } catch (e) {}
+    if (typeof n !== 'string' || !hasSnd(n)) n = m.kind === 'magic' ? 'ef_napalmbeat' : m.kind === 'ranged' ? 'hit_arrow' : 'hit_sword';
+    sfx(n, x, y, 0.9, 4);
+  }
+  function skBase(kind) {
+    var c = S.c, lv = (c && c.level) || 1, cm = combatOf(c);
+    var main = kind === 'melee' ? statOf(c, 'str') : Math.max(statOf(c, 'int'), statOf(c, 'dex'));
+    var base = 5 + lv * 1.7 + main * 1.3, crit = Math.random() < 0.08, cmul = 1.7;
+    if (cm) {
+      var A = kind === 'magic' ? (cm.matk || 0) * (cm.powerMagic || 1) : kind === 'ranged' ? (cm.atkRanged || 0) * (cm.powerRanged || 1) : (cm.atk || 0) * (cm.powerMelee || 1);
+      base = (5 + lv * 1.7 + A * 0.9) * (cm.damageMult || 1);
+      crit = Math.random() < Math.max(0.05, cm.critChance || 0); cmul = cm.critMult || 1.6;
+    }
+    return { d: Math.max(1, Math.round(base * (0.85 + Math.random() * 0.3) * (crit ? cmul : 1))), crit: crit };
+  }
+  function skHit(t, d, cr, kind) {
+    if (!S || t.st === 'dead' || t.e.removed) return;
+    hitSnd(t, kind, cr);
+    if (S.hostId === myId()) dmgMob(t, d, cr, myId());
+    else { floatText(t.e.x, t.e.y, String(d), cr ? 'crit' : ''); t.e.hp = Math.max(1, t.e.hp - d); S.net.send('hit', { id: myId(), mid: t.mid, dmg: d }); }
+  }
+  function skToast(txt) {
+    var el = document.createElement('div'); el.textContent = txt;
+    el.style.cssText = 'position:fixed;left:50%;bottom:38%;transform:translateX(-50%);z-index:45;background:rgba(0,0,0,.7);color:#fff;padding:6px 14px;border-radius:14px;font:14px sans-serif;pointer-events:none';
+    document.body.appendChild(el); setTimeout(function () { el.remove(); }, 900);
+  }
+  function skCast(i) {
+    if (!S || !S.sk || S.hp <= 0) return;
+    var id = S.sk.slots[i]; if (!id) { skPicker(); return; }
+    var m = skInfo(id); if (!m) return;
+    var now = performance.now(); if ((S.sk.cd[id] || 0) > now) return;
+    var P = S.pl.player, reach = m.kind === 'melee' ? 115 : 340;
+    var list = S.mobs.filter(function (q) { return q.st !== 'dead' && !q.e.removed; }).map(function (q) { return { q: q, d: dist(q.e.x, q.e.y, P.x, P.y) - (q.def.radius || 14) }; }).sort(function (a, b) { return a.d - b.d; });
+    var tgt = list[0] && list[0].d <= reach ? list[0].q : null;
+    if (!tgt) { skToast('範圍內沒有目標'); return; }
+    S.sk.cd[id] = now + m.cd * 1000; S.sk.cdTotal[id] = m.cd * 1000;
+    var cx = m.aura ? P.x : tgt.e.x, cy = m.aura ? P.y : tgt.e.y, radius = m.aura ? 150 : (m.type === 'aoe' || m.type === 'zone' ? 125 : 90);
+    var victims = [], mul = m.mult, ticks = 1;
+    if (m.type === 'single' || m.type === 'projectile') { victims = [tgt]; }
+    else if (m.type === 'multi') { victims = list.filter(function (x) { return x.d <= reach; }).slice(0, 3).map(function (x) { return x.q; }); mul *= 0.8; }
+    else { victims = S.mobs.filter(function (q) { return q.st !== 'dead' && !q.e.removed && dist(q.e.x, q.e.y, cx, cy) <= radius + (q.def.radius || 14); }).sort(function (a, b) { return dist(a.e.x, a.e.y, cx, cy) - dist(b.e.x, b.e.y, cx, cy); }).slice(0, 8); mul *= m.type === 'zone' ? 0.45 : m.type === 'orbit' ? 0.5 : 0.75; if (m.type === 'zone') ticks = 3; if (m.type === 'orbit') ticks = 2; }
+    P.facingX = tgt.e.x - P.x; P.facingY = tgt.e.y - P.y;
+    try { if (m.kind === 'magic' && S.pl.classDef.castAction) P.cast(); else P.attack(); } catch (er) {}
+    skSound(m, P.x, P.y);
+    setTimeout(function () { if (S) skEffect(m, cx, cy, radius); }, 120);
+    victims.forEach(function (v, vi) {
+      for (var tk = 0; tk < ticks; tk++) {
+        setTimeout(function (vv) {
+          var h = skBase(m.kind); skHit(vv, Math.max(1, Math.round(h.d * mul)), h.crit, m.kind);
+        }, 260 + vi * 70 + tk * 450, v);
+      }
+    });
+  }
+  function skTick(dt) {
+    if (!S) return;
+    if (!S.sk) { var c = S.c; if (!c || !c.job || !window.roSkillXT || !window.RO_K) return; S.sk = skLoad(c); S.sk.cd = {}; S.sk.cdTotal = {}; skBuild(); }
+    var now = performance.now();
+    if (skUI) {
+      var cells = skUI.querySelectorAll('.s');
+      for (var i = 0; i < cells.length; i++) {
+        var id = S.sk.slots[i], left = id ? (S.sk.cd[id] || 0) - now : 0, tot = (id && S.sk.cdTotal[id]) || 1;
+        var cd = cells[i].querySelector('.cd'), ct = cells[i].querySelector('.ct');
+        if (left > 0) { cd.style.height = Math.min(100, left / tot * 100) + '%'; ct.textContent = (left / 1000).toFixed(left > 9500 ? 0 : 1); }
+        else { cd.style.height = '0'; ct.textContent = ''; }
+      }
+    }
+    for (var f = skFx.length - 1; f >= 0; f--) {
+      var fx = skFx[f]; fx.t += dt * 1000; var dur = fx.e.duration || 600;
+      if (fx.t >= dur) { try { fx.v.removeFromParent(); fx.v.destroy({ children: true }); } catch (er) {} skFx.splice(f, 1); continue; }
+      try { fx.e.animate && fx.e.animate(fx.t / dur); } catch (er) {}
+    }
+  }
+  function skTeardown() {
+    try { if (skUI) skUI.remove(); } catch (e) {} skUI = null;
+    var p = document.getElementById('pm-skp'); if (p) p.remove();
+    skFx.forEach(function (fx) { try { fx.v.removeFromParent(); fx.v.destroy({ children: true }); } catch (e) {} }); skFx = [];
+  }
+
   function frame() {
     requestAnimationFrame(frame);
     var now = performance.now(), dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
@@ -375,6 +613,7 @@
     if (!ok || (S && (S.pl !== pl || S.map !== map))) { if (S) teardown(); if (!ok) return; }
     if (!S) { S = setup(pl, map); if (!S) return; wireNet(); }
     try { step(dt); } catch (e) { window.__pmErr = e; }
+    try { skTick(dt); } catch (e) { window.__pmErr = e; }
   }
 
   function moveMob(mo, tx, ty, sp, dt) {
