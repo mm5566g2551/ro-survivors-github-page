@@ -1,7 +1,7 @@
 /* 普隆德拉廣場的「傳送員」NPC：列出目前所有可以前往的野外／地下城地圖，點一下就飛過去。 */
 (function () {
   'use strict';
-  var ID = 'warper', SPRITE = 'npc_counselor', DX = 237, DY = 324;   // 相對廣場中心的位置（遠征隊長旁邊）
+  var ID = 'warper', SPRITE = 'npc_maid', DX = 237, DY = 324;   // 相對廣場中心的位置（遠征隊長旁邊）
   var EXCLUDE = { prontera: 1, prontera_plaza: 1 };
   var box = null;
 
