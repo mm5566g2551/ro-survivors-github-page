@@ -1,6 +1,6 @@
 // generado por game/pwa-plugin.ts: no editar a mano
-const SHELL = 'ro-shell-20261214-R315';
-const ASSETS = 'ro-assets-r281-nohans';
+const SHELL = 'ro-shell-20261214-R316';
+const ASSETS = 'ro-assets-r316-nohans';
 const FONTS = 'ro-fonts';
 const PRECACHE = JSON.parse(atob('W1siaW5kZXguaHRtbCIsNDg4NzVdLFsiYXBwLW1hbmlmZXN0Lmpzb24iLDY2NV0sWyJidWlsZC9CaXRtYXBGb250LUIyTUlxNTZOLmpzIiwxMzM2NF0sWyJidWlsZC9DYW52YXNQb29sLWJMcURXYlVxLmpzIiw3ODYyXSxbImJ1aWxkL0NhbnZhc1JlbmRlcmVyLUNWdEhtaTZZLmpzIiwxODgyN10sWyJidWlsZC9GaWx0ZXItQ2RnSFlVMHouanMiLDExMzFdLFsiYnVpbGQvUmVuZGVyVGFyZ2V0U3lzdGVtLURGdmhwNWR0LmpzIiw1NDIyNF0sWyJidWlsZC9UZXh0U3R5bGUtQ0s5TUs3dk8uanMiLDIyMTUyXSxbImJ1aWxkL1dlYkdMUmVuZGVyZXItRGphWlZQak0uanMiLDc0MTg5XSxbImJ1aWxkL1dlYkdQVVJlbmRlcmVyLURrd3drVl9TLmpzIiw1Njc3Nl0sWyJidWlsZC9icm93c2VyQWxsLTFRUXNpQXpHLmpzIiw0NDQ1NV0sWyJidWlsZC9nZXRQbzJUZXh0dXJlRnJvbVNvdXJjZS1CaUh3MDViay5qcyIsNzAwXSxbImJ1aWxkL2dldFRleGVsUmFuZ2VSZWN0cy1ENjRGZlRlVC5qcyIsMTA1NjJdLFsiYnVpbGQvbWFpbi1CNWZQWkgxTS5qcyIsMTgwNzIwNF0sWyJidWlsZC9tYWluLWhPY082cHp1LmNzcyIsMjUzMTQ1XSxbImJ1aWxkL3NvdWxfbGlua2VyLUpJN19aekZ3LmpzIiwzMjcyMzE2XSxbImJ1aWxkL3RhbGVudHMtQzNxZ2VhMDMuanMiLDk0NzZdLFsiYnVpbGQvd2Vid29ya2VyQWxsLUNLT1BOTm5WLmpzIiwxNTUwMl0sWyJhcHAtaWNvbnMvYXBwLXJvLTE5Mi5wbmciLDMwOTk0XSxbImFwcC1pY29ucy9hcHAtcm8tNTEyLnBuZyIsMTM3NjU0XSxbImFwcC1pY29ucy9hcHAtcm8tYXBwbGUtMTgwLnBuZyIsMjQ1OTFdLFsiYXBwLWljb25zL2FwcC1yby1tYXNrYWJsZS01MTIucG5nIiwxMDgwNzddLFsiYXBwLWljb25zL2Zhdmljb24tcm8tNjQucG5nIiw1MDA5XV0='));
 const SCOPE = new URL(self.registration.scope);
@@ -227,6 +227,23 @@ self.addEventListener('fetch', (e) => {
   }
   if (url.pathname === SCOPE.pathname + 'assets/manifest.json') {
     e.respondWith(networkFirst(req, ASSETS));
+    return;
+  }
+  // 地圖/怪物的資料表：永遠先走網路；以不含 ?query 的網址存檔，避免 ?v=Date.now() 每次都多存一份
+  if (url.pathname === SCOPE.pathname + 'assets/field-data.json' || url.pathname === SCOPE.pathname + 'assets/mobdefs-extra.json' || url.pathname === SCOPE.pathname + 'assets/maps-packed.json') {
+    e.respondWith((async () => {
+      const key = new Request(url.origin + url.pathname);
+      const cache = await openCache(ASSETS);
+      try {
+        const res = await fetch(req, { cache: 'no-store' });
+        if (res.ok && res.status === 200) store(cache, key, res.clone());
+        return res;
+      } catch (err) {
+        const hit = await cached(cache, key, { ignoreVary: true });
+        if (hit) return hit;
+        throw err;
+      }
+    })());
     return;
   }
   if (url.pathname.startsWith(SCOPE.pathname + 'assets/maps/')) {
