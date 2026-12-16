@@ -1,7 +1,7 @@
 /* 追加怪物定義（官方出沒表用到、但原遊戲沒有的怪）。圖在 assets/sprites，數值在 assets/mobdefs-extra.json */
 (function () {
   'use strict';
-  fetch('assets/mobdefs-extra.json?v=R326').then(function (r) { return r.json(); }).then(function (defs) {
+  fetch('assets/mobdefs-extra.json?v=R327').then(function (r) { return r.json(); }).then(function (defs) {
     var t0 = Date.now();
     (function merge() {
       var T = window.roMobTbl;

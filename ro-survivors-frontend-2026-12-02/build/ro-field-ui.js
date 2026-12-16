@@ -1,27 +1,38 @@
 /* 每張地圖的小地圖（右上角，在按鈕列下方）＋ 蒼蠅翅膀（地圖內隨機瞬移） */
 (function () {
   'use strict';
-  var TA = 32, box = null, cv = null, dots = null, label = null, wing = null, curPl = null, curKey = '', lastDraw = 0, wingAt = 0;
+  var TA = 32, box = null, cv = null, ttl = null, wing = null, curPl = null, curKey = '', wingAt = 0;
+  var img = null, imgKey = '', mask = null, zoom = 2, ZMAX = 5, curName = '';
+  try { var zs = +localStorage.getItem('ro-minimap-zoom'); if (zs >= 1 && zs <= ZMAX) zoom = zs; } catch (e) {}
   var narrow = function () { return window.innerWidth < 700; };
 
   (function css() {
     var st = document.createElement('style');
-    st.textContent = '#rmm{position:fixed;right:8px;top:54px;z-index:25;width:150px;pointer-events:none;font:11px sans-serif;color:#fff;text-shadow:0 0 3px #000}' +
-      '#rmm .f{position:relative;width:150px;height:150px;background:rgba(10,16,30,.55);border:1px solid rgba(255,255,255,.55);border-radius:6px;overflow:hidden}' +
-      '#rmm canvas{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated}' +
-      '#rmm .n{text-align:center;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-      '#rwing{position:fixed;right:8px;top:226px;z-index:26;pointer-events:auto;width:150px;padding:6px 0;border:1px solid rgba(255,255,255,.6);border-radius:6px;background:rgba(40,60,110,.85);color:#fff;font:bold 13px sans-serif;cursor:pointer}' +
+    st.textContent = '#rmm{position:fixed;right:8px;top:54px;z-index:25;width:160px;pointer-events:none;font:11px sans-serif;color:#fff}' +
+      '#rmm .w{border:2px solid rgba(255,255,255,.75);border-radius:10px;background:#050810;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.5)}' +
+      '#rmm .t{height:24px;line-height:24px;padding:0 7px;background:linear-gradient(#86a3e6,#3a5aa6);color:#fff;font:bold 12px sans-serif;text-shadow:0 1px 2px #000,0 0 3px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#rmm .f{position:relative;width:100%;aspect-ratio:1/1;background:#000;border-top:2px solid #0a0f20}' +
+      '#rmm canvas{position:absolute;left:0;top:0;width:100%;height:100%}' +
+      '#rmm .z{position:absolute;right:4px;bottom:4px;display:flex;gap:4px;pointer-events:auto}' +
+      '#rmm .z button{width:26px;height:22px;padding:0;border:1px solid #7d8fbf;border-radius:6px;background:linear-gradient(#fdfeff,#cdd8f0);color:#2a3f78;font:bold 15px/1 sans-serif;cursor:pointer}' +
+      '#rmm .z button:active{filter:brightness(.9)}' +
+      '#rwing{position:fixed;right:8px;top:236px;z-index:26;pointer-events:auto;width:160px;padding:6px 0;border:1px solid rgba(255,255,255,.6);border-radius:6px;background:rgba(40,60,110,.85);color:#fff;font:bold 13px sans-serif;cursor:pointer}' +
       '#rwing:active{filter:brightness(1.3)}#rwing[disabled]{opacity:.5}' +
-      '@media(max-width:700px){#rmm,#rmm .f{width:104px}#rmm .f{height:104px}#rwing{width:104px;top:176px;font-size:12px}}';
+      '@media(max-width:700px){#rmm,#rwing{width:112px}#rmm .t{font-size:10px;height:20px;line-height:20px}#rmm .z button{width:22px;height:18px;font-size:13px}#rwing{font-size:12px}}';
     document.head.appendChild(st);
   })();
 
   function ensure() {
     if (box) return;
     box = document.createElement('div'); box.id = 'rmm';
-    box.innerHTML = '<div class="f"><canvas class="m"></canvas><canvas class="d"></canvas></div><div class="n"></div>';
+    box.innerHTML = '<div class="w"><div class="t"></div><div class="f"><canvas></canvas><div class="z"><button data-z="-1" aria-label="縮小">−</button><button data-z="1" aria-label="放大">+</button></div></div></div>';
     document.body.appendChild(box);
-    cv = box.querySelector('.m'); dots = box.querySelector('.d'); label = box.querySelector('.n');
+    cv = box.querySelector('canvas'); ttl = box.querySelector('.t');
+    box.querySelector('.z').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      zoom = Math.max(1, Math.min(ZMAX, zoom + (+b.getAttribute('data-z')))); try { localStorage.setItem('ro-minimap-zoom', String(zoom)); } catch (e) {}
+      if (curPl) draw(curPl);
+    });
     wing = document.createElement('button'); wing.id = 'rwing'; wing.textContent = '🪽 蒼蠅翅膀';
     wing.addEventListener('click', flyWing);
     document.body.appendChild(wing);
@@ -29,19 +40,26 @@
   function remove() {
     if (box) { box.remove(); box = null; }
     if (wing) { wing.remove(); wing = null; }
-    curPl = null; curKey = '';
+    curPl = null; curKey = ''; img = null; imgKey = ''; mask = null;
   }
 
-  function drawBase(pl) {
-    var w = pl.walk, W = w.w, H = w.h;
-    cv.width = W; cv.height = H; dots.width = W; dots.height = H;
-    var ctx = cv.getContext('2d'), img = ctx.createImageData(W, H), d = img.data;
+  // 底圖：優先用該地圖的官方小地圖圖（assets/maps/<名>/minimap.png），沒有就退回可走區域遮罩
+  function loadBase(pl, mapKey) {
+    img = null; mask = null; imgKey = mapKey;
+    var im = new Image();
+    im.onload = function () { if (imgKey === mapKey) img = im; };
+    im.onerror = function () { if (imgKey === mapKey) mask = buildMask(pl); };
+    im.src = 'assets/maps/' + mapKey + '/minimap.png';
+  }
+  function buildMask(pl) {
+    var w = pl.walk, W = w.w, H = w.h, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var ctx = c.getContext('2d'), id = ctx.createImageData(W, H), d = id.data;
     for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
       var ok = false; try { ok = w.walkable((x + 0.5) * TA, (y + 0.5) * TA); } catch (e) {}
       var i = (y * W + x) * 4;
-      if (ok) { d[i] = 120; d[i + 1] = 150; d[i + 2] = 110; d[i + 3] = 230; } else { d[i + 3] = 0; }
+      if (ok) { d[i] = 150; d[i + 1] = 185; d[i + 2] = 120; d[i + 3] = 255; } else { d[i] = 20; d[i + 1] = 30; d[i + 2] = 60; d[i + 3] = 255; }
     }
-    ctx.putImageData(img, 0, 0);
+    ctx.putImageData(id, 0, 0); return c;
   }
 
   function warpRects() {
@@ -51,18 +69,39 @@
     return F.W[map].map(function (w) { return { x: w.x - w.sx, y: H - 1 - w.y - w.sy, w: w.sx * 2 + 1, h: w.sy * 2 + 1 }; });
   }
 
-  function drawDots(pl) {
-    var W = pl.walk.w, H = pl.walk.h, c = dots.getContext('2d'), P = pl.player;
-    c.clearRect(0, 0, W, H);
-    var r = Math.max(2, W / 70);
-    c.fillStyle = 'rgba(255,230,80,.85)';
-    warpRects().forEach(function (q) { c.fillRect(q.x, q.y, Math.max(2, q.w), Math.max(2, q.h)); });
-    function dot(x, y, col, rr) { c.fillStyle = col; c.beginPath(); c.arc(x / TA, y / TA, rr, 0, 6.283); c.fill(); }
-    try { var S = window.roPlazaMobsState && window.roPlazaMobsState(); if (S && S.pl === pl) S.mobs.forEach(function (m) { if (m.st !== 'dead') dot(m.e.x, m.e.y, '#ff4a4a', r * 0.8); }); } catch (e) {}
+  function draw(pl) {
+    if (!cv) return;
+    var W = pl.walk.w, H = pl.walk.h, P = pl.player, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var css = cv.clientWidth || 150, S = Math.round(css * dpr);
+    if (cv.width !== S) { cv.width = S; cv.height = S; }
+    var c = cv.getContext('2d'); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    c.fillStyle = '#000'; c.fillRect(0, 0, S, S);
+    var n = 1 / zoom, px = P.x / TA / W, py = P.y / TA / H;
+    var x0 = zoom === 1 ? 0 : px - n / 2, y0 = zoom === 1 ? 0 : py - n / 2;
+    var src = img || mask;
+    if (src) {
+      var iw = src.width || src.naturalWidth, ih = src.height || src.naturalHeight;
+      var sx = x0 * iw, sy = y0 * ih, sw = n * iw, sh = n * ih;
+      var cx0 = Math.max(sx, 0), cy0 = Math.max(sy, 0), cx1 = Math.min(sx + sw, iw), cy1 = Math.min(sy + sh, ih);
+      if (cx1 > cx0 && cy1 > cy0) c.drawImage(src, cx0, cy0, cx1 - cx0, cy1 - cy0, (cx0 - sx) / sw * S, (cy0 - sy) / sh * S, (cx1 - cx0) / sw * S, (cy1 - cy0) / sh * S);
+    }
+    function pt(wx, wy) { return [((wx / TA / W) - x0) / n * S, ((wy / TA / H) - y0) / n * S]; }
+    function dot(wx, wy, col, r) {
+      var q = pt(wx, wy); if (q[0] < -r || q[1] < -r || q[0] > S + r || q[1] > S + r) return;
+      c.beginPath(); c.arc(q[0], q[1], r, 0, 6.283); c.fillStyle = col; c.fill(); c.lineWidth = Math.max(1, dpr * 0.8); c.strokeStyle = 'rgba(0,0,0,.85)'; c.stroke();
+    }
+    var r = 3 * dpr;
+    try { var S1 = window.roPlazaMobsState && window.roPlazaMobsState(); if (S1 && S1.pl === pl) S1.mobs.forEach(function (m) { if (m.st !== 'dead') dot(m.e.x, m.e.y, '#ff2a2a', r * 0.85); }); } catch (e) {}
     try { pl.others.forEach(function (o) { if (o && typeof o.x === 'number') dot(o.x, o.y, '#5ee0ff', r); }); } catch (e) {}
-    try { var S2 = window.roPlazaMobsState && window.roPlazaMobsState(); if (S2 && S2.net) Object.keys(S2.net.peers).forEach(function (k) { var p = S2.net.peers[k]; dot(p.x, p.y, '#5ee0ff', r); }); } catch (e) {}
-    dot(P.x, P.y, '#ffffff', r * 1.3);
-    c.strokeStyle = '#000'; c.lineWidth = 1; c.beginPath(); c.arc(P.x / TA, P.y / TA, r * 1.3, 0, 6.283); c.stroke();
+    try { var S2 = window.roPlazaMobsState && window.roPlazaMobsState(); if (S2 && S2.net) Object.keys(S2.net.peers).forEach(function (k) { var pp = S2.net.peers[k]; dot(pp.x, pp.y, '#5ee0ff', r); }); } catch (e) {}
+    // 玩家：朝向箭頭（原版樣式：白底紅邊的箭頭）
+    var me = pt(P.x, P.y), ang = Math.atan2(P.facingY || 1, P.facingX || 0) + Math.PI / 2, k = dpr * 1.05;
+    c.save(); c.translate(me[0], me[1]); c.rotate(ang); c.scale(k, k);
+    c.beginPath(); c.moveTo(0, 9); c.lineTo(-6.5, -7); c.lineTo(0, -3); c.lineTo(6.5, -7); c.closePath();
+    c.fillStyle = '#fff'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = '#e02020'; c.stroke(); c.restore();
+    var cx = Math.floor(P.x / TA), cy = H - 1 - Math.floor(P.y / TA);
+    if (ttl) ttl.textContent = (curName || '') + ' (' + cx + ', ' + cy + ')';
+    if (wing) wing.style.top = (box.getBoundingClientRect().bottom + 6) + 'px';
   }
 
   function flyWing() {
@@ -103,9 +142,10 @@
       var N = window.__roNpc, pl = N && N.plaza, ingame = window.roGame && window.roGame();
       if (!pl || !pl.player || !pl.walk || ingame) { if (box) remove(); return; }
       ensure();
-      var key = (window.roSouth ? (window.roFieldMap || 'prt_fild08') : 'prontera') + ':' + pl.walk.w;
-      if (pl !== curPl || key !== curKey) { curPl = pl; curKey = key; drawBase(pl); label.textContent = (window.roSouth && window.roFieldName) || (pl.map && pl.map.name) || ''; }
-      drawDots(pl);
+      var mk = window.roSouth ? (window.roFieldMap || 'prt_fild08') : 'prontera';
+      var key = mk + ':' + pl.walk.w;
+      if (pl !== curPl || key !== curKey) { curPl = pl; curKey = key; curName = (window.roSouth && (window.roFieldName || (window.roFieldWarps && window.roFieldWarps.N[mk]))) || (pl.map && pl.map.name) || mk; loadBase(pl, mk); }
+      draw(pl);
     } catch (e) { window.__uiErr = e; }
-  }, 150);
+  }, 120);
 })();
