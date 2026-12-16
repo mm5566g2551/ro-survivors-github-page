@@ -7,7 +7,7 @@
   // 野外擊殺掉「該怪物的卡片」：官方掉率 0.01%（1/10000）。要調整就改這個數字。MVP 卡不掉（避免被拿來刷點數）。
   var CARD_RATE = 0.0001;
   var MOBCARD = null;
-  try { fetch('assets/mobcard.json?v=R322').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
+  try { fetch('assets/mobcard.json?v=R323').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
@@ -226,6 +226,7 @@
   }
 
   function floatText(x, y, txt, cls) {
+    if ((!cls || cls === 'crit' || cls === 'me') && /^\d+$/.test(txt)) { try { if (stageNum(x, y, +txt, cls)) return; } catch (e) {} }
     var pl = S.pl, el = document.createElement('div');
     el.className = 'pm-dmg ' + (cls || ''); el.textContent = txt;
     document.getElementById('lobby-labels').appendChild(el);
@@ -370,7 +371,7 @@
   // ===== 野外技能欄：技能清單／冷卻／音效／特效沿用關卡（window.RO_K、roSkillXT/Dp），傷害用野外的戰鬥公式 =====
   var SK_BASE = { knight: 'swordsman', crusader: 'swordsman', wizard: 'mage', sage: 'mage', hunter: 'archer', bard: 'archer', dancer: 'archer', priest: 'acolyte', monk: 'acolyte', assassin: 'thief', rogue: 'thief', blacksmith: 'merchant', alchemist: 'merchant', star_gladiator: 'taekwon', soul_linker: 'taekwon', kagerou: 'ninja', oboro: 'ninja', rebellion: 'gunslinger' };
   var SK_TYPES = { single: 1, multi: 1, projectile: 1, aoe: 1, zone: 1, orbit: 1 };
-  var skMeta = {}, skFx = [], skUI = null, skSel = 0, skKeyBound = false;
+  var skMeta = {}, skUI = null, skSel = 0, skKeyBound = false;
   function skJobChain(job) {
     var out = [], seen = {}, j = job, guard = 0;
     var base = {}; (window.RO_J3_JOBS || []).concat(window.RO_J4_JOBS || []).forEach(function (x) { if (x && x.id && x.base) base[x.id] = x.base; });
@@ -436,7 +437,7 @@
       '#pm-skp .ls button.u{background:#ffeab8;border-color:#b8863a}#pm-skp .ls img{width:30px;height:30px}#pm-skp .ls small{display:block;color:#8a7a58;font-size:11px}' +
       '#pm-skp .f{padding:6px 12px;font-size:12px;color:#8a7a58;border-top:1px solid #d8c9a6}' +
       '.pm-ring{position:absolute;left:0;top:0;pointer-events:none;border-radius:50%;z-index:3;border:3px solid #fff;box-shadow:0 0 12px currentColor}' +
-      '@media (max-width:600px){#pm-sk{right:8px;bottom:102px;gap:6px}#pm-sk .s{width:50px;height:50px}}';
+      '@media (max-width:600px){#pm-sk{right:8px;bottom:122px;gap:6px}#pm-sk .s{width:50px;height:50px}}';
     document.head.appendChild(st);
   }
   function skBuild() {
@@ -507,22 +508,54 @@
     } catch (e) {}
   }
   var EL_COLOR = { fire: '#ff7a3a', water: '#5ab8ff', wind: '#8affb0', earth: '#c9a066', holy: '#fff2a0', ghost: '#c8a0ff', shadow: '#b090e0', poison: '#9be04a', neutral: '#ffffff' };
-  function skHostFx(e, x, y) {
-    try { var v = e && e.view; if (!v) return false; v.x = x; v.y = y; S.pl.entityLayer.addChild(v); skFx.push({ e: e, v: v, t: 0 }); return true; } catch (er) { return false; }
+  // ── 關卡引擎的特效 / 傷害數字：用關卡的 Game 類別當原型建一個「假世界」，直接呼叫關卡自己的 addNumber / addFx / placeOverlay ──
+  var skW = null;
+  function skWorld() {
+    var pl = S && S.pl; if (!pl || !pl.world3d) return null;
+    if (skW && skW._pl === pl) return skW;
+    if (skW) { try { ['fxLayer', 'warnLayer', 'numberLayer'].forEach(function (k) { var c = skW[k]; c.removeFromParent(); c.destroy({ children: true }); }); } catch (e) {} skW = null; }
+    var GC = window.roGameCls; if (!GC) return null;
+    try {
+      var C = pl.entityLayer.constructor, w = Object.create(GC.prototype);
+      var host = window.roEs && window.roEs.stage; if (!host) return null;
+      var lay = function () { var c = new C(); host.addChild(c); return c; };
+      Object.assign(w, {
+        _pl: pl, world3d: pl.world3d, entityLayer: pl.entityLayer, fxLayer: lay(), warnLayer: lay(), numberLayer: lay(),
+        fx: [], numbers: [], projectiles: [], enemies: [], pickups: [], player: pl.player, hp: 100, time: 0, weapons: [], casts: [], cylinders: [],
+        placeHpBars: function () {}, placePlayerBar: function () {}, shake: function () {}, schedule: function () {}
+      });
+      skW = new Proxy(w, { get: function (t, k) {
+        if (k in t) return t[k];
+        if (typeof k === 'symbol' || k === 'then') return undefined;
+        return function () {};
+      } });
+      skW._pl = pl; return skW;
+    } catch (e) { return null; }
+  }
+  window.roPlazaSkW = function () { return skW; };
+  function stageNum(x, y, v, cls) {
+    var w = skWorld(); if (!w) return false;
+    var crit = cls === 'crit', n = w.addNumber(v, x, y, 50, crit ? 0xffe066 : cls === 'me' ? 0xff6a6a : 0xffffff, crit ? 1.8 : 1.6, crit);
+    return !!n;
   }
   function skEffect(m, x, y, r) {
     var ok = false;
     try {
-      var K = window.RO_K, cfg = K.cfg(m.id), pl = S.pl;
-      if (cfg && typeof cfg.fx === 'function') {
-        var world = new Proxy({}, { get: function (t, k) {
-          if (k === 'world3d') return pl.world3d; if (k === 'player') return pl.player;
-          if (k === 'addFx') return function (e) { skHostFx(e, x, y); };
-          if (k === 'cylinder') return function (a, b, o) { try { return pl.world3d.addCylinder(a, b, o); } catch (er) {} };
-          return function () {}; } });
-        var e = cfg.fx(world, x, y, r); ok = !!e && !e.upright && skHostFx(e, x, y); // 直立型特效在野外視角會變成一條灰柱，改用光圈
+      var K = window.RO_K, cfg = K.cfg(m.id), w = skWorld();
+      if (cfg && typeof cfg.fx === 'function' && w) {
+        // 關卡內各技能的 fx 參數不同：0=無視覺、1=只吃 world(用 player 位置)、3/4=(world,x,y[,r])、5 且是 projectile=(world,起x,起y,終x,終y)
+        var ar = cfg.fx.length, P = S.pl.player, before = w.fx.length, e = null;
+        if (ar === 1) e = cfg.fx(w);
+        else if (ar === 3 || ar === 4) e = cfg.fx(w, x, y, r);
+        else if (ar === 5 && m.type === 'projectile') {   // 弓箭：(world, 起點, 終點, 左右, 飛行ms, 第幾支)
+          var fl = (cfg.flight || 0.13) * 1000, gap = (cfg.gap || 0.05) * 1000;
+          var shoot = function (i) { try { var ww = skWorld(); if (!ww) return; var ee = cfg.fx(ww, { x: P.x, y: P.y }, { x: x, y: y }, i % 2 ? -1 : 1, fl, i); if (ee && ee.view && ww.fx.indexOf(ee) < 0) ww.addFx(ee); } catch (er) {} };
+          shoot(0); setTimeout(function () { shoot(1); }, gap + 30); e = null; before = -1;
+        }
+        if (e && e.view && w.fx.indexOf(e) < 0) w.addFx(e);
+        ok = w.fx.length > before;
       }
-    } catch (er) { ok = false; }
+    } catch (er) { ok = false; window.__pmErr = String(er && er.stack || er).slice(0, 300); }
     if (!ok) skRing(x, y, r, EL_COLOR[m.element] || '#fff');
   }
   function skSound(m, x, y) {
@@ -581,6 +614,7 @@
   }
   function skTick(dt) {
     if (!S) return;
+    var w = skW; if (w) { try { w.time += dt; w.updateFxList(dt * 1000); w.placeOverlay(); } catch (er) { window.__pmErr = String(er && er.stack || er).slice(0, 300); } }
     if (!S.sk) { var c = S.c; if (!c || !c.job || !window.roSkillXT || !window.RO_K) return; S.sk = skLoad(c); S.sk.cd = {}; S.sk.cdTotal = {}; skBuild(); }
     var now = performance.now();
     if (skUI) {
@@ -592,16 +626,12 @@
         else { cd.style.height = '0'; ct.textContent = ''; }
       }
     }
-    for (var f = skFx.length - 1; f >= 0; f--) {
-      var fx = skFx[f]; fx.t += dt * 1000; var dur = fx.e.duration || 600;
-      if (fx.t >= dur) { try { fx.v.removeFromParent(); fx.v.destroy({ children: true }); } catch (er) {} skFx.splice(f, 1); continue; }
-      try { fx.e.animate && fx.e.animate(fx.t / dur); } catch (er) {}
-    }
   }
   function skTeardown() {
     try { if (skUI) skUI.remove(); } catch (e) {} skUI = null;
     var p = document.getElementById('pm-skp'); if (p) p.remove();
-    skFx.forEach(function (fx) { try { fx.v.removeFromParent(); fx.v.destroy({ children: true }); } catch (e) {} }); skFx = [];
+    if (skW) { try { ['fxLayer', 'warnLayer', 'numberLayer'].forEach(function (k) { var c = skW[k]; c.removeFromParent(); c.destroy({ children: true }); }); } catch (e) {} }
+    skW = null;
   }
 
   function frame() {
