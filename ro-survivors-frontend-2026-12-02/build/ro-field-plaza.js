@@ -4,6 +4,10 @@
   'use strict';
   window.roPlazaMobs = true;
   var AGGRO = 260, ACTIVE = 2200, LEASH = 900, TA = 32, DESPAWN = 3400;
+  // 野外擊殺掉「該怪物的卡片」：官方掉率 0.01%（1/10000）。要調整就改這個數字。MVP 卡不掉（避免被拿來刷點數）。
+  var CARD_RATE = 0.0001;
+  var MOBCARD = null;
+  try { fetch('assets/mobcard.json?v=R317').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
@@ -206,6 +210,27 @@
     var b = Math.max(1, def.exp * 3), j = Math.max(1, def.exp * 2);
     S.pend.b += b; S.pend.j += j; S.pend.k++; S.kills++;
     floatText(x, y, '+' + b + ' EXP', 'exp');
+    rollCard(def, x, y);
+  }
+
+  // 卡片掉落：直接寫進角色的 cards（和 GM 給卡同一份資料），並存檔
+  function rollCard(def, x, y) {
+    try {
+      var id = MOBCARD && def && MOBCARD[def.id];
+      if (!id || Math.random() >= CARD_RATE || !S || !S.c) return;
+      if (window.roIsMvpCard && window.roIsMvpCard(id)) return;
+      // S.c 是從 localStorage 讀出的副本；卡片要寫進遊戲目前使用的那份角色資料，避免之後被舊資料蓋掉
+      var c = S.c, live = null;
+      try { live = window.roCharById && window.roCharById(c.id); } catch (e) {}
+      var tgt = live || c; if (!tgt.cards) tgt.cards = {};
+      tgt.cards[id] = (tgt.cards[id] || 0) + 1;
+      c.cards = tgt.cards; // 兩份共用同一個物件
+      if (window.roAddExp) window.roAddExp(tgt, 0, 0); // 內部會存檔
+      var nm = String(id);
+      try { var r = window.roGMItemSearch && window.roGMItemSearch(String(id)); if (r && r[0]) nm = String(r[0][1]).replace('（卡片）', ''); } catch (e) {}
+      floatText(x, y - 30, '獲得 ' + nm, 'crit');
+      try { if (window.roFlushSave) window.roFlushSave(); } catch (e) {}
+    } catch (e) { window.__pmErr = e; }
   }
 
   function dmgMob(m, dmg, crit, by, silent) {
