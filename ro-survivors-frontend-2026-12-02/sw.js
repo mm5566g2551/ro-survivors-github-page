@@ -1,5 +1,5 @@
 // generado por game/pwa-plugin.ts: no editar a mano
-const SHELL = 'ro-shell-20261214-R314';
+const SHELL = 'ro-shell-20261214-R315';
 const ASSETS = 'ro-assets-r281-nohans';
 const FONTS = 'ro-fonts';
 const PRECACHE = JSON.parse(atob('W1siaW5kZXguaHRtbCIsNDg4NzVdLFsiYXBwLW1hbmlmZXN0Lmpzb24iLDY2NV0sWyJidWlsZC9CaXRtYXBGb250LUIyTUlxNTZOLmpzIiwxMzM2NF0sWyJidWlsZC9DYW52YXNQb29sLWJMcURXYlVxLmpzIiw3ODYyXSxbImJ1aWxkL0NhbnZhc1JlbmRlcmVyLUNWdEhtaTZZLmpzIiwxODgyN10sWyJidWlsZC9GaWx0ZXItQ2RnSFlVMHouanMiLDExMzFdLFsiYnVpbGQvUmVuZGVyVGFyZ2V0U3lzdGVtLURGdmhwNWR0LmpzIiw1NDIyNF0sWyJidWlsZC9UZXh0U3R5bGUtQ0s5TUs3dk8uanMiLDIyMTUyXSxbImJ1aWxkL1dlYkdMUmVuZGVyZXItRGphWlZQak0uanMiLDc0MTg5XSxbImJ1aWxkL1dlYkdQVVJlbmRlcmVyLURrd3drVl9TLmpzIiw1Njc3Nl0sWyJidWlsZC9icm93c2VyQWxsLTFRUXNpQXpHLmpzIiw0NDQ1NV0sWyJidWlsZC9nZXRQbzJUZXh0dXJlRnJvbVNvdXJjZS1CaUh3MDViay5qcyIsNzAwXSxbImJ1aWxkL2dldFRleGVsUmFuZ2VSZWN0cy1ENjRGZlRlVC5qcyIsMTA1NjJdLFsiYnVpbGQvbWFpbi1CNWZQWkgxTS5qcyIsMTgwNzIwNF0sWyJidWlsZC9tYWluLWhPY082cHp1LmNzcyIsMjUzMTQ1XSxbImJ1aWxkL3NvdWxfbGlua2VyLUpJN19aekZ3LmpzIiwzMjcyMzE2XSxbImJ1aWxkL3RhbGVudHMtQzNxZ2VhMDMuanMiLDk0NzZdLFsiYnVpbGQvd2Vid29ya2VyQWxsLUNLT1BOTm5WLmpzIiwxNTUwMl0sWyJhcHAtaWNvbnMvYXBwLXJvLTE5Mi5wbmciLDMwOTk0XSxbImFwcC1pY29ucy9hcHAtcm8tNTEyLnBuZyIsMTM3NjU0XSxbImFwcC1pY29ucy9hcHAtcm8tYXBwbGUtMTgwLnBuZyIsMjQ1OTFdLFsiYXBwLWljb25zL2FwcC1yby1tYXNrYWJsZS01MTIucG5nIiwxMDgwNzddLFsiYXBwLWljb25zL2Zhdmljb24tcm8tNjQucG5nIiw1MDA5XV0='));
@@ -69,6 +69,8 @@ async function warm(gen, urls) {
   for (const u of urls) {
     if (gen !== warmGen) return;
     try {
+      const pm = new URL(u).pathname.slice(SCOPE.pathname.length).match(/^assets\/maps\/([^/]+)\//);
+      if (pm && (await packedNames()).has(pm[1])) { await getPack(pm[1]).catch(() => {}); continue; }
       if (await cached(cache, u, { ignoreVary: true })) continue;
       const net = new URL(u);
       net.searchParams.set('v', ASSETS);
@@ -143,6 +145,57 @@ async function staleWhileRevalidate(req, cacheName) {
   return net;
 }
 
+
+// ---- 地圖壓縮包：assets/maps/<名>.pack 內含該地圖全部檔案（含模型貼圖 mt/），這裡拆開供應，讓部署檔案數維持在上限內 ----
+const MIME = { json: 'application/json', png: 'image/png', jpg: 'image/jpeg', bin: 'application/octet-stream' };
+let packedSet = null;
+const packLoaded = new Map();
+async function packedNames() {
+  if (!packedSet) {
+    packedSet = (async () => {
+      try {
+        const u = new URL('assets/maps-packed.json', SCOPE).href;
+        const res = await fetch(u + '?v=' + ASSETS, { cache: 'no-cache' });
+        return new Set(res.ok ? await res.json() : []);
+      } catch { return new Set(); }
+    })();
+    packedSet.then((s) => { if (!s.size) packedSet = null; });
+  }
+  return packedSet;
+}
+function getPack(name) {
+  const hit = packLoaded.get(name);
+  if (hit) { packLoaded.delete(name); packLoaded.set(name, hit); return hit; }
+  const p = (async () => {
+    const u = new URL('assets/maps/' + name + '.pack', SCOPE).href;
+    const cache = await openCache(ASSETS);
+    let res = await cached(cache, u, { ignoreVary: true });
+    if (!res) {
+      res = await fetch(u + '?v=' + ASSETS);
+      if (!res.ok) throw new Error('pack ' + res.status);
+      store(cache, u, res.clone());
+    }
+    const buf = await res.arrayBuffer();
+    const hl = new DataView(buf).getUint32(0, true);
+    const idx = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, hl))).f;
+    return { buf, idx, base: 4 + hl };
+  })();
+  packLoaded.set(name, p);
+  p.catch(() => packLoaded.delete(name));
+  while (packLoaded.size > 2) packLoaded.delete(packLoaded.keys().next().value);   // 只留最近 2 包，省手機記憶體
+  return p;
+}
+async function packResponse(name, file) {
+  const pk = await getPack(name);
+  const ent = pk.idx[file];
+  if (!ent) return new Response('not found', { status: 404 });
+  const [off, len, , z, mime] = ent;
+  let body = new Uint8Array(pk.buf, pk.base + off, len);
+  if (z) body = new Uint8Array(await new Response(new Blob([body]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+  const ext = file.slice(file.lastIndexOf('.') + 1);
+  return new Response(body, { status: 200, headers: { 'Content-Type': mime || MIME[ext] || 'application/octet-stream', 'Cache-Control': 'max-age=31536000' } });
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   // la música va por <audio>, que pide trozos (Range): esa la sirve la red tal cual
@@ -175,6 +228,19 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname === SCOPE.pathname + 'assets/manifest.json') {
     e.respondWith(networkFirst(req, ASSETS));
     return;
+  }
+  if (url.pathname.startsWith(SCOPE.pathname + 'assets/maps/')) {
+    const m = url.pathname.slice((SCOPE.pathname + 'assets/maps/').length).match(/^([^/]+)\/(.+)$/);
+    if (m) {
+      e.respondWith((async () => {
+        const names = await packedNames();
+        if (names.has(m[1])) {
+          try { return await packResponse(m[1], m[2]); } catch { /* 包壞了就走一般路徑 */ }
+        }
+        return cacheFirst(req, ASSETS, ASSETS);
+      })());
+      return;
+    }
   }
   if (url.pathname.startsWith(SCOPE.pathname + 'assets/')) {
     e.respondWith(cacheFirst(req, ASSETS, ASSETS));
