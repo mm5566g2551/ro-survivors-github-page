@@ -1,1 +1,45 @@
-{"name":"yuno_fild07","collision":{"file":"walk.bin","w":400,"h":400},"altitude":{"file":"altitude.bin","w":400,"h":400},"width":200,"height":200,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["필드바닥\\슈발츠풀바닥01.bmp","필드바닥\\슈발츠절벽01.bmp","필드바닥\\슈발츠절벽03.bmp","필드바닥\\슈발츠절벽02.bmp","필드바닥\\슈발츠풀바닥04.bmp","필드바닥\\슈발츠풀바닥02.bmp","필드바닥\\유노추가04.bmp","필드바닥\\유노추가05.bmp","필드바닥\\유노추가07.bmp","필드바닥\\유노추가08.bmp","필드바닥\\유노추가06.bmp","필드바닥\\유노추가09.bmp","backside.bmp","기타마을내부\\ingla_cat07.bmp","필드바닥\\현자마을블럭01.bmp","필드바닥\\현자마을블럭08.bmp","필드바닥\\현자마을블럭09.bmp","필드바닥\\슈발츠풀바닥03.bmp"]}
+{
+ "name": "yuno_fild07",
+ "collision": {
+  "file": "walk.bin",
+  "w": 400,
+  "h": 400
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 400,
+  "h": 400
+ },
+ "width": 200,
+ "height": 200,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "필드바닥\\슈발츠풀바닥01.bmp",
+  "필드바닥\\슈발츠절벽01.bmp",
+  "필드바닥\\슈발츠절벽03.bmp",
+  "필드바닥\\슈발츠절벽02.bmp",
+  "필드바닥\\슈발츠풀바닥04.bmp",
+  "필드바닥\\슈발츠풀바닥02.bmp",
+  "필드바닥\\유노추가04.bmp",
+  "필드바닥\\유노추가05.bmp",
+  "필드바닥\\유노추가07.bmp",
+  "필드바닥\\유노추가08.bmp",
+  "필드바닥\\유노추가06.bmp",
+  "필드바닥\\유노추가09.bmp",
+  "backside.bmp",
+  "기타마을내부\\ingla_cat07.bmp",
+  "필드바닥\\현자마을블럭01.bmp",
+  "필드바닥\\현자마을블럭08.bmp",
+  "필드바닥\\현자마을블럭09.bmp",
+  "필드바닥\\슈발츠풀바닥03.bmp"
+ ],
+ "models": "models.json"
+}

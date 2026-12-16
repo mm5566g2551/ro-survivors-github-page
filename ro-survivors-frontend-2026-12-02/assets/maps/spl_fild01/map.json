@@ -1,1 +1,48 @@
-{"name":"spl_fild01","collision":{"file":"walk.bin","w":400,"h":400},"altitude":{"file":"altitude.bin","w":400,"h":400},"width":200,"height":200,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["backside.bmp","fild02\\jt_campf_002.bmp","fild02\\jt_spf002.bmp","fild02\\jt_campf_012.bmp","fild02\\jt_campf_001.bmp","fild02\\jt_campf_005.bmp","fild02\\jt_campf_006.bmp","fild02\\jt_spf003.bmp","fild02\\jt_spf004.bmp","fild02\\jt_spf006.bmp","fild02\\jt_spf001.bmp","fild02\\jt_campf_011.bmp","fild02\\jt_spf005.bmp","fild02\\jt_campf_017.bmp","fild02\\jt_campf_018.bmp","fild02\\nyd_dun03.bmp","fild02\\nyd_dun05.bmp","fild02\\nyd_dun02.bmp","fild02\\nyd_dun04.bmp","fild02\\nyd_dun01.bmp","water"]}
+{
+ "name": "spl_fild01",
+ "collision": {
+  "file": "walk.bin",
+  "w": 400,
+  "h": 400
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 400,
+  "h": 400
+ },
+ "width": 200,
+ "height": 200,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "backside.bmp",
+  "fild02\\jt_campf_002.bmp",
+  "fild02\\jt_spf002.bmp",
+  "fild02\\jt_campf_012.bmp",
+  "fild02\\jt_campf_001.bmp",
+  "fild02\\jt_campf_005.bmp",
+  "fild02\\jt_campf_006.bmp",
+  "fild02\\jt_spf003.bmp",
+  "fild02\\jt_spf004.bmp",
+  "fild02\\jt_spf006.bmp",
+  "fild02\\jt_spf001.bmp",
+  "fild02\\jt_campf_011.bmp",
+  "fild02\\jt_spf005.bmp",
+  "fild02\\jt_campf_017.bmp",
+  "fild02\\jt_campf_018.bmp",
+  "fild02\\nyd_dun03.bmp",
+  "fild02\\nyd_dun05.bmp",
+  "fild02\\nyd_dun02.bmp",
+  "fild02\\nyd_dun04.bmp",
+  "fild02\\nyd_dun01.bmp",
+  "water"
+ ],
+ "models": "models.json"
+}

@@ -1,1 +1,33 @@
-{"name":"prt_sewb1","collision":{"file":"walk.bin","w":320,"h":320},"altitude":{"file":"altitude.bin","w":320,"h":320},"width":160,"height":160,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["backside.bmp","필드바닥\\prt_지하02.bmp","필드바닥\\prt_지하03.bmp","필드바닥\\prt_지하01.bmp","필드바닥\\prt_지하04.bmp","water"]}
+{
+ "name": "prt_sewb1",
+ "collision": {
+  "file": "walk.bin",
+  "w": 320,
+  "h": 320
+ },
+ "altitude": {
+  "file": "altitude.bin",
+  "w": 320,
+  "h": 320
+ },
+ "width": 160,
+ "height": 160,
+ "lightmapCell": 6,
+ "atlas": "atlas.png",
+ "cells": "cells.bin",
+ "heights": "heights.bin",
+ "walls": "walls.bin",
+ "zoom": 10.0,
+ "shadow": "shadow.png",
+ "light": "light.png",
+ "minimap": "minimap.png",
+ "textures": [
+  "backside.bmp",
+  "필드바닥\\prt_지하02.bmp",
+  "필드바닥\\prt_지하03.bmp",
+  "필드바닥\\prt_지하01.bmp",
+  "필드바닥\\prt_지하04.bmp",
+  "water"
+ ],
+ "models": "models.json"
+}
