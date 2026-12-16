@@ -7,7 +7,7 @@
   // 野外擊殺掉「該怪物的卡片」：官方掉率 0.01%（1/10000）。要調整就改這個數字。MVP 卡不掉（避免被拿來刷點數）。
   var CARD_RATE = 0.0001;
   var MOBCARD = null;
-  try { fetch('assets/mobcard.json?v=R318').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
+  try { fetch('assets/mobcard.json?v=R319').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
@@ -189,7 +189,39 @@
     document.getElementById('lobby-labels').appendChild(bar);
     var m = { e: e, def: def, mid: mid, bar: bar, st: 'idle', cd: 0, atkT: 0, hitDone: true, deadT: 0, hx: x, hy: y, wt: Math.random() * 2, wx: 0, wy: 0, walking: false, by: {}, tx: x, ty: y, code: 0, seen: performance.now() };
     S.mobs.push(m); S.byId[mid] = m;
+    try { if (window.roSfx) { warmBase(); warmMob(def); } } catch (er) {}
     return m;
+  }
+
+  // ===== 音效：沿用關卡的音效管理器（window.roSfx），名稱規則同 assets/sounds =====
+  var SNDSET = null;
+  try { fetch('assets/manifest.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { SNDSET = (d && d.sounds) || null; }).catch(function () {}); } catch (e) {}
+  var sfxAt = {};
+  function hasSnd(n) { return !!(SNDSET && SNDSET[n]); }
+  function sfx(name, x, y, vol, prio) {
+    try {
+      var M = window.roSfx; if (!M || !name) return;
+      var k = 1;
+      if (x != null && S && S.pl && S.pl.player) { var d = Math.hypot(x - S.pl.player.x, y - S.pl.player.y); k = Math.max(0, 1 - d / 900); if (k < 0.08) return; }
+      var now = performance.now(); if (sfxAt[name] && now - sfxAt[name] < 70) return; sfxAt[name] = now;
+      M.play(name, Math.max(0.001, (vol == null ? 0.8 : vol) * k), prio || 3);
+    } catch (e) {}
+  }
+  function mobSnd(def, kind) {
+    var k = String((def && def.id) || '').toLowerCase();
+    var names = kind === 'die' ? [k + '_die', k + '_die1'] : [k + '_' + kind];
+    for (var i = 0; i < names.length; i++) if (hasSnd(names[i])) return names[i];
+    return null;
+  }
+  // 預熱：第一次播放會先載入音檔，所以怪物出現時先載入
+  var warmed = {};
+  function warmMob(def) {
+    var k = String((def && def.id) || '').toLowerCase(); if (!k || warmed[k]) return; warmed[k] = 1;
+    ['damage', 'die', 'attack'].forEach(function (t) { var n = mobSnd(def, t); if (n) try { window.roSfx.play(n, 0.001, 1); } catch (e) {} });
+  }
+  function warmBase() {
+    if (warmed.__base) return; warmed.__base = 1;
+    ['hit_sword', 'hit_arrow', 'ef_napalmbeat', 'ef_hit2', 'ef_hit4', 'monster_flesh'].forEach(function (n) { try { window.roSfx.play(n, 0.001, 1); } catch (e) {} });
   }
 
   function floatText(x, y, txt, cls) {
@@ -250,18 +282,29 @@
     } catch (e) { window.__pmErr = e; }
   }
 
+  // 打擊聲：武器聲 + 怪物受擊聲（沒有專屬受擊聲就用肉體聲）
+  function hitSnd(m, kind, crit) {
+    var e = m.e;
+    sfx(kind === 'ranged' ? 'hit_arrow' : kind === 'magic' ? 'ef_napalmbeat' : 'hit_sword', e.x, e.y, 0.85, 3);
+    if (crit) sfx('ef_hit4', e.x, e.y, 0.7, 3);
+    var dn = mobSnd(m.def, 'damage');
+    sfx(dn || 'monster_flesh', e.x, e.y, 0.8, 3);
+  }
+
   function dmgMob(m, dmg, crit, by, silent) {
     var e = m.e;
     e.hp = Math.max(0, e.hp - dmg);
     m.dmgAt = performance.now();
     if (by) m.by[by] = 1;
     if (!silent) floatText(e.x, e.y, String(dmg), crit ? 'crit' : '');
+    if (silent) hitSnd(m, 'melee', false);
     if (m.st === 'idle' || m.st === 'return') m.st = 'chase';
     if (S.hostId === myId()) { try { e.setState('flinch'); m.flinchT = 0.25; } catch (er) {} if (e.hp <= 0) mobDie(m); }
   }
 
   function killLocal(m) {
     m.st = 'dead'; m.deadT = 0; m.e.hp = 0;
+    { var dsn = mobSnd(m.def, 'die'); if (dsn) sfx(dsn, m.e.x, m.e.y, 0.9, 4); }
     try { m.e.setState('dead'); } catch (er) {}
     if (m.bar) m.bar.style.display = 'none';
   }
@@ -279,6 +322,7 @@
     if (cmh) d = Math.max(1, Math.round(d * (1 - Math.min(0.8, cmh.damageReduction || 0)) * (1 - Math.min(0.5, (cmh.def || 0) * 0.01))));
     S.hp -= d; S.hurtAt = S.t;
     floatText(S.pl.player.x, S.pl.player.y, String(d), 'me');
+    sfx('ef_hit2', null, null, 0.6, 4);
     if (S.hp <= 0) playerDie();
   }
 
@@ -384,7 +428,7 @@
           if (mo.cd > 0) mo.cd -= dt;
           if (td <= reach) {
             e.face(tg.x - e.x, tg.y - e.y);
-            if (mo.cd <= 0 && mo.atkT <= 0) { mo.atkT = 0.7; mo.hitDone = false; mo.cd = 1.5; try { e.setState('attack'); } catch (er) {} }
+            if (mo.cd <= 0 && mo.atkT <= 0) { mo.atkT = 0.7; mo.hitDone = false; mo.cd = 1.5; try { e.setState('attack'); } catch (er) {} { var asn = mobSnd(def, 'attack'); if (asn) sfx(asn, e.x, e.y, 0.7, 3); } }
           } else if (mo.atkT <= 0) { walking = moveMob(mo, tg.x, tg.y, (def.speed || 70), dt) > 0.01; }
           if (mo.atkT > 0) {
             mo.atkT -= dt;
@@ -511,8 +555,10 @@
             crit = Math.random() < Math.max(0.05, cm.critChance || 0); cmul = cm.critMult || 1.6;
           }
           var dmg = Math.max(1, Math.round(base * (0.85 + Math.random() * 0.3) * (crit ? cmul : 1)));
+          var hk = melee ? 'melee' : (pl.classDef.scaling === 'ranged' ? 'ranged' : 'magic');
           setTimeout(function (t, d3, cr) {
             if (!S || t.st === 'dead' || t.e.removed) return;
+            hitSnd(t, hk, cr);
             if (S.hostId === myId()) dmgMob(t, d3, cr, myId());
             else { floatText(t.e.x, t.e.y, String(d3), cr ? 'crit' : ''); t.e.hp = Math.max(1, t.e.hp - d3); S.net.send('hit', { id: myId(), mid: t.mid, dmg: d3 }); }
           }, 220, best, dmg, crit);
