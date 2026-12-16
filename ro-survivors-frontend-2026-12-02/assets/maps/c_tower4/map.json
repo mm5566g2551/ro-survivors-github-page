@@ -1,0 +1,1 @@
+{"name":"c_tower4","collision":{"file":"walk.bin","w":216,"h":216},"altitude":{"file":"altitude.bin","w":216,"h":216},"width":108,"height":108,"lightmapCell":6,"atlas":"atlas.png","cells":"cells.bin","heights":"heights.bin","walls":"walls.bin","zoom":10.0,"shadow":"shadow.png","light":"light.png","minimap":"minimap.png","textures":["flat_other"]}
