@@ -82,6 +82,7 @@
       var n = npcs().filter(function (x) { return x.key === key; })[0];
       if (!n) return;
       var look = n.look;
+      try { if (window.__roNpc && window.__roNpc.refresh) window.__roNpc.refresh(n); } catch (e) {}
       K.build(look.job, look, look.equip).then(function (def) {
         if (st.over) return;
         var c = new K.Char(K.cls(look.job), def);
@@ -102,6 +103,8 @@
   function dmgFor(g, a, e) {
     var lvl = g.level || 1;
     var base = (5 + lvl * 3.2) * a.role.mult * (1 + Math.min(lvl, 30) * 0.04);
+    var pr = 0; try { pr = Math.min(60, (window.__roNpc && window.__roNpc.prog(a.n)) || 0); } catch (e2) {}
+    base *= 1 + pr * 0.02;   // 隊友的進度越高、裝備越好，打得越痛
     var mh = e.maxHp || 30;
     if (mh > 1500) base = Math.max(base, mh * 0.0025 * a.role.mult);
     return Math.max(1, Math.round(base));
