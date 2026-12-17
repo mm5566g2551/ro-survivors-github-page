@@ -95,7 +95,7 @@
     try { pl.others.forEach(function (o) { if (o && typeof o.x === 'number') dot(o.x, o.y, '#5ee0ff', r); }); } catch (e) {}
     try { var S2 = window.roPlazaMobsState && window.roPlazaMobsState(); if (S2 && S2.net) Object.keys(S2.net.peers).forEach(function (k) { var pp = S2.net.peers[k]; dot(pp.x, pp.y, '#5ee0ff', r); }); } catch (e) {}
     // 玩家：朝向箭頭（原版樣式：白底紅邊的箭頭）
-    var me = pt(P.x, P.y), ang = Math.atan2(P.facingY || 1, P.facingX || 0) + Math.PI / 2, k = dpr * 1.05;
+    var me = pt(P.x, P.y), fx = P.facingX || 0, fy = (P.facingX || P.facingY) ? (P.facingY || 0) : 1, ang = Math.atan2(-fx, fy), k = dpr * 1.05;
     c.save(); c.translate(me[0], me[1]); c.rotate(ang); c.scale(k, k);
     c.beginPath(); c.moveTo(0, 9); c.lineTo(-6.5, -7); c.lineTo(0, -3); c.lineTo(6.5, -7); c.closePath();
     c.fillStyle = '#fff'; c.fill(); c.lineWidth = 1.6; c.strokeStyle = '#e02020'; c.stroke(); c.restore();

@@ -82,7 +82,7 @@
       if (!pl || !pl.npcs || typeof pl.addNpc !== 'function' || !pl.walk) return;
       if (pl.npcs.some(function (n) { return n.id === ID; }) || pl.__roWarperAdding) return;
       pl.__roWarperAdding = true;
-      pl.addNpc(ID, SPRITE, '傳送員', '和傳送員交談', DX, DY, 2, open);
+      pl.addNpc(ID, SPRITE, '傳送員', '和傳送員交談', DX, DY, 0, open);
       setTimeout(function () { pl.__roWarperAdding = false; }, 15000);
     } catch (e) { console.warn('roWarper', e); }
   }, 700);

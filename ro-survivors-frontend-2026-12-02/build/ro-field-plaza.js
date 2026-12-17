@@ -5,11 +5,11 @@
   window.roPlazaMobs = true;
   var AGGRO = 260, ACTIVE = 2200, LEASH = 900, TA = 32, DESPAWN = 3400;
   // 野外擊殺掉「該怪物的卡片」：官方掉率 0.01%（1/10000）。要調整就改這個數字。MVP 卡不掉（避免被拿來刷點數）。
-  var MOBMUL = 5, MAXLIVE = 100;   // 官方刷怪數 ×5；同時在場上限（手機效能保護）
+  var MOBMUL = 4, MAXLIVE = 75;   // 官方刷怪數 ×4；同時在場上限（手機效能保護）
   var CARD_RATE = 0.01;   // 卡片 1%
   var GEAR_CAP = 0.03, GEAR_MUL = 1;   // 裝備：沿用關卡的官方掉落表（rate/10000 = 機率），單項上限 3%
   var MOBCARD = null;
-  try { fetch('assets/mobcard.json?v=R330').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
+  try { fetch('assets/mobcard.json?v=R331').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
