@@ -5,9 +5,10 @@
   window.roPlazaMobs = true;
   var AGGRO = 260, ACTIVE = 2200, LEASH = 900, TA = 32, DESPAWN = 3400;
   // 野外擊殺掉「該怪物的卡片」：官方掉率 0.01%（1/10000）。要調整就改這個數字。MVP 卡不掉（避免被拿來刷點數）。
-  var CARD_RATE = 0.0001;
+  var CARD_RATE = 0.01;   // 卡片 1%
+  var GEAR_CAP = 0.03, GEAR_MUL = 1;   // 裝備：沿用關卡的官方掉落表（rate/10000 = 機率），單項上限 3%
   var MOBCARD = null;
-  try { fetch('assets/mobcard.json?v=R328').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
+  try { fetch('assets/mobcard.json?v=R329').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
@@ -284,6 +285,33 @@
     S.pend.b += b; S.pend.j += j; S.pend.k++; S.kills++;
     floatText(x, y, '+' + b + ' EXP', 'exp');
     rollCard(def, x, y);
+    rollGear(def, x, y);
+  }
+
+  // 裝備掉落：用關卡同一份怪物掉落表（window.roLib.drops[怪id] = [{id, rate}]），直接放進角色背包（格式同起始裝備）
+  function rollGear(def, x, y) {
+    try {
+      var T = window.roLib && window.roLib.drops, list = T && def && T[def.id];
+      if (!list || !list.length || !S || !S.c) return;
+      var got = null;
+      for (var i = 0; i < list.length; i++) {
+        var d = list[i], pr = Math.min(GEAR_CAP, (d.rate || 0) / 10000 * GEAR_MUL);
+        if (pr > 0 && Math.random() < pr) { got = d.id; break; }
+      }
+      if (got == null) return;
+      var c = S.c, live = null;
+      try { live = window.roCharById && window.roCharById(c.id); } catch (e) {}
+      var tgt = live || c; if (!tgt.inventory) tgt.inventory = [];
+      if (tgt.inventory.length >= 400) return;   // 背包上限保護
+      var uid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36) + Math.random().toString(36).slice(2, 4);
+      tgt.inventory.push({ uid: uid, itemId: got, cards: [], owner: tgt.id });
+      if (c !== tgt) c.inventory = tgt.inventory;
+      var nm = String(got);
+      try { var r = window.roGMItemSearch && window.roGMItemSearch(String(got)); if (r) for (var k = 0; k < r.length; k++) if (r[k][0] === got) { nm = r[k][1]; break; } } catch (e) {}
+      floatText(x, y - 50, '獲得 ' + nm, 'crit');
+      if (window.roAddExp) window.roAddExp(tgt, 0, 0);
+      try { if (window.roFlushSave) window.roFlushSave(); } catch (e) {}
+    } catch (e) { window.__pmErr = e; }
   }
 
   // 卡片掉落：直接寫進角色的 cards（和 GM 給卡同一份資料），並存檔
