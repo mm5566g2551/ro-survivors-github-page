@@ -103,8 +103,11 @@
   function dmgFor(g, a, e) {
     var lvl = g.level || 1;
     var base = (5 + lvl * 3.2) * a.role.mult * (1 + Math.min(lvl, 30) * 0.04);
-    var pr = 0; try { pr = Math.min(60, (window.__roNpc && window.__roNpc.prog(a.n)) || 0); } catch (e2) {}
-    base *= 1 + pr * 0.02;   // 隊友的進度越高、裝備越好，打得越痛
+    if (a.mul == null) {   // 隊友的進度、主屬性、技能點越高，打得越痛（每隻隊友只算一次）
+      a.mul = 1;
+      try { var R = window.__roNpc; a.mul = 1 + Math.min(60, R.prog(a.n)) * 0.012 + R.mainStat(a.n) * 0.008 + R.talentPts(a.n) * 0.01; } catch (e2) {}
+    }
+    base *= a.mul;
     var mh = e.maxHp || 30;
     if (mh > 1500) base = Math.max(base, mh * 0.0025 * a.role.mult);
     return Math.max(1, Math.round(base));
