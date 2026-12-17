@@ -9,7 +9,7 @@
   var CARD_RATE = 0.01;   // 卡片 1%
   var GEAR_CAP = 0.03, GEAR_MUL = 1;   // 裝備：沿用關卡的官方掉落表（rate/10000 = 機率），單項上限 3%
   var MOBCARD = null;
-  try { fetch('assets/mobcard.json?v=R332').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
+  try { fetch('assets/mobcard.json?v=R333').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
@@ -289,6 +289,31 @@
     rollGear(def, x, y);
   }
 
+  // 左側「已獲得」掉落提示（樣式仿關卡內的提示）
+  var lootBox = null;
+  function lootFeed(id, name, kind) {
+    try {
+      if (!lootBox || !document.body.contains(lootBox)) {
+        if (!document.getElementById('pm-loot-css')) {
+          var st = document.createElement('style'); st.id = 'pm-loot-css';
+          st.textContent = '#pm-loot{position:fixed;left:8px;top:34%;z-index:60;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-width:60vw}' +
+            '#pm-loot .r{display:flex;align-items:center;gap:8px;padding:5px 26px 5px 8px;font-weight:800;font-size:14px;color:#2f4a8a;white-space:nowrap;background:linear-gradient(90deg,rgba(248,249,253,.97) 70%,rgba(248,249,253,0));border:1px solid #9fb3e0;border-right:0;border-radius:8px 0 0 8px;box-shadow:0 2px 8px rgba(0,0,0,.25);animation:pmlt 4.2s forwards}' +
+            '#pm-loot .r img{width:26px;height:26px;image-rendering:pixelated}#pm-loot .r b{color:#e06f08;font-weight:800}#pm-loot .r.c b{color:#8a3fd0}' +
+            '@keyframes pmlt{0%{opacity:0;transform:translateX(-30px)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}';
+          document.head.appendChild(st);
+        }
+        lootBox = document.createElement('div'); lootBox.id = 'pm-loot'; document.body.appendChild(lootBox);
+      }
+      var r = document.createElement('div'); r.className = 'r' + (kind === 'card' ? ' c' : '');
+      r.innerHTML = '<img src="assets/' + (kind === 'card' ? 'cards' : 'items') + '/' + id + '.png" alt="" onerror="this.style.display=\'none\'"><span></span>';
+      r.lastChild.textContent = name + ' ';
+      var b = document.createElement('b'); b.textContent = '已獲得'; r.lastChild.appendChild(b);
+      lootBox.appendChild(r);
+      while (lootBox.children.length > 5) lootBox.removeChild(lootBox.firstChild);
+      setTimeout(function () { try { r.remove(); } catch (e) {} }, 4300);
+    } catch (e) { window.__pmErr = e; }
+  }
+
   // 裝備掉落：用關卡同一份怪物掉落表（window.roLib.drops[怪id] = [{id, rate}]），直接放進角色背包（格式同起始裝備）
   function rollGear(def, x, y) {
     try {
@@ -310,6 +335,7 @@
       var nm = String(got);
       try { var r = window.roGMItemSearch && window.roGMItemSearch(String(got)); if (r) for (var k = 0; k < r.length; k++) if (r[k][0] === got) { nm = r[k][1]; break; } } catch (e) {}
       floatText(x, y - 50, '獲得 ' + nm, 'crit');
+      lootFeed(got, nm, 'gear');
       if (window.roAddExp) window.roAddExp(tgt, 0, 0);
       try { if (window.roFlushSave) window.roFlushSave(); } catch (e) {}
     } catch (e) { window.__pmErr = e; }
@@ -331,6 +357,7 @@
       var nm = String(id);
       try { var r = window.roGMItemSearch && window.roGMItemSearch(String(id)); if (r && r[0]) nm = String(r[0][1]).replace('（卡片）', ''); } catch (e) {}
       floatText(x, y - 30, '獲得 ' + nm, 'crit');
+      lootFeed(id, nm, 'card');
       try { if (window.roFlushSave) window.roFlushSave(); } catch (e) {}
     } catch (e) { window.__pmErr = e; }
   }

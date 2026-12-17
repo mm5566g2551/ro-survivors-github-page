@@ -155,7 +155,7 @@
     if (stallEl && document.body.contains(stallEl)) return stallEl;
     stallEl = null;
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, hit = null;
-    while ((n = w.nextNode())) { if (/^\s*露天商店\s*\d*\s*$/.test(n.nodeValue)) { hit = n.parentElement; break; } }
+    while ((n = w.nextNode())) { var tv = n.nodeValue; if (tv.length < 40 && (/^\s*露天商店[\s\d▾▼▲▴⌄∨]*$/.test(tv) || /[^\s]{1,12}的露天商店\s*$/.test(tv))) { hit = n.parentElement; break; } }
     if (!hit) return null;
     var keep = '#lobby-chat,#lobby-actions,#lobby-online,#lobby-place,#lobby-prompt,#rmm,#rwing,#pm-hud,#pm-sk,canvas,.ro-cursor';
     var el = hit;
