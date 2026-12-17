@@ -9,7 +9,7 @@
   var CARD_RATE = 0.01;   // 卡片 1%
   var GEAR_CAP = 0.03, GEAR_MUL = 1;   // 裝備：沿用關卡的官方掉落表（rate/10000 = 機率），單項上限 3%
   var MOBCARD = null;
-  try { fetch('assets/mobcard.json?v=R336').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
+  try { fetch('assets/mobcard.json?v=R337').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 

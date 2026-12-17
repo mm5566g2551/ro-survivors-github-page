@@ -85,12 +85,13 @@
       try { if (window.__roNpc && window.__roNpc.refresh) window.__roNpc.refresh(n); } catch (e) {}
       K.build(look.job, look, look.equip).then(function (def) {
         if (st.over) return;
-        var c = new K.Char(K.cls(look.job), def);
+        var cl; try { cl = K.cls(look.job); } catch (e0) {} if (!cl) cl = K.cls(n.base);
+        var c = new K.Char(cl, def);
         var s = SLOT[i % SLOT.length];
         c.x = g.player.x + s[0]; c.y = g.player.y + s[1];
         c.view.x = c.x; c.view.y = c.y;
         g.entityLayer.addChild(c.view);
-        st.list.push({ c: c, n: n, role: ROLE[look.job] || ROLE.swordsman, slot: i % SLOT.length, cd: 0.5 + i * 0.2, pending: 0, hit: null, hits: [], scd: [2 + i, 5 + i, 9 + i], heal: 3 });
+        st.list.push({ c: c, n: n, role: ROLE[n.base || look.job] || ROLE.swordsman, slot: i % SLOT.length, cd: 0.5 + i * 0.2, pending: 0, hit: null, hits: [], scd: [2 + i, 5 + i, 9 + i], heal: 3 });
       }).catch(function (e) { window.__allyErr = e; });
     });
   }
@@ -179,7 +180,7 @@
       var used = false;
       if (best && bd <= rr * 1.15) {
         // 技能：由高階往低階檢查，冷卻好就放
-        var SK = SKILLS[c.__job] || SKILLS[a.n.look.job] || [];
+        var SK = SKILLS[a.n.base || a.n.look.job] || SKILLS[c.__job] || [];
         for (var k = SK.length - 1; k >= 0 && !used; k--) {
           var sk = SK[k]; a.scd[k] = (a.scd[k] === undefined ? 0 : a.scd[k]) - dt;
           if ((g.level || 1) >= sk.unlock && a.scd[k] <= 0 && bd <= Math.max(rr, sk.r) * 1.15) {
@@ -192,7 +193,7 @@
                 .sort(function (u, v) { return Math.hypot(u.x - best.x, u.y - best.y) - Math.hypot(v.x - best.x, v.y - best.y); })
                 .slice(0, sk.n - 1).forEach(function (e2) { tg.push(e2); });
             }
-            var job = a.n.look.job, kind = (FXK[job] || FXK.swordsman)[k], fr = sk.r || 55;
+            var job = a.n.base || a.n.look.job, kind = (FXK[job] || FXK.swordsman)[k], fr = sk.r || 55;
             ringAt(g, c.x, c.y, 50 + k * 25, RING[job] || 0xffffff);
             if (sk.n > 1) a.hits.push({ e: best, t: 0.16, m: 0, fx: { kind: kind, r: fr, q: k === 0 } });
             tg.forEach(function (e2, ti) {
@@ -206,7 +207,7 @@
         a.cd = R.cd;
         c.facingX = best.x - c.x; c.facingY = best.y - c.y;
         try { if (R.anim === 'cast') c.cast(); else c.attack(); } catch (er) {}
-        a.hits.push({ e: best, t: 0.18, m: 1, fx: { kind: (FXK[a.n.look.job] || FXK.swordsman)[0], r: 34, q: true } });
+        a.hits.push({ e: best, t: 0.18, m: 1, fx: { kind: (FXK[a.n.base || a.n.look.job] || FXK.swordsman)[0], r: 34, q: true } });
       }
       // 補師：偶爾幫玩家補血
       if (R.heal) {
