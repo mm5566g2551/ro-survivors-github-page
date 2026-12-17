@@ -5,10 +5,11 @@
   window.roPlazaMobs = true;
   var AGGRO = 260, ACTIVE = 2200, LEASH = 900, TA = 32, DESPAWN = 3400;
   // 野外擊殺掉「該怪物的卡片」：官方掉率 0.01%（1/10000）。要調整就改這個數字。MVP 卡不掉（避免被拿來刷點數）。
+  var MOBMUL = 5, MAXLIVE = 100;   // 官方刷怪數 ×5；同時在場上限（手機效能保護）
   var CARD_RATE = 0.01;   // 卡片 1%
   var GEAR_CAP = 0.03, GEAR_MUL = 1;   // 裝備：沿用關卡的官方掉落表（rate/10000 = 機率），單項上限 3%
   var MOBCARD = null;
-  try { fetch('assets/mobcard.json?v=R329').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
+  try { fetch('assets/mobcard.json?v=R330').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { MOBCARD = d; }).catch(function () {}); } catch (e) {}
   var S = null; // 目前廣場實例的狀態
   var lastT = 0, hpFlushAt = 0;
 
@@ -129,7 +130,7 @@
     var slots = [], n = 0, keys = {};
     SP.forEach(function (r) {
       keys[r[0]] = 1;
-      for (var i = 0; i < r[5]; i++) slots.push({ key: r[0], x: r[1], y: r[2], xs: r[3], ys: r[4], rs: Math.max(4, Math.min(25, r[6])), seed: ++n * 7919, home: null, m: null, at: 0, tries: 0 });
+      for (var i = 0; i < r[5] * MOBMUL; i++) slots.push({ key: r[0], x: r[1], y: r[2], xs: r[3], ys: r[4], rs: Math.max(4, Math.min(25, r[6])), seed: ++n * 7919, home: null, m: null, at: 0, tries: 0 });
     });
     var ks = Object.keys(keys).filter(function (k) { return window.roMobTbl[k] && L.lib.manifest.sprites[k]; });
     try { L.lib.loadSheets(ks); } catch (e) { window.__pmErr = e; }
@@ -728,7 +729,7 @@
         }
         continue;
       }
-      if (s.t < sl.at || spawned >= 6) continue;
+      if (s.t < sl.at || spawned >= 6 || s.mobs.length >= MAXLIVE) continue;
       if (!sl.home) { if (sl.tries > 6) continue; sl.tries++; sl.home = home(s, sl); if (!sl.home) continue; }
       var inr = false; for (var t2 = 0; t2 < targets.length; t2++) if (dist(sl.home.x, sl.home.y, targets[t2].x, targets[t2].y) < ACTIVE) inr = true;
       if (!inr || !L.lib.sheetInfo(sl.key)) continue;
