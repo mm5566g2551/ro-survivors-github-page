@@ -148,4 +148,26 @@
       draw(pl);
     } catch (e) { window.__uiErr = e; }
   }, 120);
+
+  // 露天商店側欄：在野外／南門不顯示，回廣場才顯示（找到「露天商店 N」標題後，往上取不含其他介面的最大容器）
+  var stallEl = null;
+  function findStall() {
+    if (stallEl && document.body.contains(stallEl)) return stallEl;
+    stallEl = null;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, hit = null;
+    while ((n = w.nextNode())) { if (/^\s*露天商店\s*\d*\s*$/.test(n.nodeValue)) { hit = n.parentElement; break; } }
+    if (!hit) return null;
+    var keep = '#lobby-chat,#lobby-actions,#lobby-online,#lobby-place,#lobby-prompt,#rmm,#rwing,#pm-hud,#pm-sk,canvas,.ro-cursor';
+    var el = hit;
+    while (el.parentElement && el.parentElement !== document.body && !el.parentElement.matches('#lobby-ui,#lobby-labels') && !el.parentElement.querySelector(keep)) el = el.parentElement;
+    stallEl = el; return el;
+  }
+  setInterval(function () {
+    try {
+      var el = findStall(); if (!el) return;
+      var hide = !!window.roSouth;
+      if (hide && el.style.display !== 'none') { el.dataset.roStallDisp = el.style.display || ''; el.style.display = 'none'; }
+      else if (!hide && el.style.display === 'none' && el.dataset.roStallDisp !== undefined) { el.style.display = el.dataset.roStallDisp; delete el.dataset.roStallDisp; }
+    } catch (e) { window.__uiErr = e; }
+  }, 400);
 })();
